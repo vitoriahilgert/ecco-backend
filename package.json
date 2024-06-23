@@ -7,11 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx --watch ./src/server.ts",
     "eslint": "eslint src -e .ts",
-    "jest": "jest",
-    "prepare": "husky install",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "lintAndFormat": "npm run lint && npm run format"
+    "jest": "jest"
   },
   "repository": {
     "type": "git",

@@ -1,3 +1,0 @@
-echo "🚀 Running tests 🚀"  
-npm jest || (echo "Failed: test erros" && exit 1)
-echo "Done"
