@@ -1,3 +1,4 @@
+import { buildJsonSchemas } from 'fastify-zod';
 import { z } from 'zod';
 
 const fileSchema = z.object({
@@ -8,7 +9,7 @@ const fileSchema = z.object({
     message: 'Document must be a valid file object',
   });
 
-export const userCore = z.object({
+export const userCore = {
     name: z.string({
         required_error: 'name is required',
         invalid_type_error: 'name must be a string',
@@ -41,4 +42,43 @@ export const userCore = z.object({
         required_error: 'checked is required',
         invalid_type_error: 'checked must be a boolean',
     })
-});
+};
+
+
+export const createUserBodySchema = z.object({ ...userCore }).strict();
+
+export const updateUserBodySchema = z
+  .object({...userCore })
+  .strict();
+
+export const updateUserService = z
+  .object({ id: z.number(), ...userCore })
+  .strict();
+
+export const UserResponseSchema = z
+  .object({
+    id: z.number(),
+    ...userCore,
+  })
+  .strict();
+
+export const paramsIdSchema = z
+  .object({
+    id: z.string().transform(Number),
+  })
+  .strict();
+
+export type CreateUserInput = z.infer<typeof createUserBodySchema>;
+export type UserOutput = z.infer<typeof UserResponseSchema>;
+export type ParamsIdInput = z.infer<typeof paramsIdSchema>;
+export type UpdateUserService = z.infer<typeof updateUserService>;
+
+export const { schemas: userSchemas, $ref } = buildJsonSchemas(
+  {
+    createUserBodySchema,
+    UserResponseSchema,
+    paramsIdSchema,
+    updateUserService,
+  },
+  { $id: 'userSchemas' }
+);
