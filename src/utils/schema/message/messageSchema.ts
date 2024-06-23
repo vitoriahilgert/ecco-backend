@@ -13,17 +13,17 @@ export const messageCore = {
       .max(1023, { message: "Must be 1023 characters or less" }),
 };
 
-export const createmessageBodySchema = z.object({ ...messageCore }).strict();
+export const createMessageBodySchema = z.object({ ...messageCore }).strict();
 
-export const updatemessageBodySchema = z
+export const updateMessageBodySchema = z
   .object({...messageCore })
   .strict();
 
-export const updatemessageService = z
+export const updateMessageService = z
   .object({ id: z.number(), ...messageCore })
   .strict();
 
-export const messageResponseSchema = z
+export const MessageResponseSchema = z
   .object({
     id: z.number(),
     ...messageCore,
@@ -36,18 +36,18 @@ export const paramsIdSchema = z
   })
   .strict();
 
-export type CreatemessageInput = z.infer<typeof createmessageBodySchema>;
-export type messageOutput = z.infer<typeof messageResponseSchema>;
+export type CreateMessageInput = z.infer<typeof createMessageBodySchema>;
+export type MessageOutput = z.infer<typeof MessageResponseSchema>;
 export type ParamsIdInput = z.infer<typeof paramsIdSchema>;
-export type UpdatemessageService = z.infer<typeof updatemessageService>;
+export type UpdateMessageService = z.infer<typeof updateMessageService>;
 
 export const { schemas: messageSchemas, $ref } = buildJsonSchemas(
   {
-    createmessageBodySchema,
-    messageResponseSchema,
+    createMessageBodySchema,
+    MessageResponseSchema,
     paramsIdSchema,
-    updatemessageService,
+    updateMessageService,
   },
-  { $id: 'messageSchemas' }
+  { $id: 'MessageSchemas' }
 );
 

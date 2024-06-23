@@ -1,4 +1,4 @@
-import { createmessageBodySchema, messageResponseSchema, paramsIdSchema, updatemessageService } from '../message/messageSchema'
+import { createMessageBodySchema, MessageResponseSchema, paramsIdSchema, updateMessageService } from '../message/messageSchema'
 
 describe('Message Schemas Validation', () => {
   it('should validate create message body schema', () => {
@@ -13,9 +13,9 @@ describe('Message Schemas Validation', () => {
     };
 
     // Testando dados válidos
-    expect(() => createmessageBodySchema.parse(validData)).not.toThrow();
+    expect(() => createMessageBodySchema.parse(validData)).not.toThrow();
 
     // Testando dados inválidos
-    expect(() => createmessageBodySchema.parse(invalidData)).toThrow();
+    expect(() => createMessageBodySchema.parse(invalidData)).toThrow();
   });
 });
