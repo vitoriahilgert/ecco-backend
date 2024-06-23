@@ -12,3 +12,98 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+model User {
+  id             Int           @id @unique @default(autoincrement())
+  name           String        @db.VarChar(255)
+  celular        Int           @unique
+  password       String        @db.VarChar(255)
+  email          String        @unique
+  front_document String        @db.VarBit(255)
+  back_document  String        @db.VarBit(255)
+  document_type  String        @db.VarChar(255)
+  check          Boolean       @default(false)
+  message        message[] //envia mensagem
+  reservation    Reservation[] // realiza reservation
+}
+
+model message {
+  id            Int         @id @unique @default(autoincrement())
+  date          DateTime    @default(now()) @updatedAt
+  message       String      @db.VarChar(255)
+  //User
+  userID        Int
+  user          User        @relation(fields: [userID], references: [id])
+  //Reservation
+  reservationID Int
+  reservation   Reservation @relation(fields: [reservationID], references: [id])
+}
+
+model Reservation {
+  id                          Int       @id @default(autoincrement())
+  InitialTime                 DateTime  @default(now()) @updatedAt
+  EndTIme                     DateTime  @default(now()) @updatedAt
+  Number                      Int       @db.Integer
+  Street                      String    @db.VarChar(255)
+  City                        String    @db.VarChar(255)
+  Neighborhood                String    @db.VarChar(255)
+  State                       String    @db.VarChar(255)
+  CEP                         Int       @db.Integer
+  Comentary                   String    @db.VarChar(255)
+  SolicitationTime            DateTime  @default(now()) @updatedAt
+  ComentaryProviderAvaliation String    @db.VarChar(255)
+  RatingProvider              Int       @db.Integer
+  ClientComentaryAvaliation   String    @db.VarChar(255)
+  RatingClient                Int       @db.Integer
+  Status                      String    @db.VarChar(255)
+  // User
+  userId                      Int
+  User                        User      @relation(fields: [userId], references: [id])
+  // Contém mesage
+  Message                     message[]
+  // Contém serviço
+  Service                     Service[]
+}
+
+model Service {
+  id            Int           @id @default(autoincrement())
+  priceMax      Decimal       @db.Decimal
+  priceMin      Decimal       @db.Decimal
+  fixPrice      Decimal       @db.Decimal
+  date          DateTime      @default(now()) @updatedAt
+  // Reservation
+  Reservation   Reservation   @relation(fields: [reservationId], references: [id])
+  reservationId Int
+  // Conteḿ ServiceDay
+  ServiceDay    ServiceDay[]
+  // Possui SubCategory
+  Subcategory   SubCategory[]
+}
+
+model ServiceDay {
+  id        Int      @id @default(autoincrement())
+  date      DateTime @default(now()) @updatedAt
+  period    String   @db.VarChar(255)
+  // Service
+  Service   Service? @relation(fields: [serviceId], references: [id])
+  serviceId Int?
+}
+
+model SubCategory {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(255)
+  // Service
+  Service   Service? @relation(fields: [serviceId], references: [id])
+  serviceId Int?
+
+  // Contém Castegory
+  Category Category[]
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @db.VarChar(255)
+
+  SubCategory   SubCategory? @relation(fields: [subCategoryId], references: [id])
+  subCategoryId Int?
+}

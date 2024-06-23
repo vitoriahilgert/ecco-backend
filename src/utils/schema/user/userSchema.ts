@@ -1,0 +1,44 @@
+import { z } from 'zod';
+
+const fileSchema = z.object({
+    name: z.string(),
+    type: z.string(),
+    size: z.number()
+  }).refine(file => file.name && file.type && file.size, {
+    message: 'Document must be a valid file object',
+  });
+
+export const userCore = z.object({
+    name: z.string({
+        required_error: 'name is required',
+        invalid_type_error: 'name must be a string',
+    }).min(5, { message: "Must be 5 or more characters long" })
+      .max(255, { message: "Must be 255 characters or less" }),
+    celular: z.string({ //trato como string, para evitar problemas com - 
+        required_error: 'celular is required',
+        invalid_type_error: 'celular must be a string',
+    }).refine(val => /^[0-9]+$/.test(val),  { // /^[0-9]+$ permite apenas números
+        message: 'celular must be a valid number',
+    }),
+    password: z.string({
+        required_error: 'password is required',
+        invalid_type_error: 'password must be a string',
+    }).min(8, { message: "Must be 8 or more characters long" })
+      .max(255, { message: "Must be 255 characters or less" }),
+    email: z.string({
+        required_error: 'email is required',
+        invalid_type_error: 'email must be a string',
+    }).email({ message: 'Invalid email address' }),
+    front_document: fileSchema,
+    back_document: fileSchema,
+    document_type: z.string({
+        required_error: 'document_type is required',
+        invalid_type_error: 'document_type must be a string',
+    }).refine(val => ['RG', 'CNH', 'Passaport'].includes(val), {
+        message: 'document_type must be RG, CNH or Passaport',
+    }),
+    checked: z.boolean({
+        required_error: 'checked is required',
+        invalid_type_error: 'checked must be a boolean',
+    })
+});
