@@ -1,0 +1,184 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserDocumentType {
+  RG
+  CNH
+  Passport
+}
+
+model User {
+  email          String            @id @unique @db.VarChar(255)
+  profilePicture String?
+  phoneNumber    String            @unique
+  password       String            @db.VarChar(255)
+  fullName       String            @db.VarChar(255)
+  documentFront  String?
+  documentBack   String?
+  documentType   UserDocumentType?
+  verified       Boolean           @default(false)
+
+  messages Message[] //envia mensagens
+
+  reservations Reservation[] // realiza reservas
+
+  services Service[] // oferece serviços
+
+  @@map("users")
+}
+
+model Message {
+  id      String   @id @unique @default(uuid())
+  date    DateTime @default(now())
+  message String   @db.VarChar(255)
+
+  // User
+  user      User   @relation(fields: [userEmail], references: [email])
+  userEmail String
+
+  //Reservation
+  reservation   Reservation @relation(fields: [reservationID], references: [id])
+  reservationID String
+
+  @@map("messages")
+}
+
+enum ReservationRejectionReason {
+  DISTANCE_TOO_LARGE
+  NEGATIVE_HISTORY
+  UNAVAILABLE_TIME
+}
+
+enum ReservationStatus {
+  REQUESTED
+  CANCELLED
+  REJECTED
+  ACCEPTED
+  COMPLETED
+}
+
+model Reservation {
+  id                       String                      @id @default(uuid())
+  rejectionReason          ReservationRejectionReason?
+  startingTime             DateTime
+  endTime                  DateTime
+  addressNumber            Int                         @db.Integer
+  adressStreet             String                      @db.VarChar(255)
+  adressNeighborhood       String                      @db.VarChar(255)
+  adressCity               String                      @db.VarChar(255)
+  adressState              String                      @db.VarChar(255)
+  adressCEP                Int                         @db.Integer
+  comment                  String?                     @db.VarChar(255)
+  solicitationDate         DateTime
+  commentReviewForProvider String                      @db.VarChar(255)
+  ratingReviewForProvider  Int                         @db.Integer
+  commentReviewForClient   String                      @db.VarChar(255)
+  ratingReviewForClient    Int                         @db.Integer
+  status                   ReservationStatus           @default(REQUESTED)
+
+  // User
+  userEmail String
+  User      User   @relation(fields: [userEmail], references: [email])
+
+  // Service
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  messages Message[] // contém messagens
+
+  @@map("reservations")
+}
+
+model Service {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  maxPrice   Decimal? @db.Decimal
+  minPriced  Decimal? @db.Decimal
+  fixedPrice Decimal? @db.Decimal
+
+  // Subcategory
+  subCategory   SubCategory @relation(fields: [subCategoryId], references: [id])
+  subCategoryId String
+
+  // User
+  user      User   @relation(fields: [userEmail], references: [email])
+  userEmail String
+
+  reservations Reservation[] // contém reservas
+
+  serviceDays ServiceDay[] // contém dias de serviço
+
+  @@map("services")
+}
+
+enum ServiceDayPeriod {
+  FULL_DAY
+  MORNING
+  AFTERNOON
+}
+
+model ServiceDay {
+  id     Int              @id @default(autoincrement())
+  date   DateTime
+  period ServiceDayPeriod @default(FULL_DAY)
+
+  // Service
+  Service   Service? @relation(fields: [serviceId], references: [id])
+  serviceId String?
+
+  @@map("service_days")
+}
+
+enum SubCategoryName {
+  // Manutenção
+  PAINTING
+  ELECTRICAL
+  HYDRAULIC
+  MINOR_REPAIRS
+  INSTALLATIONS
+
+  // Limpeza
+  HOUSE_CLEANING
+  WINDOW_CLEANING
+  POOL_CLEANING
+  GARDEN_CLEANING
+}
+
+model SubCategory {
+  id   String          @id @default(uuid())
+  name SubCategoryName
+
+  // Category
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  services Service[] // possui serviços
+
+  @@map("sub_categories")
+}
+
+enum CategoryName {
+  MAINTENANCE
+  CLEANING
+}
+
+model Category {
+  id   String       @id @default(uuid())
+  name CategoryName
+
+  subCategories SubCategory[] // contém subcategorias
+
+  @@map("categories")
+}
