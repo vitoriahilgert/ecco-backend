@@ -2,6 +2,7 @@ import { z } from 'zod';
 import 'dotenv/config';
 
 const envSchema = z.object({
+  DATABASE_URL: z.string(),
   PORT: z.coerce.number().default(8000),
 });
 
