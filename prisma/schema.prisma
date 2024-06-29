@@ -158,7 +158,7 @@ enum SubCategoryName {
 
 model SubCategory {
   id   String          @id @default(uuid())
-  name SubCategoryName
+  name SubCategoryName @unique
 
   // Category
   categoryId String
@@ -176,7 +176,7 @@ enum CategoryName {
 
 model Category {
   id   String       @id @default(uuid())
-  name CategoryName
+  name CategoryName @unique
 
   subCategories SubCategory[] // contém subcategorias
 
