@@ -6,5 +6,6 @@
     ],
     "rules": {
         // suas regras personalizadas, se houver
+        "camelcase": "off"
     }
 }
