@@ -1,65 +1,25 @@
 import { z } from "zod";
-import { prisma } from './../../lib/prisma';
 import { FastifyRequest, FastifyReply } from 'fastify';
-import { hash } from "bcryptjs";
-
-// Definindo as opções válidas para o enum
-const documentTypeEnum = z.enum(["RG", "CNH", "Passport"]);
+import { createUserDTOSchema } from "../../dtos/user/user-dto";
+import { PrismaUsersRepository } from "../../repostiories/prisma/prisma-users-repository";
+import { UserError } from "../../use-cases/errors/user-errors";
+import { CreateUserUseCase } from "../../use-cases/users/create-usercase";
 
 export async function userCreate(request: FastifyRequest, response: FastifyReply) {
-    const registerBodySchema = z.object({
-        email: z.string().email(),
-        profilePicture: z.string().optional(),
-        password: z.string().min(6),
-        phoneNumber: z.string().min(12),
-        fullName: z.string().min(8),
-        documentFront: z.string().optional(),
-        documentBack: z.string().optional(),
-        documentType: documentTypeEnum.optional(),
-        verified: z.boolean().optional().default(false),
-    });
+    const registerBodySchema = createUserDTOSchema.parse(request.body)
 
-    const {
-        email,
-        profilePicture,
-        password,
-        phoneNumber,
-        fullName,
-        documentFront,
-        documentBack,
-        documentType,
-        verified,
-    } = registerBodySchema.parse(request.body);
-
-    const password_hash = await hash(password, 6);
-
-    const userWithSameEmail = await prisma.user.findUnique({
-        where: {
-            email
-        }
-    });
-
-    if(userWithSameEmail){
-        return response.status(409).send("Mesmo usuário criado anteriormente!");
+    try{
+        const userRepository = new PrismaUsersRepository();
+        const createUserUseCase = new CreateUserUseCase(userRepository);
+        await   createUserUseCase.execute(registerBodySchema);
+        return  response.status(201).send();
     }
-
-    await prisma.user.create({
-        data: {
-            email,
-            profilePicture,
-            password: password_hash,
-            phoneNumber,
-            fullName,
-            documentFront,
-            documentBack,
-            documentType,
-            verified,
-        }
-    });
-
-    return response.status(201).send();
+    catch(error){
+        if(error instanceof UserError){
+            return response.status(error.status).send({message: error.message})
+        }   
+    }
 }
-
 
 /*
   email          String            @id @unique @db.VarChar(255)
