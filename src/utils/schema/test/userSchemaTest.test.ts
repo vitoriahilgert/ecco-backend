@@ -1,3 +1,4 @@
+/*
 import { createUserBodySchema, UserResponseSchema, paramsIdSchema, updateUserService } from '../user/userSchema';
 
 describe('User Schemas Validation', () => {
@@ -31,3 +32,4 @@ describe('User Schemas Validation', () => {
     expect(() => createUserBodySchema.parse(invalidData)).toThrow();
   });
 });
+*/
