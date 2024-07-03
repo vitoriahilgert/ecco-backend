@@ -21,9 +21,9 @@ export class CreateUserUseCase {
         } = data;
 
         const password_hash = await hash(password, 6);
-
+    
         const userWithSameEmail = await this.usersRepositories.findbyEmail(email)
-
+        
         if(userWithSameEmail){
             throw new UserAlreadyExists();
         }

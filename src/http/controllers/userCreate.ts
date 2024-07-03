@@ -11,8 +11,8 @@ export async function userCreate(request: FastifyRequest, response: FastifyReply
     try{
         const userRepository = new PrismaUsersRepository();
         const createUserUseCase = new CreateUserUseCase(userRepository);
-        await   createUserUseCase.execute(registerBodySchema);
-        return  response.status(201).send();
+        const user = await createUserUseCase.execute(registerBodySchema);
+        return response.status(201).send({ user });
     }
     catch(error){
         if(error instanceof UserError){

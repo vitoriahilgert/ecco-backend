@@ -15,34 +15,18 @@ describe('Create User Use case', () => {
     const createUserResponse = await request(app.server)
       .post('/user')
       .send({
-        email: 'johndoe@gmail.com',
+        email: 'alicedoe@gmail.com',
         profilePicture: 'https://www.google.com',
-        phoneNumber: '149966667222',
+        phoneNumber: '149856667222',
         password: '123456',
-        fullName: 'John Doe',
+        fullName: 'Alice Doe',
         documentFront: 'https://www.google.com',
         documentBack: 'https://www.google.com',
         documentType: 'RG',
         verified: true,
       });
+      console.log(createUserResponse.body)
 
-    expect(createUserResponse.status).toBe(200);
-  }, 10000); // Increase timeout to 10 seconds
+    expect(createUserResponse.status).toBe(201);
+  });
 });
-
-
-        // const userRepository = new PrismaUsersRepository();
-        // const createUserUseCase = new CreateUserUseCase(userRepository);
-        // const user = await createUserUseCase.execute({
-        //     email: 'johndoe@gmail.com',
-        //     profilePicture: 'https://www.google.com',
-        //     phoneNumber: '149966667222',
-        //     password: '123456',
-        //     fullName: 'John Doe',
-        //     documentFront: 'https://www.google.com',
-        //     documentBack: 'https://www.google.com',
-        //     documentType: 'RG',
-        //     verified : true,    
-        // })
-        // const isPasswordCorrectlyHashed = await compare('123456', user.password)
-        // expect(isPasswordCorrectlyHashed).toBe(true)

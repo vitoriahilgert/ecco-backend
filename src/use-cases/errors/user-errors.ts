@@ -11,3 +11,15 @@ export class UserAlreadyExists extends UserError {
         super("User already exists", 409)
     }
 }
+
+export class UserNotFound extends UserError {
+    constructor() {
+        super("User not found", 404)
+    }
+}
+
+export class InvalidCredentialsError extends UserError{
+    constructor() {
+        super("Invalid credentials", 401)
+    }
+}
