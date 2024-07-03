@@ -1,6 +1,6 @@
 import { compare } from "bcryptjs"
-import { UsersRepositories } from "../repostiories/users-repository"
-import { InvalidCredentialsError } from "./errors/user-errors"
+import { UsersRepositories } from "../../repostiories/users-repository"
+import { InvalidCredentialsError } from "../errors/user-errors"
 import { User } from "@prisma/client"
 
 interface AuthenticateRequest{

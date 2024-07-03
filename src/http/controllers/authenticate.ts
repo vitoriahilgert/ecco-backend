@@ -2,7 +2,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { PrismaUsersRepository } from "../../repostiories/prisma/prisma-users-repository";
 import { InvalidCredentialsError} from "../../use-cases/errors/user-errors";
-import { authenticateUseCase } from '../../use-cases/authentica';
+import { authenticateUseCase } from '../../use-cases/users/authentica';
 import { createAuthenticateDTOSchema } from '../../dtos/user/authenticate-dto';
 
 export async function authenticate(request: FastifyRequest, response: FastifyReply) {
