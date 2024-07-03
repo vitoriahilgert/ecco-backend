@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx --watch ./src/server.ts",
     "eslint": "eslint src -e .ts",
-    "jest": "jest"
+    "jest": "jest",
+    "test": "vitest run",
+    "test:watch": "vitest run --watch"
   },
   "repository": {
     "type": "git",

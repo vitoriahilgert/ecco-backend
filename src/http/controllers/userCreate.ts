@@ -1,4 +1,4 @@
-import { z } from "zod";
+
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { createUserDTOSchema } from "../../dtos/user/user-dto";
 import { PrismaUsersRepository } from "../../repostiories/prisma/prisma-users-repository";

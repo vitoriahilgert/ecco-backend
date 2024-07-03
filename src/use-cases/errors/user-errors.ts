@@ -5,3 +5,9 @@ export class UserError extends Error {
         this.status = status
     }
 }
+
+export class UserAlreadyExists extends UserError {
+    constructor() {
+        super("User already exists", 409)
+    }
+}

@@ -1,12 +1,11 @@
 import { hash } from "bcryptjs";
-import { prisma } from "../../lib/prisma";
 import { CreateUserDTO } from "../../dtos/user/user-dto";
 import { UsersRepositories } from "../../repostiories/users-repository";
-import { UserError } from "../errors/user-errors";
+import { UserAlreadyExists, UserError } from "../errors/user-errors";
 import { User } from "@prisma/client";
 
 export class CreateUserUseCase {
-    constructor(private UsersRepositories: UsersRepositories) {}
+    constructor(private usersRepositories: UsersRepositories) {}
 
     async execute(data: CreateUserDTO): Promise<User> {
         const{
@@ -23,33 +22,21 @@ export class CreateUserUseCase {
 
         const password_hash = await hash(password, 6);
 
-        const userWithSameEmail = await prisma.user.findUnique({
-            where: {
-                email
-            }
-        });
+        const userWithSameEmail = await this.usersRepositories.findbyEmail(email)
 
         if(userWithSameEmail){
-            throw new UserError("User already exists", 409)
+            throw new UserAlreadyExists();
         }
 
         let validation = verified;
         if (documentFront && documentBack && documentType) {
-            const validateDocument = await prisma.user.findFirst({
-                where: {
-                    AND: [
-                        { documentFront },
-                        { documentBack },
-                        { documentType }
-                    ]
-                }
-            });
+            const validateDocument = await this.usersRepositories.validateDocument(documentBack, documentFront, documentType);
 
             if (validateDocument) {
                 validation = true;
             }
         }
-        const createUser = await this.UsersRepositories.create({
+        const createUser = await this.usersRepositories.create({
             email,
             profilePicture,
             password: password_hash,
