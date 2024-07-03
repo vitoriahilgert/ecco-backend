@@ -9,4 +9,9 @@ export class PrismaServicesRepository implements ServiceRepository {
         })
         return service
     }
+    async remove(id: string): Promise<void> {
+        await prisma.service.delete({
+            where: { id }
+        })
+    }
 }

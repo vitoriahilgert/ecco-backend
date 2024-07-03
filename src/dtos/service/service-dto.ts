@@ -11,9 +11,16 @@ const createServiceDTOSchema = z.object({
     userEmail: z.string().email()
 })
 
+const deleteServiceDTOSchema = z.object({
+    id: z.string().regex(uuidRegex, "Id must be in a UUID format")
+})
+
+type DeleteServiceDTO = z.infer<typeof deleteServiceDTOSchema>
 type CreateServiceDTO = z.infer<typeof createServiceDTOSchema>
 
 export {
     createServiceDTOSchema,
+    deleteServiceDTOSchema,
+    type DeleteServiceDTO,
     type CreateServiceDTO
 }
