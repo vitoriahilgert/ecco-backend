@@ -5,9 +5,9 @@ const createAuthenticateDTOSchema = z.object({
     password: z.string().min(6),
 });
 
-type CreateUserDTO = z.infer<typeof createAuthenticateDTOSchema>
+type CreateAuthenticateDTO = z.infer<typeof createAuthenticateDTOSchema>
 
 export{
     createAuthenticateDTOSchema,
-    type CreateUserDTO
+    type CreateAuthenticateDTO
 }

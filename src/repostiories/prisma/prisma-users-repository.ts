@@ -9,7 +9,7 @@ export class PrismaUsersRepository implements UsersRepositories {
     async validateDocument(documentFront: string, documentBack: string, documentType: string): Promise<boolean | null> {
         return true
     }
-    async findbyEmail(email: string): Promise<{ email: string; profilePicture: string | null; phoneNumber: string; password: string; fullName: string; documentFront: string | null; documentBack: string | null; documentType: $Enums.UserDocumentType | null; verified: boolean } | null> {
+    async findbyEmail(email: string): Promise<User | null> {
         return prisma.user.findUnique({
             where: {
                 email

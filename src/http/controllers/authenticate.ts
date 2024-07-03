@@ -2,7 +2,8 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { PrismaUsersRepository } from "../../repostiories/prisma/prisma-users-repository";
 import { InvalidCredentialsError} from "../../use-cases/errors/user-errors";
-import { authenticateUseCase } from '../../use-cases/users/authentica';
+import { authenticateUseCase } from '../../use-cases/users/authenticate';
+import { createUserDTOSchema } from '../../dtos/user/user-dto';
 import { createAuthenticateDTOSchema } from '../../dtos/user/authenticate-dto';
 
 export async function authenticate(request: FastifyRequest, response: FastifyReply) {
@@ -20,15 +21,3 @@ export async function authenticate(request: FastifyRequest, response: FastifyRep
         }   
     }
 }
-
-/*
-  email          String            @id @unique @db.VarChar(255)
-  profilePicture String?
-  phoneNumber    String            @unique
-  password       String            @db.VarChar(255)
-  fullName       String            @db.VarChar(255)
-  documentFront  String?
-  documentBack   String?
-  documentType   UserDocumentType?
-  verified       Boolean           @default(false)
-*/

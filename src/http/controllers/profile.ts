@@ -2,7 +2,8 @@ import { FastifyReply, FastifyRequest } from "fastify";
 
 export async function profile(request: FastifyRequest,reply: FastifyReply){
 
-    const getUserProfile = 
+    const userRepository = new PrismaUsersRepository();
+    const createUserUseCase = new CreateUserUseCase(userRepository);
     const profile = await getUserProfile.execute
 
 
