@@ -15,7 +15,7 @@ export class DeleteServiceUseCase {
         })
 
         if (!doesIdExist) {
-            throw new ServiceError("Service id not found", 404)
+            throw new ServiceError("Service does not exist.", 404)
         }
 
         await this.servicesRepository.remove(id)

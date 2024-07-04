@@ -15,7 +15,7 @@ export class GetServiceByIdUseCase {
         })
 
         if (!doesIdExists) {
-            throw new ServiceError("Service not found", 404)
+            throw new ServiceError("Service does not exist.", 404)
         }
 
         const serviceToReturn = await this.servicesRepository.findById(id)

@@ -21,7 +21,7 @@ export class CreateServiceUseCase {
         })
 
         if (!userExists) {
-            throw new ServiceError("User not found", 404)
+            throw new ServiceError("User does not exist.", 404)
         }
 
         const subCategoryExists = await prisma.subCategory.findUnique({
@@ -29,19 +29,19 @@ export class CreateServiceUseCase {
         })
 
         if (!subCategoryExists) {
-            throw new ServiceError("SubCategory not found", 404)
+            throw new ServiceError("SubCategory does not exist.", 404)
         }
 
         if (minPrice == undefined && maxPrice == undefined && fixedPrice == null) {
-            throw new ServiceError("A price must be informed", 409)
+            throw new ServiceError("A price must be informed.", 409)
         }
 
         if ((minPrice != undefined && maxPrice == undefined) || (minPrice == undefined && maxPrice != undefined)) {
-            throw new ServiceError("The full price range needs to be informed", 409)
+            throw new ServiceError("The full price range needs to be informed.", 409)
         }
 
         if ((minPrice != undefined && maxPrice != undefined) && (minPrice > maxPrice)) {
-            throw new ServiceError("The minimium price cannot be bigger than the maximum price", 409)
+            throw new ServiceError("The minimium price cannot be bigger than the maximum price.", 409)
         }
 
         const createdService = await this.servicesRepository.create({
