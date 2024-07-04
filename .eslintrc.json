@@ -1,11 +1,12 @@
 {
-    "extends": "eslint:recommended",
+    "extends": "@rocketseat/eslint-config/node",
     "ignorePatterns": [
         "babel.config.js",
         "jest.config.js"
     ],
     "rules": {
         // suas regras personalizadas, se houver
-        "camelcase": "off"
+        "camelcase": "off",
+        "no-useless-constructor":"off"
     }
 }

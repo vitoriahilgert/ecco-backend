@@ -24,7 +24,7 @@ beforeAll(async () => {
 
   // Conecte-se com o novo schema
   await prisma.$connect()
-  
+
   // Faça a migração do schema
   execSync('npx prisma migrate deploy')
 })

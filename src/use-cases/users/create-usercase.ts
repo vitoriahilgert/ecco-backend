@@ -1,52 +1,57 @@
-import { hash } from "bcryptjs";
-import { CreateUserDTO } from "../../dtos/user/user-dto";
-import { UsersRepositories } from "../../repostiories/users-repository";
-import { UserAlreadyExists, UserError } from "../errors/user-errors";
-import { User } from "@prisma/client";
+import { hash } from 'bcryptjs'
+import { CreateUserDTO } from '../../dtos/user/user-dto'
+import { UsersRepositories } from '../../repostiories/users-repository'
+import { UserAlreadyExists } from '../errors/user-errors'
+import { User } from '@prisma/client'
 
 export class CreateUserUseCase {
-    constructor(private usersRepositories: UsersRepositories) {}
+  // eslint-disable-next-line no-useless-constructor
+  constructor(private usersRepositories: UsersRepositories) {}
 
-    async execute(data: CreateUserDTO): Promise<User> {
-        const{
-            email,
-            profilePicture,
-            password,   
-            phoneNumber,
-            fullName,
-            documentFront,
-            documentBack,
-            documentType,
-            verified,
-        } = data;
+  async execute(data: CreateUserDTO): Promise<User> {
+    const {
+      email,
+      profilePicture,
+      password,
+      phoneNumber,
+      fullName,
+      documentFront,
+      documentBack,
+      documentType,
+      verified,
+    } = data
 
-        const password_hash = await hash(password, 6);
-    
-        const userWithSameEmail = await this.usersRepositories.findbyEmail(email)
-        
-        if(userWithSameEmail){
-            throw new UserAlreadyExists();
-        }
+    const password_hash = await hash(password, 6)
 
-        let validation = verified;
-        if (documentFront && documentBack && documentType) {
-            const validateDocument = await this.usersRepositories.validateDocument(documentBack, documentFront, documentType);
+    const userWithSameEmail = await this.usersRepositories.findbyEmail(email)
 
-            if (validateDocument) {
-                validation = true;
-            }
-        }
-        const createUser = await this.usersRepositories.create({
-            email,
-            profilePicture,
-            password: password_hash,
-            phoneNumber,
-            fullName,
-            documentFront,
-            documentBack,
-            documentType,
-            verified: validation,
-        });
-        return createUser;
+    if (userWithSameEmail) {
+      throw new UserAlreadyExists()
     }
+
+    let validation = verified
+    if (documentFront && documentBack && documentType) {
+      const validateDocument = await this.usersRepositories.validateDocument(
+        documentBack,
+        documentFront,
+        documentType,
+      )
+
+      if (validateDocument) {
+        validation = true
+      }
+    }
+    const createUser = await this.usersRepositories.create({
+      email,
+      profilePicture,
+      password: password_hash,
+      phoneNumber,
+      fullName,
+      documentFront,
+      documentBack,
+      documentType,
+      verified: validation,
+    })
+    return createUser
+  }
 }
