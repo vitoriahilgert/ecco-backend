@@ -1,17 +1,16 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { createServiceDTOSchema, getServiceDTOSchema } from '../../../dtos/service/service-dto'
-import { CreateServiceUseCase } from '../../../use-cases/services/create-service-use-case'
+import { getServiceDTOSchema } from '../../../dtos/service/service-dto'
 import { PrismaServicesRepository } from '../../../repository/prisma/prisma-services-repository'
 import { ServiceError } from '../../../use-cases/errors/service-error'
 import { GetServiceByIdUseCase } from '../../../use-cases/services/get-service-by-id-use-case'
 
 export async function getServiceById(request: FastifyRequest, reply: FastifyReply) {
-    const getBodySchema = getServiceDTOSchema.parse(request.body)
+    const data = getServiceDTOSchema.parse(request.params)
     try {
         const servicesRepository = new PrismaServicesRepository()
         const getServiceByIdUseCase = new GetServiceByIdUseCase(servicesRepository)
-        await getServiceByIdUseCase.execute(getBodySchema)
-        return reply.status(201).send()
+        const serviceReturned = await getServiceByIdUseCase.execute(data)
+        return reply.status(200).send(serviceReturned)
 
     } catch (error) {
         if (error instanceof ServiceError) {

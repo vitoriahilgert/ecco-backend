@@ -18,7 +18,7 @@ export class GetServiceByIdUseCase {
             throw new ServiceError("Service not found", 404)
         }
 
-        const returnedService = await this.servicesRepository.findById(id)
-        return returnedService
+        const serviceToReturn = await this.servicesRepository.findById(id)
+        return serviceToReturn
     }
 }
