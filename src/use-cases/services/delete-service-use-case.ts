@@ -14,7 +14,7 @@ export class DeleteServiceUseCase {
             where: { id: id }
         })
 
-        if (doesIdExist) {
+        if (!doesIdExist) {
             throw new ServiceError("Service id not found", 404)
         }
 

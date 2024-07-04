@@ -6,7 +6,7 @@ import { getAllServices } from "../controllers/services/get-all-services-control
 
 export async function servicesRoutes(app: FastifyInstance) {
     app.post('/service', createService)
-    app.delete('/service', deleteService)
+    app.delete('/service/:id', deleteService)
     app.get('/service/:id', getServiceById)
     app.get('/service', getAllServices)
 
