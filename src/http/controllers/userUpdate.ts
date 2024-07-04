@@ -1,70 +1,29 @@
-import { FastifyReply, FastifyRequest } from 'fastify'
-import { prisma } from '../../lib/prisma'
-import { hash } from 'bcryptjs'
-import { z } from 'zod'
-
-const documentTypeEnum = z.enum(['RG', 'CNH', 'Passport'])
+import { FastifyRequest, FastifyReply } from 'fastify'
+import { PrismaUsersRepository } from '../../repostiories/prisma/prisma-users-repository'
+import { UserError } from '../../use-cases/errors/user-errors'
+import { UpdateUserUseCase } from '../../use-cases/users/updateUserUseCase'
+import { createUserDTOSchema } from '../../dtos/user/user-dto'
 
 export async function userUpdate(
   request: FastifyRequest,
   response: FastifyReply,
 ) {
   const { email } = request.params as { email: string }
-
-  const user = await prisma.user.findUnique({
-    where: {
-      email,
-    },
-  })
-
-  if (!user) {
-    return response.status(404).send()
+  try {
+    const registerBodySchema = createUserDTOSchema.parse(request.body)
+  } catch (e) {
+    console.log(e)
   }
-
-  const updateBodySchema = z.object({
-    email: z.string().email().optional(),
-    profilePicture: z.string().optional(),
-    password: z.string().min(6).optional(),
-    phoneNumber: z.string().min(12).optional(),
-    fullName: z.string().min(8).optional(),
-    documentFront: z.string().optional(),
-    documentBack: z.string().optional(),
-    documentType: documentTypeEnum.optional(),
-    verified: z.boolean().optional(),
-  })
-
-  const {
-    profilePicture,
-    password,
-    phoneNumber,
-    fullName,
-    documentFront,
-    documentBack,
-    documentType,
-    verified,
-  } = updateBodySchema.parse(request.body)
-
-  const password_hash = password ? await hash(password, 6) : undefined
+  console.log('aqui')
 
   try {
-    await prisma.user.update({
-      where: {
-        email,
-      },
-      data: {
-        profilePicture,
-        password: password_hash,
-        phoneNumber,
-        fullName,
-        documentFront,
-        documentBack,
-        documentType,
-        verified,
-      },
-    })
+    const userRepository = new PrismaUsersRepository()
+    const updateUserUseCase = new UpdateUserUseCase(userRepository)
+    await updateUserUseCase.execute(email, registerBodySchema)
   } catch (error) {
-    return response.status(500).send('Update failed')
+    if (error instanceof UserError) {
+      return response.status(error.status).send({ message: error.message })
+    }
   }
-
   return response.status(204).send()
 }

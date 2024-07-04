@@ -44,4 +44,21 @@ export class PrismaUsersRepository implements UsersRepositories {
     })
     return null
   }
+
+  async update(email: string, data: Prisma.UserUpdateInput): Promise<User> {
+    return prisma.user.update({
+      where: {
+        email,
+      },
+      data,
+    })
+  }
+
+  async getUnique(email: string): Promise<User> {
+    return prisma.user.findUnique({
+      where: {
+        email,
+      },
+    })
+  }
 }

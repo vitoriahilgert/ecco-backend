@@ -2,7 +2,6 @@
 import { compare } from 'bcryptjs'
 import { UsersRepositories } from '../../repostiories/users-repository'
 import { InvalidCredentialsError } from '../errors/user-errors'
-import { User } from '@prisma/client'
 import * as jwt from 'jsonwebtoken'
 
 interface AuthenticateRequest {
@@ -11,11 +10,10 @@ interface AuthenticateRequest {
 }
 
 interface AuthenticateResponse {
-  user: User
   token: string
 }
 
-export class authenticateUserUseCase {
+export class AuthenticateUserUseCase {
   constructor(private usersRepository: UsersRepositories) {}
 
   async execute({
@@ -40,7 +38,6 @@ export class authenticateUserUseCase {
     })
 
     return {
-      user,
       token,
     }
   }

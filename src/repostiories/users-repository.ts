@@ -10,6 +10,7 @@ export interface UsersRepositories {
   ): Promise<boolean | null>
   delete(email: string): Promise<null>
   findMany(): Promise<User[]>
+  update(email: string, data: Prisma.UserUpdateInput): Promise<User>
 
   // async findUnique(where: Prisma.UserWhereUniqueInput): Promise<Prisma.User | null> {
   //     return prisma.user.findUnique({where})

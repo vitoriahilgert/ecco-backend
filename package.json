@@ -11,7 +11,7 @@
     "test:watch": "vitest run --watch",
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui",
-    "lint" : "./node_modules/.bin/eslint . --fix"
+    "lint": "./node_modules/.bin/eslint . --fix"
   },
   "repository": {
     "type": "git",
@@ -71,6 +71,7 @@
     "fastify-zod": "^1.4.0",
     "file-api": "^0.10.4",
     "jsonwebtoken": "^9.0.2",
+    "nodemon": "^3.1.4",
     "zod": "^3.23.8"
   }
 }

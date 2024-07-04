@@ -4,7 +4,7 @@ import { userGet } from '../controllers/userGet'
 import { userDelete } from '../controllers/userDelete'
 import { userUpdate } from '../controllers/userUpdate'
 import { userGetUnique } from '../controllers/userGetUnique'
-// import { profile } from "../controllers/profile";
+import { profile } from '../controllers/profile'
 import { verifyJWT } from '../middlewares/verify-jwt'
 import { authenticate } from '../controllers/authenticate'
 
@@ -17,5 +17,5 @@ export async function userRoutes(app: FastifyInstance) {
   app.put('/user/:email', userUpdate)
 
   // autentificação
-  // app.get('/me',{onRequest: [verifyJWT]} ,profile);
+  app.get('/me', { onRequest: [verifyJWT] }, profile)
 }
