@@ -1,5 +1,5 @@
 import { prisma } from '../../lib/prisma'
-import { Prisma } from '@prisma/client'
+import { Prisma, Service } from '@prisma/client'
 import { ServiceRepository } from '../services-repository'
 
 export class PrismaServicesRepository implements ServiceRepository {
@@ -13,5 +13,15 @@ export class PrismaServicesRepository implements ServiceRepository {
         await prisma.service.delete({
             where: { id }
         })
+    }
+    async findById(id: string): Promise<Service | null> {
+        const service = await prisma.service.findUnique({
+            where: { id }
+        })
+        return service
+    }
+    async findAll(): Promise<Service[]> {
+        const services = await prisma.service.findMany()
+        return services
     }
 }
