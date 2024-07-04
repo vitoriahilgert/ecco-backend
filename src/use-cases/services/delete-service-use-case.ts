@@ -1,5 +1,5 @@
 import { type Service } from "@prisma/client";
-import { DeleteServiceDTO } from "../../dtos/service/service-dto";
+import { GetServiceDTO } from "../../dtos/service/service-dto";
 import { ServiceRepository } from "../../repository/services-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceError } from "../errors/service-error";
@@ -7,7 +7,7 @@ import { ServiceError } from "../errors/service-error";
 export class DeleteServiceUseCase {
     constructor(private servicesRepository: ServiceRepository) { }
 
-    async execute(data: DeleteServiceDTO): Promise<void> {
+    async execute(data: GetServiceDTO): Promise<void> {
         const { id } = data
 
         const doesIdExist = await prisma.service.findUnique({
