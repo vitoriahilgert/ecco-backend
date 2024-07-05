@@ -20,7 +20,6 @@ const createUserDTOSchema = z.object({
   fullName: z.string().min(8),
   documentFront: z
     .string()
-    .nullable()
     .optional()
     .transform((value) => {
       if (value === undefined) {
@@ -31,22 +30,18 @@ const createUserDTOSchema = z.object({
   documentBack: z
     .string()
     .optional()
-    .nullable()
     .transform((value) => {
       if (value === undefined) {
         return null
       }
       return value
     }),
-  documentType: documentTypeEnum
-    .optional()
-    .nullable()
-    .transform((value) => {
-      if (value === undefined) {
-        return null
-      }
-      return value
-    }),
+  documentType: documentTypeEnum.optional().transform((value) => {
+    if (value === undefined) {
+      return null
+    }
+    return value
+  }),
   verified: z.boolean().optional().default(false),
 })
 

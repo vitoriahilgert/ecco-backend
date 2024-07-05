@@ -3,6 +3,22 @@ import { prisma } from '../../lib/prisma'
 import { UsersRepositories } from '../users-repository'
 
 export class PrismaUsersRepository implements UsersRepositories {
+  isValidateDocument(
+    documentFront: string | undefined | null,
+    documentBack: string | undefined | null,
+    documentType: string | undefined | null,
+  ): Promise<boolean> {
+    if (
+      documentType === ('CPF' || 'RG' || 'Passaport') &&
+      documentBack &&
+      documentFront
+    ) {
+      return Promise.resolve(true)
+    } else {
+      return Promise.resolve(false)
+    }
+  }
+
   findMany(): Promise<User[]> {
     return prisma.user.findMany()
   }
@@ -54,11 +70,11 @@ export class PrismaUsersRepository implements UsersRepositories {
     })
   }
 
-  async getUnique(email: string): Promise<User> {
-    return prisma.user.findUnique({
-      where: {
-        email,
-      },
-    })
-  }
+  // async getUnique(email: string): Promise<User> {
+  //   return prisma.user.findUnique({
+  //     where: {
+  //       email,
+  //     }
+  //   })
+  // }
 }

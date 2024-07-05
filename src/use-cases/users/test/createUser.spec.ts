@@ -13,7 +13,7 @@ describe('Create User Use case', () => {
 
   it('should create a user', async () => {
     const createUserResponse = await request(app.server).post('/user').send({
-      email: 'alicedoe@gmail.com',
+      email: 'alicedoeasfsafas@gmail.com',
       profilePicture: 'https://www.google.com',
       phoneNumber: '149856667222',
       password: '123456',

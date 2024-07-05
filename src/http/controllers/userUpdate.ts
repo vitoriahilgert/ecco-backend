@@ -2,19 +2,14 @@ import { FastifyRequest, FastifyReply } from 'fastify'
 import { PrismaUsersRepository } from '../../repostiories/prisma/prisma-users-repository'
 import { UserError } from '../../use-cases/errors/user-errors'
 import { UpdateUserUseCase } from '../../use-cases/users/updateUserUseCase'
-import { createUserDTOSchema } from '../../dtos/user/user-dto'
+import { createUpdateDTOSchema } from '../../dtos/user/update-dto'
 
 export async function userUpdate(
   request: FastifyRequest,
   response: FastifyReply,
 ) {
   const { email } = request.params as { email: string }
-  try {
-    const registerBodySchema = createUserDTOSchema.parse(request.body)
-  } catch (e) {
-    console.log(e)
-  }
-  console.log('aqui')
+  const registerBodySchema = createUpdateDTOSchema.parse(request.body)
 
   try {
     const userRepository = new PrismaUsersRepository()
@@ -25,5 +20,5 @@ export async function userUpdate(
       return response.status(error.status).send({ message: error.message })
     }
   }
-  return response.status(204).send()
+  return response.status(204).send('Update User Success!')
 }

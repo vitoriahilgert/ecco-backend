@@ -39,6 +39,8 @@ export class CreateUserUseCase {
 
       if (validateDocument) {
         validation = true
+      } else {
+        validation = false
       }
     }
     const createUser = await this.usersRepositories.create({
