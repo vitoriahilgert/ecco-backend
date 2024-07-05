@@ -1,7 +1,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
 import { getServiceDTOSchema } from '../../../dtos/service/service-dto'
 import { PrismaServicesRepository } from '../../../repository/prisma/prisma-services-repository'
-import { ServiceError } from '../../../use-cases/errors/service-error'
+import { ServiceError } from '../../../use-cases/errors/api-error'
 import { GetServiceByIdUseCase } from '../../../use-cases/services/get-service-by-id-use-case'
 
 export async function getServiceById(request: FastifyRequest, reply: FastifyReply) {

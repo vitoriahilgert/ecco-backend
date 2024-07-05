@@ -130,7 +130,7 @@ enum ServiceDayPeriod {
 }
 
 model ServiceDay {
-  id     Int              @id @default(autoincrement())
+  id     String           @id @default(uuid())
   date   DateTime
   period ServiceDayPeriod @default(FULL_DAY)
 
