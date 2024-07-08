@@ -9,7 +9,7 @@ const createServiceDaysDTOSchema = z.object({
         const [day, month, year] = val.split('/')
         return new Date(`${year}-${month}-${day}`)
     }),
-    period: z.nativeEnum(ServiceDayPeriod),
+    period: z.nativeEnum(ServiceDayPeriod).default("FULL_DAY"),
     serviceId: z.string().regex(uuidRegex, "Id must be in a UUID format."),
 })
 

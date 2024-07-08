@@ -26,6 +26,10 @@ export class CreateServiceDaysUseCase {
             throw new ServiceDayError("The informed date cannot be bigger than 4 days after the service was created.", 400)
         }
 
+        if (new Date(date) < new Date()) {
+            throw new ServiceDayError("The informed date must be after the current date.", 400)
+        }
+
         if (service.serviceDays.length > 0) {
             throw new ServiceDayError("The service days have already been informed.", 400)
         }

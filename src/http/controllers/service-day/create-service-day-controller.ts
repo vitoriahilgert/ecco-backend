@@ -1,7 +1,7 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { createServiceDaysDTOSchema } from "../../../dtos/service-day-dto";
 import { PrismaServiceDaysRepository } from "../../../repository/prisma/prisma-service-days-repository";
-import { CreateServiceDaysUseCase } from "../../../use-cases/service-days/create-service-day-use-case";
+import { CreateServiceDaysUseCase } from "../../../use-cases/service-days/create-service-days-use-case";
 import { ServiceDayError } from "../../../use-cases/errors/api-error";
 
 export async function createServiceDay(request: FastifyRequest, reply: FastifyReply) {

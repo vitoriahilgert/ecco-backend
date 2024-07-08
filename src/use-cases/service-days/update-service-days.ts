@@ -23,6 +23,18 @@ export class UpdateServiceDaysUseCase {
             throw new ServiceDayError("No service days found to update.", 400)
         }
 
+        if (date) {
+            const maximumDate = new Date(service.createdAt);
+            maximumDate.setDate(maximumDate.getDate() + 4);
+            if (date > maximumDate) {
+                throw new ServiceDayError("The informed date cannot be bigger than 4 days after the service was created.", 400)
+            }
+
+            if (new Date(date) < new Date()) {
+                throw new ServiceDayError("The informed date must be after the current date.", 400)
+            }
+        }
+
         const updatedServiceDaysData = service.serviceDays.map((serviceDay, i) => {
             let updatedDate = null
             if (date) {
