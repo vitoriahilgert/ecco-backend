@@ -4,7 +4,7 @@ import { ServiceDayRepository } from "../service-days-repository";
 import { prisma } from "../../lib/prisma";
 
 export class PrismaServiceDaysRepository implements ServiceDayRepository {
-    async create(data: CreateServiceDaysDTO[]): Promise<ServiceDay[]> {
+    async createByService(data: CreateServiceDaysDTO[]): Promise<ServiceDay[]> {
         const createdServiceDays: ServiceDay[] = [];
 
         for (const serviceDayData of data) {

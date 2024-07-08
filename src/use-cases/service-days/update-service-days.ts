@@ -8,11 +8,7 @@ export class UpdateServiceDaysUseCase {
     constructor(private serviceDaysRepository: ServiceDayRepository) { }
 
     async execute(data: UpdateServiceDaysDTO): Promise<ServiceDay[]> {
-        const { id, serviceId, period, date } = data
-
-        if (!serviceId) {
-            throw new ServiceDayError("Service ID is required.", 400)
-        }
+        const { serviceId, period, date } = data
 
         const service = await prisma.service.findUnique({
             where: { id: serviceId },
@@ -41,9 +37,7 @@ export class UpdateServiceDaysUseCase {
             }
         })
 
-
         const updatedServiceDays = await this.serviceDaysRepository.updateByService(updatedServiceDaysData);
-        console.log(updatedServiceDays)
         return updatedServiceDays
     }
 }

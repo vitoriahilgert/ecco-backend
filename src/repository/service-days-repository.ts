@@ -2,7 +2,7 @@ import { Prisma, ServiceDay } from '@prisma/client'
 import { CreateServiceDaysDTO, UpdateServiceDaysDTO } from '../dtos/service-day-dto'
 
 export interface ServiceDayRepository {
-    create(data: CreateServiceDaysDTO[]): Promise<ServiceDay[]>
+    createByService(data: CreateServiceDaysDTO[]): Promise<ServiceDay[]>
     removeByService(serviceId: string): Promise<void>
     findById(id: string): Promise<ServiceDay | null>
     findByService(id: string): Promise<ServiceDay[]>

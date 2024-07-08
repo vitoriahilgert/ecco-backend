@@ -42,7 +42,7 @@ export class CreateServiceDaysUseCase {
             })
         }
 
-        const createdServices = await this.serviceDaysRepository.create(serviceDays)
+        const createdServices = await this.serviceDaysRepository.createByService(serviceDays)
         return createdServices
     }
 }
