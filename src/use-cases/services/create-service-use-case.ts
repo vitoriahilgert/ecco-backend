@@ -45,11 +45,7 @@ export class CreateServiceUseCase {
         }
 
         const createdService = await this.servicesRepository.create({
-            fixedPrice: fixedPrice,
-            maxPrice: maxPrice,
-            minPrice: minPrice,
-            subCategoryId: subCategoryId,
-            userEmail: userEmail
+            ...data
         })
         return createdService
     }

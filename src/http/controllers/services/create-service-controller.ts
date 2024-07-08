@@ -5,12 +5,12 @@ import { PrismaServicesRepository } from '../../../repository/prisma/prisma-serv
 import { ServiceError } from '../../../use-cases/errors/api-error'
 
 export async function createService(request: FastifyRequest, reply: FastifyReply) {
-  const createBodySchema = createServiceDTOSchema.parse(request.body)
+  const data = createServiceDTOSchema.parse(request.body)
   try {
     const servicesRepository = new PrismaServicesRepository()
     const createServiceUseCase = new CreateServiceUseCase(servicesRepository)
-    await createServiceUseCase.execute(createBodySchema)
-    return reply.status(201).send()
+    await createServiceUseCase.execute(data)
+    return reply.status(201).send(data)
 
   } catch (error) {
     if (error instanceof ServiceError) {

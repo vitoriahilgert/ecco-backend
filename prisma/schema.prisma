@@ -135,8 +135,8 @@ model ServiceDay {
   period ServiceDayPeriod @default(FULL_DAY)
 
   // Service
-  Service   Service? @relation(fields: [serviceId], references: [id])
-  serviceId String?
+  Service   Service @relation(fields: [serviceId], references: [id])
+  serviceId String
 
   @@map("service_days")
 }
