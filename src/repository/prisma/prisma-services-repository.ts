@@ -1,7 +1,7 @@
 import { prisma } from '../../lib/prisma'
 import { Prisma, Service } from '@prisma/client'
 import { ServiceRepository } from '../services-repository'
-import { CreateServiceDTO, UpdateServiceDTO } from '../../dtos/service/service-dto'
+import { CreateServiceDTO, UpdateServiceDTO } from '../../dtos/service-dto'
 
 export class PrismaServicesRepository implements ServiceRepository {
     async create(data: CreateServiceDTO) {
@@ -25,12 +25,11 @@ export class PrismaServicesRepository implements ServiceRepository {
         const services = await prisma.service.findMany()
         return services
     }
-    async update(currentService: Service, updatedData: Partial<UpdateServiceDTO>): Promise<Service> {
+    async update(data: Service): Promise<Service> {
         return await prisma.service.update({
-            where: { id: currentService.id },
+            where: { id: data.id },
             data: {
-                ...currentService,
-                ...updatedData
+                ...data
             }
         })
     }

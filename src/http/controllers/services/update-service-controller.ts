@@ -1,5 +1,5 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { updateServiceDTOSchema } from '../../../dtos/service/service-dto'
+import { updateServiceDTOSchema } from '../../../dtos/service-dto'
 import { PrismaServicesRepository } from '../../../repository/prisma/prisma-services-repository'
 import { ServiceError } from '../../../use-cases/errors/api-error'
 import { UpdateServiceUseCase } from '../../../use-cases/services/update-service-use-case'
@@ -10,7 +10,7 @@ export async function updateService(request: FastifyRequest, reply: FastifyReply
         const servicesRepository = new PrismaServicesRepository()
         const updateServiceUseCase = new UpdateServiceUseCase(servicesRepository)
         await updateServiceUseCase.execute(data)
-        return reply.status(200).send()
+        return reply.status(200).send(data)
 
     } catch (error) {
         if (error instanceof ServiceError) {

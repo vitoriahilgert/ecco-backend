@@ -1,5 +1,5 @@
 import { type Service } from "@prisma/client";
-import { GetServiceDTO } from "../../dtos/service/service-dto";
+import { GetServiceDTO } from "../../dtos/service-dto";
 import { ServiceRepository } from "../../repository/services-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceError } from "../errors/api-error";
