@@ -1,5 +1,5 @@
-import { Prisma, Service } from '@prisma/client'
-import { CreateServiceDTO, UpdateServiceDTO } from '../dtos/service-dto'
+import { Service } from '@prisma/client'
+import { CreateServiceDTO } from '../dtos/service-dto'
 
 export interface ServiceRepository {
     create(data: CreateServiceDTO): Promise<Service>

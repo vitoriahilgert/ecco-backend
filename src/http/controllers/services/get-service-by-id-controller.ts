@@ -18,5 +18,8 @@ export async function getServiceById(request: FastifyRequest, reply: FastifyRepl
                 message: error.message
             })
         }
+        return reply.status(500).send({
+            message: "Internal server error"
+        })
     }
 }

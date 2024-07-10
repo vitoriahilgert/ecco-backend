@@ -8,16 +8,14 @@ export class GetServiceDaysByServiceUseCase {
     constructor(private serviceDaysRepository: ServiceDayRepository) { }
 
     async execute(data: GetServiceDayDTO): Promise<ServiceDay[]> {
-        const { id: serviceId } = data
+        const serviceDays = await this.serviceDaysRepository.findByService(data.id)
 
-        const doesIdExists = await prisma.service.findUnique({
-            where: { id: serviceId }
-        })
+        console.log(data.id)
 
-        if (!doesIdExists) {
+        if (!serviceDays) {
             throw new ServiceDayError("Service does not exist.", 404)
         }
 
-        return await this.serviceDaysRepository.findByService(serviceId)
+        return serviceDays
     }
 }

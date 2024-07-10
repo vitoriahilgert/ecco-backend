@@ -3,9 +3,12 @@ import { CreateServiceDTO } from "../../dtos/service-dto";
 import { ServiceRepository } from "../../repository/services-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceError } from "../errors/api-error";
+import { SubCategoryRepository } from "../../repository/subcategories-repository";
 
 export class CreateServiceUseCase {
-    constructor(private servicesRepository: ServiceRepository) { }
+    constructor(private servicesRepository: ServiceRepository,
+        private subCategoriesRepository: SubCategoryRepository
+    ) { }
 
     async execute(data: CreateServiceDTO): Promise<Service> {
         const {
@@ -16,32 +19,36 @@ export class CreateServiceUseCase {
             userEmail
         } = data
 
-        const userExists = await prisma.user.findUnique({
+        // TODO: usar o método findByEmail do repositório do User
+        // quando ele estiver na branch develop
+        const user = await prisma.user.findUnique({
             where: { email: userEmail }
         })
 
-        if (!userExists) {
+        if (!user) {
             throw new ServiceError("User does not exist.", 404)
         }
 
-        const subCategoryExists = await prisma.subCategory.findUnique({
-            where: { id: subCategoryId }
-        })
+        const subCategory = await this.subCategoriesRepository.findById(subCategoryId)
 
-        if (!subCategoryExists) {
+        if (!subCategory) {
             throw new ServiceError("SubCategory does not exist.", 404)
         }
 
-        if (minPrice == undefined && maxPrice == undefined && fixedPrice == null) {
-            throw new ServiceError("A price must be informed.", 409)
+        if (minPrice === undefined && maxPrice === undefined && fixedPrice === undefined) {
+            throw new ServiceError("A price must be informed.", 400)
         }
 
-        if ((minPrice != undefined && maxPrice == undefined) || (minPrice == undefined && maxPrice != undefined)) {
-            throw new ServiceError("The full price range needs to be informed.", 409)
+        if (minPrice !== undefined && maxPrice !== undefined && fixedPrice !== undefined) {
+            throw new ServiceError("The price must be informed as a range OR as a fixed value, it cannot be both.", 400)
         }
 
-        if ((minPrice != undefined && maxPrice != undefined) && (minPrice > maxPrice)) {
-            throw new ServiceError("The minimium price cannot be bigger than the maximum price.", 409)
+        if ((minPrice !== undefined && maxPrice === undefined) || (minPrice === undefined && maxPrice !== undefined)) {
+            throw new ServiceError("The full price range needs to be informed.", 400)
+        }
+
+        if ((minPrice !== undefined && maxPrice !== undefined) && (minPrice > maxPrice)) {
+            throw new ServiceError("The minimium price must be smaller than the maximum price.", 400)
         }
 
         const createdService = await this.servicesRepository.create({

@@ -8,17 +8,12 @@ export class GetServiceByIdUseCase {
     constructor(private servicesRepository: ServiceRepository) { }
 
     async execute(data: GetServiceDTO): Promise<Service | null> {
-        const { id } = data
+        const service = await this.servicesRepository.findById(data.id)
 
-        const doesIdExists = await prisma.service.findUnique({
-            where: { id: id }
-        })
-
-        if (!doesIdExists) {
+        if (!service) {
             throw new ServiceError("Service does not exist.", 404)
         }
 
-        const serviceToReturn = await this.servicesRepository.findById(id)
-        return serviceToReturn
+        return service
     }
 }

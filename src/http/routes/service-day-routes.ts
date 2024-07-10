@@ -1,8 +1,8 @@
 import { FastifyInstance } from "fastify";
-import { createServiceDay } from "../controllers/service-day/create-service-day-controller";
-import { getServiceDaysByService } from "../controllers/service-day/get-service-days-by-service-controller";
-import { getServiceDayById } from "../controllers/service-day/get-service-days-by-id-controller";
+import { createServiceDay } from "../controllers/service-day/create-service-days-controller";
+import { getServiceDayById } from "../controllers/service-day/get-service-day-by-id-controller";
 import { updateServiceDay } from "../controllers/service-day/update-service-days-controller";
+import { getServiceDaysByService } from "../controllers/service-day/get-service-days-by-service-controller";
 
 export async function serviceDayRoutes(app: FastifyInstance) {
     app.post('/serviceDay', createServiceDay)

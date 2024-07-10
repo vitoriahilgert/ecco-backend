@@ -1,14 +1,16 @@
 import { FastifyReply, FastifyRequest } from "fastify"
 import { updateServiceDaysDTOSchema } from "../../../dtos/service-day-dto"
 import { PrismaServiceDaysRepository } from "../../../repository/prisma/prisma-service-days-repository"
-import { UpdateServiceDaysUseCase } from "../../../use-cases/service-days/update-service-days"
+import { UpdateServiceDaysUseCase } from "../../../use-cases/service-days/update-service-days-use-case"
 import { ServiceDayError } from "../../../use-cases/errors/api-error"
+import { PrismaServicesRepository } from "../../../repository/prisma/prisma-services-repository"
 
 export async function updateServiceDay(request: FastifyRequest, reply: FastifyReply) {
     const data = updateServiceDaysDTOSchema.parse(request.body)
     try {
         const serviceDaysRepository = new PrismaServiceDaysRepository()
-        const updateServiceDaysUseCase = new UpdateServiceDaysUseCase(serviceDaysRepository)
+        const servicesRepository = new PrismaServicesRepository
+        const updateServiceDaysUseCase = new UpdateServiceDaysUseCase(serviceDaysRepository, servicesRepository)
         const serviceDays = await updateServiceDaysUseCase.execute(data)
         return reply.status(201).send(serviceDays)
     } catch (error) {
@@ -17,5 +19,8 @@ export async function updateServiceDay(request: FastifyRequest, reply: FastifyRe
                 message: error.message
             })
         }
+        return reply.status(500).send({
+            message: "Internal server error"
+        })
     }
 }

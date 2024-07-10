@@ -1,7 +1,11 @@
 import { prisma } from '../../lib/prisma'
-import { Prisma, Service } from '@prisma/client'
+import { Service, ServiceDay } from '@prisma/client'
 import { ServiceRepository } from '../services-repository'
-import { CreateServiceDTO, UpdateServiceDTO } from '../../dtos/service-dto'
+import { CreateServiceDTO } from '../../dtos/service-dto'
+
+export interface ServiceWithRelations extends Service {
+    serviceDays: ServiceDay[];
+}
 
 export class PrismaServicesRepository implements ServiceRepository {
     async create(data: CreateServiceDTO) {
@@ -17,9 +21,12 @@ export class PrismaServicesRepository implements ServiceRepository {
     }
     async findById(id: string): Promise<Service | null> {
         const service = await prisma.service.findUnique({
-            where: { id }
+            where: { id },
+            include: {
+                serviceDays: true
+            }
         })
-        return service
+        return service as ServiceWithRelations | null
     }
     async findAll(): Promise<Service[]> {
         const services = await prisma.service.findMany()
@@ -29,7 +36,10 @@ export class PrismaServicesRepository implements ServiceRepository {
         return await prisma.service.update({
             where: { id: data.id },
             data: {
-                ...data
+                fixedPrice: data.fixedPrice,
+                minPrice: data.minPrice,
+                maxPrice: data.maxPrice,
+                subCategoryId: data.subCategoryId
             }
         })
     }

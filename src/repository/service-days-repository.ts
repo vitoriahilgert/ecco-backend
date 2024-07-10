@@ -1,4 +1,4 @@
-import { Prisma, ServiceDay } from '@prisma/client'
+import { ServiceDay } from '@prisma/client'
 import { CreateServiceDaysDTO, UpdateServiceDaysDTO } from '../dtos/service-day-dto'
 
 export interface ServiceDayRepository {

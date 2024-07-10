@@ -2,7 +2,7 @@ import { FastifyReply, FastifyRequest } from "fastify"
 import { getServiceDayDTOSchema } from "../../../dtos/service-day-dto"
 import { PrismaServiceDaysRepository } from "../../../repository/prisma/prisma-service-days-repository"
 import { ServiceDayError } from "../../../use-cases/errors/api-error"
-import { GetServiceDayByIdUseCase } from "../../../use-cases/service-days/get-service-day-id-use-case"
+import { GetServiceDayByIdUseCase } from "../../../use-cases/service-days/get-service-day-by-id-use-case"
 
 export async function getServiceDayById(request: FastifyRequest, reply: FastifyReply) {
     const data = getServiceDayDTOSchema.parse(request.params)
@@ -18,5 +18,8 @@ export async function getServiceDayById(request: FastifyRequest, reply: FastifyR
                 message: error.message
             })
         }
+        return reply.status(500).send({
+            message: "Internal server error"
+        })
     }
 }

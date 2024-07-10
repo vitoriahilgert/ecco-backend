@@ -3,35 +3,37 @@ import { UpdateServiceDaysDTO } from "../../dtos/service-day-dto";
 import { ServiceDayRepository } from "../../repository/service-days-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceDayError } from "../errors/api-error";
+import { ServiceRepository } from "../../repository/services-repository";
+import { ServiceWithRelations } from "../../repository/prisma/prisma-services-repository";
 
 export class UpdateServiceDaysUseCase {
-    constructor(private serviceDaysRepository: ServiceDayRepository) { }
+    constructor(private serviceDaysRepository: ServiceDayRepository,
+        private servicesRepository: ServiceRepository) { }
 
     async execute(data: UpdateServiceDaysDTO): Promise<ServiceDay[]> {
         const { serviceId, period, date } = data
 
-        const service = await prisma.service.findUnique({
-            where: { id: serviceId },
-            include: { serviceDays: true },
-        })
+        const service = await this.servicesRepository.findById(serviceId) as ServiceWithRelations
 
         if (!service) {
             throw new ServiceDayError("Service does not exist.", 404)
         }
 
         if (service.serviceDays.length === 0) {
-            throw new ServiceDayError("No service days found to update.", 400)
+            throw new ServiceDayError("No service days found to update.", 404)
         }
 
         if (date) {
-            const maximumDate = new Date(service.createdAt);
-            maximumDate.setDate(maximumDate.getDate() + 4);
-            if (date > maximumDate) {
+            const maximumDate = new Date(service.createdAt)
+            maximumDate.setDate(maximumDate.getDate() + 3)
+            const informedDate = new Date(date)
+
+            if (informedDate.getTime() > maximumDate.getTime()) {
                 throw new ServiceDayError("The informed date cannot be bigger than 4 days after the service was created.", 400)
             }
 
-            if (new Date(date) < new Date()) {
-                throw new ServiceDayError("The informed date must be after the current date.", 400)
+            if (informedDate.getTime() < new Date().getTime()) {
+                throw new ServiceDayError("The informed date must be bigger than the current date.", 400)
             }
         }
 
