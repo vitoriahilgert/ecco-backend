@@ -5,17 +5,17 @@ import { ValidateDocumentUseCase } from "../../use-cases/users/validateDocumentU
 import { UserError } from "../../use-cases/errors/user-errors";
 
 export async function userValidateDocument(request: FastifyRequest, reply: FastifyReply) {
-    const { email } = request.params as { email: string }
+    //const { email } = request.params as { email: string }
     const data = validateDocumentDTOSchema.parse(request.body)
 
     try {
         const usersRepository = new PrismaUsersRepository()
         const validateDocumentUseCase = new ValidateDocumentUseCase(usersRepository)
-        await validateDocumentUseCase.execute(email, data)
+        await validateDocumentUseCase.execute(data)
     } catch (error) {
         if (error instanceof UserError) {
             return reply.status(error.status).send({ message: error.message })
         }
     }
-    return reply.status(200)
+    return reply.status(200).send({ message: 'Document validated successfully' })
 }

@@ -31,8 +31,7 @@ export class PrismaUsersRepository implements UsersRepositories {
   ): Promise<boolean | null> {
     if (
       documentType ===
-      (('CPF' || 'RG' || 'Passaport') && documentBack && documentFront)
-    ) {
+      ('CPF' || 'RG' || 'Passaport') && documentBack && documentFront) {
       await prisma.user.update({
         where: { email },
         data: { verified: true },

@@ -6,8 +6,8 @@ import { ValidateDocumentDTO } from "../../dtos/user/validate-document-dto";
 export class ValidateDocumentUseCase {
     constructor(private usersRepositories: UsersRepositories) { }
 
-    async execute(email: string, data: ValidateDocumentDTO): Promise<void> {
-        const user = await this.usersRepositories.findbyEmail(email)
+    async execute(data: ValidateDocumentDTO): Promise<void> {
+        const user = await this.usersRepositories.findbyEmail(data.email)
 
         if (!user) {
             throw new UserNotFound()

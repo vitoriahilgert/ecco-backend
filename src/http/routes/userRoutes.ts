@@ -20,5 +20,5 @@ export async function userRoutes(app: FastifyInstance) {
   // autentificação
   app.get('/me', { onRequest: [verifyJWT] }, profile)
 
-  app.post('/validate', { onRequest: [verifyJWT] }, userValidateDocument)
+  app.post('/validateUser/:email', userValidateDocument)
 }
