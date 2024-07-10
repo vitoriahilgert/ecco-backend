@@ -6,6 +6,7 @@ export interface UsersRepositories {
   create(data: Prisma.UserCreateInput): Promise<User>
 
   validateDocument(
+    email: string,
     documentFront: string | undefined | null,
     documentBack: string | undefined | null,
     documentType: string | undefined | null,

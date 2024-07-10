@@ -24,6 +24,7 @@ export class PrismaUsersRepository implements UsersRepositories {
   }
 
   async validateDocument(
+    email: string,
     documentFront: string,
     documentBack: string,
     documentType: string,
@@ -32,6 +33,10 @@ export class PrismaUsersRepository implements UsersRepositories {
       documentType ===
       (('CPF' || 'RG' || 'Passaport') && documentBack && documentFront)
     ) {
+      await prisma.user.update({
+        where: { email },
+        data: { verified: true },
+      });
       return true
     } else {
       return false
