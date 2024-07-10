@@ -1,12 +1,13 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import { validateDocumentDTOSchema } from "../../dtos/user/validate-document-dto";
+import { ValidateDocumentDTO, validateDocumentDTOSchema } from "../../dtos/user/validate-document-dto";
 import { PrismaUsersRepository } from "../../repostiories/prisma/prisma-users-repository";
 import { ValidateDocumentUseCase } from "../../use-cases/users/validateDocumentUseCase";
 import { UserError } from "../../use-cases/errors/user-errors";
 
 export async function userValidateDocument(request: FastifyRequest, reply: FastifyReply) {
-    //const { email } = request.params as { email: string }
-    const data = validateDocumentDTOSchema.parse(request.body)
+    const { email } = request.params as { email: string }
+    const body = request.body as Omit<ValidateDocumentDTO, 'email'>
+    const data = validateDocumentDTOSchema.parse({ email, ...body })
 
     try {
         const usersRepository = new PrismaUsersRepository()
