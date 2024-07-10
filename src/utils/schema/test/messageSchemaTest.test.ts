@@ -1,3 +1,4 @@
+/*
 import { createMessageBodySchema, MessageResponseSchema, paramsIdSchema, updateMessageService } from '../message/messageSchema'
 
 describe('Message Schemas Validation', () => {
@@ -19,3 +20,4 @@ describe('Message Schemas Validation', () => {
     expect(() => createMessageBodySchema.parse(invalidData)).toThrow();
   });
 });
+*/

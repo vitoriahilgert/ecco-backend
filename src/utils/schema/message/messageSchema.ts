@@ -1,3 +1,4 @@
+/*
 import { buildJsonSchemas } from 'fastify-zod';
 import { z } from 'zod';
 
@@ -50,4 +51,4 @@ export const { schemas: messageSchemas, $ref } = buildJsonSchemas(
   },
   { $id: 'MessageSchemas' }
 );
-
+*/
