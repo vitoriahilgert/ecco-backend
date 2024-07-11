@@ -3,16 +3,8 @@ import { prisma } from '../../lib/prisma'
 import { UsersRepositories } from '../users-repository'
 
 export class PrismaUsersRepository implements UsersRepositories {
-  isValidateDocument(
-    documentFront: string | undefined | null,
-    documentBack: string | undefined | null,
-    documentType: string | undefined | null,
-  ): Promise<boolean> {
-    if (
-      documentType === ('CPF' || 'RG' || 'Passaport') &&
-      documentBack &&
-      documentFront
-    ) {
+  isFullname(fullname: string | undefined | null): Promise<boolean> {
+    if (fullname) {
       return Promise.resolve(true)
     } else {
       return Promise.resolve(false)
@@ -29,8 +21,11 @@ export class PrismaUsersRepository implements UsersRepositories {
     documentType: string,
   ): Promise<boolean | null> {
     if (
-      documentType ===
-      (('CPF' || 'RG' || 'Passaport') && documentBack && documentFront)
+      (documentType === 'RG' ||
+        documentType === 'CPF' ||
+        documentType === 'CNH') &&
+      documentBack &&
+      documentFront
     ) {
       return true
     } else {
@@ -62,6 +57,7 @@ export class PrismaUsersRepository implements UsersRepositories {
   }
 
   async update(email: string, data: Prisma.UserUpdateInput): Promise<User> {
+    console.log(data)
     return prisma.user.update({
       where: {
         email,

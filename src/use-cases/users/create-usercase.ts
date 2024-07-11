@@ -1,7 +1,7 @@
 import { hash } from 'bcryptjs'
 import { CreateUserDTO } from '../../dtos/user/user-dto'
 import { UsersRepositories } from '../../repostiories/users-repository'
-import { UserAlreadyExists } from '../errors/user-errors'
+import { UserAlreadyExists, FullnameIsRequired } from '../errors/user-errors'
 import { User } from '@prisma/client'
 
 export class CreateUserUseCase {
@@ -25,8 +25,14 @@ export class CreateUserUseCase {
 
     const userWithSameEmail = await this.usersRepositories.findbyEmail(email)
 
+    const fullname = await this.usersRepositories.isFullname(fullName)
+
     if (userWithSameEmail) {
       throw new UserAlreadyExists()
+    }
+
+    if (fullname === false) {
+      throw new FullnameIsRequired()
     }
 
     let validation = verified

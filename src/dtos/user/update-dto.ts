@@ -2,43 +2,17 @@ import { z } from 'zod'
 
 const documentTypeEnum = z.enum(['RG', 'CNH', 'Passport'])
 
-const createUpdateDTOSchema = z.object({
-  email: z.string().email(),
-  profilePicture: z
-    .string()
-    .nullable()
-    .optional()
-    .default(null)
-    .transform((value) => value ?? null),
-  password: z.string().min(6).optional(),
-  phoneNumber: z
-    .string()
-    .min(12)
-    .nullable()
-    .optional()
-    .default(null)
-    .transform((value) => value ?? null),
+const UpdateDTOSchema = z.object({
+  profilePicture: z.string().nullable().optional(),
+  password: z.string().min(6).optional().nullable(),
+  phoneNumber: z.string().min(12).nullable().optional(),
   fullName: z.string().min(8).optional(),
-  documentFront: z
-    .string()
-    .nullable()
-    .optional()
-    .default(null)
-    .transform((value) => value ?? null),
-  documentBack: z
-    .string()
-    .nullable()
-    .optional()
-    .default(null)
-    .transform((value) => value ?? null),
-  documentType: documentTypeEnum
-    .nullable()
-    .optional()
-    .default(null)
-    .transform((value) => value ?? null),
+  documentFront: z.string().nullable().optional(),
+  documentBack: z.string().nullable().optional(),
+  documentType: documentTypeEnum.nullable().optional(),
   verified: z.boolean().default(false).optional(),
 })
 
-type UpdateUserDTO = z.infer<typeof createUpdateDTOSchema>
+type UpdateUserDTO = z.infer<typeof UpdateDTOSchema>
 
-export { createUpdateDTOSchema, type UpdateUserDTO }
+export { UpdateDTOSchema, type UpdateUserDTO }

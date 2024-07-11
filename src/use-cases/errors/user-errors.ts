@@ -29,3 +29,9 @@ export class ResourceNotFound extends UserError {
     super('Resource not found', 404)
   }
 }
+
+export class FullnameIsRequired extends UserError {
+  constructor() {
+    super('Fullname is required', 404)
+  }
+}
