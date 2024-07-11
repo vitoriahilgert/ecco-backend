@@ -1,6 +1,6 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
 import { createUserDTOSchema } from '../../dtos/user/user-dto'
-import { PrismaUsersRepository } from '../../repostiories/prisma/prisma-users-repository'
+import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
 import { UserError } from '../../use-cases/errors/user-errors'
 import { CreateUserUseCase } from '../../use-cases/users/create-usercase'
 

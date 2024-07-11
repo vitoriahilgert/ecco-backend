@@ -1,5 +1,5 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
-import { PrismaUsersRepository } from '../../repostiories/prisma/prisma-users-repository'
+import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
 import { UserError } from '../../use-cases/errors/user-errors'
 import { GetUniqueUserUseCase } from '../../use-cases/users/getUniqueUserUseCase'
 

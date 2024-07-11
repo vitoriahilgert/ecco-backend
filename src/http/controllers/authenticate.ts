@@ -1,5 +1,5 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { PrismaUsersRepository } from '../../repostiories/prisma/prisma-users-repository'
+import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
 import { InvalidCredentialsError } from '../../use-cases/errors/user-errors'
 import { AuthenticateUserUseCase } from '../../use-cases/users/authenticate'
 import { createAuthenticateDTOSchema } from '../../dtos/user/authenticate-dto'

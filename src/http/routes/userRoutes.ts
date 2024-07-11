@@ -7,6 +7,7 @@ import { userGetUnique } from '../controllers/userGetUnique'
 import { profile } from '../controllers/profile'
 import { verifyJWT } from '../middlewares/verify-jwt'
 import { authenticate } from '../controllers/authenticate'
+import { userValidateDocument } from '../controllers/userValidateDocument'
 
 export async function userRoutes(app: FastifyInstance) {
   app.post('/user', userCreate)
@@ -18,4 +19,6 @@ export async function userRoutes(app: FastifyInstance) {
 
   // autentificação
   app.get('/me', { onRequest: [verifyJWT] }, profile)
+
+  app.put('/validateUser/:email', userValidateDocument)
 }

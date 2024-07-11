@@ -1,0 +1,17 @@
+import { z } from 'zod'
+
+const validateDocumentDTOSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(6).optional(),
+  phoneNumber: z.string().min(12).optional(),
+  fullName: z.string().min(8).optional(),
+  profilePicture: z.string().optional(),
+  documentFront: z.string(),
+  documentBack: z.string(),
+  documentType: z.string(),
+  verified: z.boolean().default(false).optional(),
+})
+
+type ValidateDocumentDTO = z.infer<typeof validateDocumentDTOSchema>
+
+export { validateDocumentDTOSchema, ValidateDocumentDTO }

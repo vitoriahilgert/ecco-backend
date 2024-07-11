@@ -3,7 +3,7 @@ import 'dotenv/config'
 
 const envSchema = z.object({
   DATABASE_URL: z.string(),
-  PORT: z.coerce.number().default(5433),
+  PORT: z.coerce.number().default(8000),
   NODE_ENV: z.string().default('development'),
   JWT_SECRET: z.string(),
 })

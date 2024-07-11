@@ -35,3 +35,15 @@ export class FullnameIsRequired extends UserError {
     super('Fullname is required', 404)
   }
 }
+
+export class DocumentAlreadyVerified extends UserError {
+  constructor() {
+    super('Document already verified', 409)
+  }
+}
+
+export class MissingData extends UserError {
+  constructor() {
+    super('Missing data', 400)
+  }
+}

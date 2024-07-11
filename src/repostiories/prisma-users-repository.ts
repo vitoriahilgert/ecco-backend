@@ -1,6 +1,6 @@
 import { Prisma, User } from '@prisma/client'
-import { prisma } from '../../lib/prisma'
-import { UsersRepositories } from '../users-repository'
+import { prisma } from '../lib/prisma'
+import { UsersRepositories } from './users-repository'
 
 export class PrismaUsersRepository implements UsersRepositories {
   isFullname(fullname: string | undefined | null): Promise<boolean> {
@@ -16,10 +16,10 @@ export class PrismaUsersRepository implements UsersRepositories {
   }
 
   async validateDocument(
-    documentFront: string,
-    documentBack: string,
-    documentType: string,
-  ): Promise<boolean | null> {
+    documentFront: string | undefined | null,
+    documentBack: string | undefined | null,
+    documentType: string | undefined | null,
+  ): Promise<boolean> {
     if (
       (documentType === 'RG' ||
         documentType === 'CPF' ||
