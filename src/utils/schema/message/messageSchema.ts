@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 import { buildJsonSchemas } from 'fastify-zod'
 import { z } from 'zod'
+=======
+/*
+import { buildJsonSchemas } from 'fastify-zod';
+import { z } from 'zod';
+>>>>>>> 5e4dc2ac219879f7c812a466b5ef6be50c3dc4dd
 
 export const messageCore = {
   date: z.date({
@@ -48,5 +54,11 @@ export const { schemas: messageSchemas, $ref } = buildJsonSchemas(
     paramsIdSchema,
     updateMessageService,
   },
+<<<<<<< HEAD
   { $id: 'MessageSchemas' },
 )
+=======
+  { $id: 'MessageSchemas' }
+);
+*/
+>>>>>>> 5e4dc2ac219879f7c812a466b5ef6be50c3dc4dd

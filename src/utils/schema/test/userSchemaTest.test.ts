@@ -1,9 +1,14 @@
+<<<<<<< HEAD
 import {
   createUserBodySchema,
   UserResponseSchema,
   paramsIdSchema,
   updateUserService,
 } from '../user/userSchema'
+=======
+/*
+import { createUserBodySchema, UserResponseSchema, paramsIdSchema, updateUserService } from '../user/userSchema';
+>>>>>>> 5e4dc2ac219879f7c812a466b5ef6be50c3dc4dd
 
 describe('User Schemas Validation', () => {
   it('should validate create user body schema', () => {
@@ -41,6 +46,13 @@ describe('User Schemas Validation', () => {
     expect(() => createUserBodySchema.parse(validData)).not.toThrow()
 
     // Testando dados inválidos
+<<<<<<< HEAD
     expect(() => createUserBodySchema.parse(invalidData)).toThrow()
   })
 })
+=======
+    expect(() => createUserBodySchema.parse(invalidData)).toThrow();
+  });
+});
+*/
+>>>>>>> 5e4dc2ac219879f7c812a466b5ef6be50c3dc4dd
