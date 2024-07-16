@@ -1,6 +1,7 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
 import { createReservationDTOSchema } from '../../../dtos/reservation/reservation-dto'
 import { ReservationError } from '../../../use-cases/errors/reservation-error'
+import { PrismaReservationRepository } from '../../../repository/prisma/prisma-reservation-repository'
 
 export async function createReservation(
   request: FastifyRequest,
@@ -9,7 +10,7 @@ export async function createReservation(
   const registerBodySchema = createReservationDTOSchema.parse(request.body)
   try {
     const reservationRepository = new PrismaReservationRepository()
-    const createReservationUseCase = new CreateReservationUseCase(
+    const createReservationUseCase = new createReservationUseCase(
       reservationRepository,
     )
     const reservation =
