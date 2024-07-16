@@ -8,9 +8,10 @@ import { profile } from '../controllers/user/profile'
 import { verifyJWT } from '../middlewares/verify-jwt'
 import { authenticate } from '../controllers/user/authenticate'
 import { userValidateDocument } from '../controllers/user/userValidateDocument'
+import { userCreateDocs } from './docs/createUserDocs'
 
 export async function userRoutes(app: FastifyInstance) {
-  app.post('/user', userCreate)
+  app.post('/user', { schema: userCreateDocs() }, userCreate)
   app.post('/sessions', authenticate)
   app.get('/user', userGet)
   app.get('/user/:email', userGetUnique)
