@@ -1,11 +1,14 @@
-import { app } from "./app";
-import { env } from "./env";
+import { app } from './app'
+import { env } from './env'
 
-app.listen({
-    port: env.PORT
-}).then(() => {
+app
+  .listen({
+    port: env.PORT,
+  })
+  .then(() => {
     console.log('Server is running')
-}).catch((err) => {
+  })
+  .catch((err) => {
     console.error(err)
     process.exit(1)
-})
+  })
