@@ -27,6 +27,7 @@ export class CreateReservationUseCase {
         // TODO: lógica de horário de início e horário de fim
         // os dias tem que ser um dos possíveis e os horários tem que corresponder ao horario do dia de serviço
 
+
         const createdReservation = await this.reservationsRepository.create({
             ...data
         })
