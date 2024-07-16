@@ -1,26 +1,29 @@
-import { nativeEnum, z } from 'zod'
+import { z } from 'zod'
 import { ReservationRejectionReason, ReservationStatus } from '@prisma/client'
 
 const createReservationDTOSchema = z.object({
   id: z.string().uuid(),
-  rejectionReason: z.nativeEnum(ReservationRejectionReason).optional(),
+  //rejectionReason: z.nativeEnum(ReservationRejectionReason).optional(),
   startingTime: z.date(),
   endTime: z.date(),
-  adressNumber: z.number(),
-  adressStreet: z.string(),
-  adressNeighborhood: z.string(),
-  adressCity: z.string(),
-  adressState: z.string(),
-  adressCEP: z.number(),
+  addressNumber: z.number(),
+  addressStreet: z.string(),
+  addressNeighborhood: z.string(),
+  addressCity: z.string(),
+  addressState: z.string(),
+  addressCEP: z.number(),
   comment: z.string().optional(),
   solicitationDate: z.date(),
   commentReviewForProvider: z.string(),
   ratingReviewForProvider: z.number().max(10).min(0),
   commentReviewForClient: z.string(),
   ratingReviewForClient: z.number().max(10).min(0),
-  status: z.nativeEnum(ReservationStatus),
+  //status: z.nativeEnum(ReservationStatus).default("REQUESTED"),
+  // Relacionamentos
+  userEmail: z.string().email(),
+  serviceId: z.string().uuid()
 })
 
-type ReservationDTO = z.infer<typeof createReservationDTOSchema>
+type CreateReservationDTO = z.infer<typeof createReservationDTOSchema>
 
-export { createReservationDTOSchema, type ReservationDTO }
+export { createReservationDTOSchema, type CreateReservationDTO }

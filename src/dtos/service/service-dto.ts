@@ -6,7 +6,7 @@ const createServiceDTOSchema = z.object({
     maxPrice: z.number().min(MIN_PRICE).optional(),
     minPrice: z.number().min(MIN_PRICE).optional(),
     fixedPrice: z.number().min(MIN_PRICE).optional(),
-    subCategoryId: z.string().regex(uuidRegex, 'Id must be in a UUID format.'),
+    subCategoryId: z.string().uuid(),
     userEmail: z.string().email(),
 })
 
@@ -15,10 +15,7 @@ const updateServiceDTOSchema = z.object({
     maxPrice: z.number().min(MIN_PRICE).optional(),
     minPrice: z.number().min(MIN_PRICE).optional(),
     fixedPrice: z.number().min(MIN_PRICE).optional(),
-    subCategoryId: z
-        .string()
-        .regex(uuidRegex, 'Id must be in a UUID format.')
-        .optional(),
+    subCategoryId: z.string().uuid().optional(),
 })
 
 const getServiceDTOSchema = z.object({
