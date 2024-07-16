@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
-import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
-import { GetUserProfileUseCase } from '../../use-cases/users/get-user-profile'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
+import { GetUserProfileUseCase } from '../../../use-cases/users/get-user-profile'
 
 export async function profile(request: FastifyRequest, reply: FastifyReply) {
   try {

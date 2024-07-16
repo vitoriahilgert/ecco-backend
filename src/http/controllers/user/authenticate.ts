@@ -1,8 +1,8 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
-import { InvalidCredentialsError } from '../../use-cases/errors/user-errors'
-import { AuthenticateUserUseCase } from '../../use-cases/users/authenticate'
-import { createAuthenticateDTOSchema } from '../../dtos/user/authenticate-dto'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
+import { InvalidCredentialsError } from '../../../use-cases/errors/user-errors'
+import { AuthenticateUserUseCase } from '../../../use-cases/users/authenticate'
+import { createAuthenticateDTOSchema } from '../../../dtos/user/authenticate-dto'
 
 export async function authenticate(
   request: FastifyRequest,

@@ -1,7 +1,7 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
-import { GetManyUserUseCase } from '../../use-cases/users/getmany-serucase'
-import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
-import { UserError } from '../../use-cases/errors/user-errors'
+import { GetManyUserUseCase } from '../../../use-cases/users/getmany-serucase'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
+import { UserError } from '../../../use-cases/errors/user-errors'
 
 export async function userGet(request: FastifyRequest, response: FastifyReply) {
   try {

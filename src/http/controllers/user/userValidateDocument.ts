@@ -1,8 +1,8 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
-import { validateDocumentDTOSchema } from '../../dtos/user/validate-document-dto'
-import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
-import { ValidateDocumentUseCase } from '../../use-cases/users/validateDocumentUseCase'
-import { UserError } from '../../use-cases/errors/user-errors'
+import { validateDocumentDTOSchema } from '../../../dtos/user/validate-document-dto'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
+import { ValidateDocumentUseCase } from '../../../use-cases/users/validateDocumentUseCase'
+import { UserError } from '../../../use-cases/errors/user-errors'
 
 export async function userValidateDocument(
   request: FastifyRequest,

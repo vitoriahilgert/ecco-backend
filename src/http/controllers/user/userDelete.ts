@@ -1,7 +1,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
-import { DeleteUserUseCase } from '../../use-cases/users/delete-usercase'
-import { UserError } from '../../use-cases/errors/user-errors'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
+import { DeleteUserUseCase } from '../../../use-cases/users/delete-usercase'
+import { UserError } from '../../../use-cases/errors/user-errors'
 
 export async function userDelete(
   request: FastifyRequest,

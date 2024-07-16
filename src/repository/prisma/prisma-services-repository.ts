@@ -1,7 +1,7 @@
 import { prisma } from '../../lib/prisma'
 import { Service, ServiceDay } from '@prisma/client'
 import { ServiceRepository } from '../services-repository'
-import { CreateServiceDTO } from '../../dtos/service-dto'
+import { CreateServiceDTO } from '../../dtos/service/service-dto'
 
 export interface ServiceWithRelations extends Service {
     serviceDays: ServiceDay[];

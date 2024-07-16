@@ -1,4 +1,4 @@
-import { GetServiceDayDTO } from "../../dtos/service-day-dto";
+import { GetServiceDayDTO } from "../../dtos/service/service-day-dto";
 import { ServiceDayRepository } from "../../repository/service-days-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceDayError } from "../errors/api-error";

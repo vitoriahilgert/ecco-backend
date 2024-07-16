@@ -1,5 +1,5 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { getServiceDTOSchema } from '../../../dtos/service-dto'
+import { getServiceDTOSchema } from '../../../dtos/service/service-dto'
 import { PrismaServicesRepository } from '../../../repository/prisma/prisma-services-repository'
 import { ServiceError } from '../../../use-cases/errors/api-error'
 import { DeleteServiceUseCase } from '../../../use-cases/services/delete-service-use-case'

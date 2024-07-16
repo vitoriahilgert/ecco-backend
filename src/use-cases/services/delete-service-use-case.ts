@@ -1,4 +1,4 @@
-import { GetServiceDTO } from "../../dtos/service-dto";
+import { GetServiceDTO } from "../../dtos/service/service-dto";
 import { ServiceRepository } from "../../repository/services-repository";
 import { ServiceError } from "../errors/api-error";
 import { ServiceDayRepository } from "../../repository/service-days-repository";

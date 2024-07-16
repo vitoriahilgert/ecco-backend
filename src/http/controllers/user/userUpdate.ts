@@ -1,8 +1,8 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
-import { UserError } from '../../use-cases/errors/user-errors'
-import { UpdateUserUseCase } from '../../use-cases/users/updateUserUseCase'
-import { UpdateDTOSchema } from '../../dtos/user/update-dto'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
+import { UserError } from '../../../use-cases/errors/user-errors'
+import { UpdateUserUseCase } from '../../../use-cases/users/updateUserUseCase'
+import { UpdateDTOSchema } from '../../../dtos/user/update-dto'
 
 export async function userUpdate(
   request: FastifyRequest,

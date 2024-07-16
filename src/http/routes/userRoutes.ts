@@ -1,13 +1,13 @@
 import { FastifyInstance } from 'fastify'
-import { userCreate } from '../controllers/userCreate'
-import { userGet } from '../controllers/userGet'
-import { userDelete } from '../controllers/userDelete'
-import { userUpdate } from '../controllers/userUpdate'
-import { userGetUnique } from '../controllers/userGetUnique'
-import { profile } from '../controllers/profile'
+import { userCreate } from '../controllers/user/userCreate'
+import { userGet } from '../controllers/user/userGet'
+import { userDelete } from '../controllers/user/userDelete'
+import { userUpdate } from '../controllers/user/userUpdate'
+import { userGetUnique } from '../controllers/user/userGetUnique'
+import { profile } from '../controllers/user/profile'
 import { verifyJWT } from '../middlewares/verify-jwt'
-import { authenticate } from '../controllers/authenticate'
-import { userValidateDocument } from '../controllers/userValidateDocument'
+import { authenticate } from '../controllers/user/authenticate'
+import { userValidateDocument } from '../controllers/user/userValidateDocument'
 
 export async function userRoutes(app: FastifyInstance) {
   app.post('/user', userCreate)

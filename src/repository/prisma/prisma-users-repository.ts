@@ -1,6 +1,6 @@
 import { Prisma, User } from '@prisma/client'
-import { prisma } from '../lib/prisma'
-import { UsersRepositories } from './users-repository'
+import { prisma } from '../../lib/prisma'
+import { UsersRepositories } from '../repository/users-repository'
 
 export class PrismaUsersRepository implements UsersRepositories {
   isFullname(fullname: string | undefined | null): Promise<boolean> {

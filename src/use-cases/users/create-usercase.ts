@@ -1,6 +1,6 @@
 import { hash } from 'bcryptjs'
 import { CreateUserDTO } from '../../dtos/user/user-dto'
-import { UsersRepositories } from '../../repostiories/users-repository'
+import { UsersRepositories } from '../../repository/users-repository'
 import { UserAlreadyExists, FullnameIsRequired } from '../errors/user-errors'
 import { User } from '@prisma/client'
 

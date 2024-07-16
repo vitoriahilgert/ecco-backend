@@ -1,8 +1,8 @@
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { createUserDTOSchema } from '../../dtos/user/user-dto'
-import { PrismaUsersRepository } from '../../repostiories/prisma-users-repository'
-import { UserError } from '../../use-cases/errors/user-errors'
-import { CreateUserUseCase } from '../../use-cases/users/create-usercase'
+import { createUserDTOSchema } from '../../../dtos/user/user-dto'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
+import { UserError } from '../../../use-cases/errors/user-errors'
+import { CreateUserUseCase } from '../../../use-cases/users/create-usercase'
 
 export async function userCreate(
   request: FastifyRequest,

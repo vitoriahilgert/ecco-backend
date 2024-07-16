@@ -1,5 +1,5 @@
 import { FastifyReply, FastifyRequest } from "fastify"
-import { getServiceDayDTOSchema } from "../../../dtos/service-day-dto"
+import { getServiceDayDTOSchema } from "../../../dtos/service/service-day-dto"
 import { PrismaServiceDaysRepository } from "../../../repository/prisma/prisma-service-days-repository"
 import { ServiceDayError } from "../../../use-cases/errors/api-error"
 import { GetServiceDayByIdUseCase } from "../../../use-cases/service-days/get-service-day-by-id-use-case"
