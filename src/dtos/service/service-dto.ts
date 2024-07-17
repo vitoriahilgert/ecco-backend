@@ -33,4 +33,5 @@ export {
     type CreateServiceDTO,
     type UpdateServiceDTO,
     type GetServiceDTO,
+    MIN_PRICE
 }
