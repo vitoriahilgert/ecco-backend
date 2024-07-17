@@ -10,10 +10,10 @@ import { swaggerDocumentation } from './swaggerDocs'
 export const app = fastify()
 
 swaggerDocumentation(app)
-app.register(userRoutes, { prefix: '/user' })
-app.register(servicesRoutes, { prefix: '/service' })
-app.register(serviceDayRoutes, { prefix: '/service-day' })
-app.register(reservationRoutes, { prefix: '/reservation' })
+app.register(userRoutes)
+app.register(servicesRoutes)
+app.register(serviceDayRoutes)
+app.register(reservationRoutes)
 
 app.register(fastifyJwt, {
   secret: env.JWT_SECRET,

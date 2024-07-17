@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { ReservationRejectionReason, ReservationStatus } from '@prisma/client'
 
 const createReservationDTOSchema = z.object({
-  id: z.string().uuid(),
+  //id: z.string().uuid(),
   //rejectionReason: z.nativeEnum(ReservationRejectionReason).optional(),
   startingTime: z.date(),
   endTime: z.date(),

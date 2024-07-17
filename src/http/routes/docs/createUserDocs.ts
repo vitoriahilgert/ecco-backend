@@ -4,9 +4,9 @@ export function userCreateDocs() {
     tags: ['user'],
     body: {
       type: 'object',
-      required: ['name', 'email', 'password'],
+      required: ['fullName', 'email', 'password', 'phoneNumber'],
       properties: {
-        fullname: { type: 'string' },
+        fullName: { type: 'string' },
         email: { type: 'string' },
         password: { type: 'string' },
         phoneNumber: { type: 'string' },
