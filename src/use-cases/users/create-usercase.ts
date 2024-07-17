@@ -34,7 +34,6 @@ export class CreateUserUseCase {
     if (fullname === false) {
       throw new FullnameIsRequired()
     }
-
     let validation = verified
     if (documentFront && documentBack && documentType) {
       const validateDocument = await this.usersRepositories.validateDocument(

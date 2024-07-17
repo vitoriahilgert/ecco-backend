@@ -1,7 +1,6 @@
 import fastifySwagger from '@fastify/swagger'
 import { FastifyInstance } from 'fastify'
 import fastifySwaggerUI from '@fastify/swagger-ui'
-;('@fastify/swagger-ui')
 export async function swaggerDocumentation(app: FastifyInstance) {
   app.register(fastifySwagger, {
     openapi: {

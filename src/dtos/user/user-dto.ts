@@ -4,44 +4,13 @@ const documentTypeEnum = z.enum(['RG', 'CNH', 'Passport'])
 
 const createUserDTOSchema = z.object({
   email: z.string().email(),
-  profilePicture: z
-    .string()
-    .optional()
-    .nullable()
-    .transform((value) => {
-      if (value === undefined) {
-        return null
-      }
-
-      return value
-    }),
+  profilePicture: z.string().optional().nullable(),
   password: z.string().min(6),
-  phoneNumber: z.string().min(12),
-  fullName: z.string().min(8),
-  documentFront: z
-    .string()
-    .optional()
-    .transform((value) => {
-      if (value === undefined) {
-        return null
-      }
-      return value
-    }),
-  documentBack: z
-    .string()
-    .optional()
-    .transform((value) => {
-      if (value === undefined) {
-        return null
-      }
-      return value
-    }),
-  documentType: documentTypeEnum.optional().transform((value) => {
-    if (value === undefined) {
-      return null
-    }
-    return value
-  }),
+  phoneNumber: z.string().min(11),
+  fullName: z.string().min(6),
+  documentFront: z.string().optional().nullable(),
+  documentBack: z.string().optional().nullable(),
+  documentType: documentTypeEnum.optional().nullable(),
   verified: z.boolean().optional().default(false),
 })
 

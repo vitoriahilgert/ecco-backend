@@ -4,7 +4,7 @@ import { UsersRepositories } from '../../repository/users-repository'
 
 export class PrismaUsersRepository implements UsersRepositories {
   isFullname(fullname: string | undefined | null): Promise<boolean> {
-    if (fullname) {
+    if (fullname !== null && fullname !== undefined) {
       return Promise.resolve(true)
     } else {
       return Promise.resolve(false)

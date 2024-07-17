@@ -17,7 +17,7 @@ export interface UsersRepositories {
 
   update(email: string, data: Prisma.UserUpdateInput): Promise<User>
 
-  isFullname(fullname: string): Promise<boolean>
+  isFullname(fullname: string | undefined | null): Promise<boolean>
 
   // async findUnique(where: Prisma.UserWhereUniqueInput): Promise<Prisma.User | null> {
   //     return prisma.user.findUnique({where})

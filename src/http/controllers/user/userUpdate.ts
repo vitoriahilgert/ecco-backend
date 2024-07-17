@@ -10,7 +10,6 @@ export async function userUpdate(
 ) {
   const { email } = request.params as { email: string }
   const registerBodySchema = UpdateDTOSchema.parse(request.body)
-  console.log(email, registerBodySchema)
 
   try {
     const userRepository = new PrismaUsersRepository()
