@@ -1,4 +1,4 @@
-import { MIN_PRICE } from '../../../../dtos/service/service-dto'
+import { MIN_PRICE } from '../../../../dtos/service/service-dto';
 
 export function createServiceDocs() {
     const schema = {
@@ -52,12 +52,12 @@ export function createServiceDocs() {
                 properties: {
                     message: { type: 'string' },
                 },
-                examples: {
-                    missingPrice: { summary: 'A price must be informed.', value: { message: 'A price must be informed.' } },
-                    bothPriceTypes: { summary: 'The price must be informed as a range OR as a fixed value, it cannot be both.', value: { message: 'The price must be informed as a range OR as a fixed value, it cannot be both.' } },
-                    incompletePriceRange: { summary: 'The full price range needs to be informed.', value: { message: 'The full price range needs to be informed.' } },
-                    invalidPriceRange: { summary: 'The minimum price must be smaller than the maximum price.', value: { message: 'The minimum price must be smaller than the maximum price.' } },
-                }
+                examples: [
+                    { summary: 'A price must be informed.', value: { message: 'A price must be informed.' } },
+                    { summary: 'The price must be informed as a range OR as a fixed value, it cannot be both.', value: { message: 'The price must be informed as a range OR as a fixed value, it cannot be both.' } },
+                    { summary: 'The full price range needs to be informed.', value: { message: 'The full price range needs to be informed.' } },
+                    { summary: 'The minimum price must be smaller than the maximum price.', value: { message: 'The minimum price must be smaller than the maximum price.' } },
+                ]
             },
             404: {
                 description: 'Not Found',
@@ -65,17 +65,10 @@ export function createServiceDocs() {
                 properties: {
                     message: { type: 'string' },
                 },
-                examples: {
-                    userNotFound: { summary: 'User does not exist.', value: { message: 'User does not exist.' } },
-                    subCategoryNotFound: { summary: 'SubCategory does not exist.', value: { message: 'SubCategory does not exist.' } },
-                }
-            },
-            409: {
-                description: 'Conflict - Service already exists',
-                type: 'object',
-                properties: {
-                    message: { type: 'string' },
-                },
+                examples: [
+                    { summary: 'User does not exist.', value: { message: 'User does not exist.' } },
+                    { summary: 'SubCategory does not exist.', value: { message: 'SubCategory does not exist.' } },
+                ]
             },
         },
     }

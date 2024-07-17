@@ -1,7 +1,7 @@
 export function deleteServiceDocs() {
     const schema = {
         description: 'Delete an existing service',
-        tags: ['user'],
+        tags: ['service'],
         params: {
             type: 'object',
             required: ['id'],
@@ -13,12 +13,9 @@ export function deleteServiceDocs() {
             },
         },
         response: {
-            200: {
+            204: {
                 description: 'Service deleted successfully',
-                type: 'object',
-                properties: {
-                    message: { type: 'string' },
-                },
+                type: 'object'
             },
             404: {
                 description: 'Service not found',
@@ -26,14 +23,10 @@ export function deleteServiceDocs() {
                 properties: {
                     message: { type: 'string' },
                 },
-            },
-            409: {
-                description: 'Conflict - Unable to delete service',
-                type: 'object',
-                properties: {
-                    message: { type: 'string' },
-                },
-            },
+                examples: [
+                    { summary: 'Service does not exist.', value: { message: 'Service does not exist.' } },
+                ]
+            }
         },
     }
     return schema

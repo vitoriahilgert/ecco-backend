@@ -1,7 +1,7 @@
 export function createServiceDaysDocs() {
     const schema = {
         description: 'Create service days for a specific service',
-        tags: ['service'],
+        tags: ['service-day'],
         body: {
             type: 'object',
             required: ['serviceId', 'period', 'date'],
@@ -37,11 +37,15 @@ export function createServiceDaysDocs() {
                 },
             },
             400: {
-                description: 'Bad Request - The informed date must be bigger than the current date or the informed date cannot be bigger than 4 days after the service was created.',
+                description: 'Bad Request',
                 type: 'object',
                 properties: {
                     message: { type: 'string' },
                 },
+                examples: [
+                    { summary: 'The informed date cannot be bigger than 4 days after the service was created.', value: { message: 'The informed date cannot be bigger than 4 days after the service was created.' } },
+                    { summary: 'The informed date must be bigger than the current date.', value: { message: 'The informed date must be bigger than the current date.' } },
+                ]
             },
             404: {
                 description: 'Service not found',
@@ -49,15 +53,21 @@ export function createServiceDaysDocs() {
                 properties: {
                     message: { type: 'string' },
                 },
+                examples: [
+                    { summary: 'Service does not exist.', value: { message: 'Service does not exist.' } },
+                ]
             },
             409: {
-                description: 'Conflict - The service days have already been informed',
+                description: 'Conflict - Service days already informed',
                 type: 'object',
                 properties: {
                     message: { type: 'string' },
                 },
+                examples: [
+                    { summary: 'The service days have already been informed.', value: { message: 'The service days have already been informed.' } },
+                ]
             },
         },
     }
-    return schema
+    return schema;
 }

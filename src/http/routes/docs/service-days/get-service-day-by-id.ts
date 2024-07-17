@@ -29,6 +29,9 @@ export function getServiceDayByIdDocs() {
                 properties: {
                     message: { type: 'string' },
                 },
+                examples: [
+                    { summary: 'Service day does not exist.', value: { message: 'Service day does not exist.' } },
+                ]
             },
         },
     }
