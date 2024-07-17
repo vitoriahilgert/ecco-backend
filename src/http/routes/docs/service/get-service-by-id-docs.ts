@@ -1,7 +1,7 @@
 export function getServiceByIdDocs() {
     const schema = {
         description: 'Get a service by its ID',
-        tags: ['service'],
+        tags: ['Service'],
         params: {
             type: 'object',
             required: ['id'],

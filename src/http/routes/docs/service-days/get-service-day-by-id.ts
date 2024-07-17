@@ -1,7 +1,7 @@
 export function getServiceDayByIdDocs() {
     const schema = {
         description: 'Get a service day by its ID',
-        tags: ['service-day'],
+        tags: ['ServiceDay'],
         params: {
             type: 'object',
             required: ['id'],

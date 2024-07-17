@@ -1,7 +1,7 @@
 export function deleteUserDocs() {
   const schema = {
     description: 'Delete a user by email',
-    tags: ['user'],
+    tags: ['User'],
     params: {
       type: 'object',
       properties: {

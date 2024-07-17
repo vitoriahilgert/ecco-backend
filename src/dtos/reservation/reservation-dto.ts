@@ -14,7 +14,7 @@ const createReservationDTOSchema = z.object({
   addressCEP: z.number(),
   comment: z.string().optional(),
   solicitationDate: z.date(),
-  commentReviewForProvider: z.string(),
+  commentReviewForProvider: z.string().optional(),
   ratingReviewForProvider: z.number().max(10).min(0),
   commentReviewForClient: z.string(),
   ratingReviewForClient: z.number().max(10).min(0),

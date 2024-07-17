@@ -15,10 +15,6 @@ export class CreateUserUseCase {
       password,
       phoneNumber,
       fullName,
-      documentFront,
-      documentBack,
-      documentType,
-      verified,
     } = data
 
     const password_hash = await hash(password, 6)
@@ -34,30 +30,13 @@ export class CreateUserUseCase {
     if (fullname === false) {
       throw new FullnameIsRequired()
     }
-    let validation = verified
-    if (documentFront && documentBack && documentType) {
-      const validateDocument = await this.usersRepositories.validateDocument(
-        documentBack,
-        documentFront,
-        documentType,
-      )
-
-      if (validateDocument) {
-        validation = true
-      } else {
-        validation = false
-      }
-    }
+  
     const createUser = await this.usersRepositories.create({
       email,
       profilePicture,
       password: password_hash,
       phoneNumber,
-      fullName,
-      documentFront,
-      documentBack,
-      documentType,
-      verified: validation,
+      fullName
     })
     return createUser
   }

@@ -1,7 +1,7 @@
 export function autenticateDocs() {
   const schema = {
     description: 'Authenticate a user',
-    tags: ['user'],
+    tags: ['User'],
     body: {
       type: 'object',
       properties: {

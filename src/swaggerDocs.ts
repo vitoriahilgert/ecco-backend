@@ -13,14 +13,14 @@ export async function swaggerDocumentation(app: FastifyInstance) {
       },
       servers: [
         {
-          url: 'http://localhost:8000',
+          url: 'http://localhost:5432',
           description: 'Development server',
         },
       ],
       tags: [
         { name: 'User', description: 'User related end-points' },
         { name: 'Service', description: 'Service related end-points' },
-        { name: 'ServiceDays', description: 'Service days related end-points' },
+        { name: 'ServiceDay', description: 'Service days related end-points' },
       ],
       components: {
         securitySchemes: {

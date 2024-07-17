@@ -8,7 +8,6 @@ export async function userCreate(
   request: FastifyRequest,
   response: FastifyReply,
 ) {
-  console.log('aqui')
   const registerBodySchema = createUserDTOSchema.parse(request.body)
 
   try {
