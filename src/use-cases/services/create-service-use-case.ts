@@ -4,10 +4,12 @@ import { ServiceRepository } from "../../repository/services-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceError } from "../errors/api-error";
 import { SubCategoryRepository } from "../../repository/subcategories-repository";
+import { UsersRepositories } from "../../repository/users-repository";
 
 export class CreateServiceUseCase {
     constructor(private servicesRepository: ServiceRepository,
-        private subCategoriesRepository: SubCategoryRepository
+        private subCategoriesRepository: SubCategoryRepository,
+        private usersRepository: UsersRepositories
     ) { }
 
     async execute(data: CreateServiceDTO): Promise<Service> {
@@ -19,11 +21,7 @@ export class CreateServiceUseCase {
             userEmail
         } = data
 
-        // TODO: usar o método findByEmail do repositório do User
-        // quando ele estiver na branch develop
-        const user = await prisma.user.findUnique({
-            where: { email: userEmail }
-        })
+        const user = await this.usersRepository.findbyEmail(userEmail)
 
         if (!user) {
             throw new ServiceError("User does not exist.", 404)

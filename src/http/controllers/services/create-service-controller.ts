@@ -4,13 +4,15 @@ import { CreateServiceUseCase } from '../../../use-cases/services/create-service
 import { PrismaServicesRepository } from '../../../repository/prisma/prisma-services-repository'
 import { ServiceError } from '../../../use-cases/errors/api-error'
 import { PrismaSubCategoryRepository } from '../../../repository/prisma/prisma-subcategories-repository'
+import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
 
 export async function createService(request: FastifyRequest, reply: FastifyReply) {
   const data = createServiceDTOSchema.parse(request.body)
   try {
     const servicesRepository = new PrismaServicesRepository()
+    const usersRepository = new PrismaUsersRepository()
     const subCategoriesRepository = new PrismaSubCategoryRepository()
-    const createServiceUseCase = new CreateServiceUseCase(servicesRepository, subCategoriesRepository)
+    const createServiceUseCase = new CreateServiceUseCase(servicesRepository, subCategoriesRepository, usersRepository)
     await createServiceUseCase.execute(data)
     return reply.status(201).send(data)
 

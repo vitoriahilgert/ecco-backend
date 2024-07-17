@@ -1,7 +1,9 @@
 import { Prisma, Reservation } from '@prisma/client'
-
+import { CreateReservationDTO } from '../dtos/reservation/reservation-dto'
 export interface ReservationRepository {
-  create(data: Prisma.ReservationCreateInput): Promise<Reservation>
+  create(data: CreateReservationDTO): Promise<Reservation>
+
+  create(data: CreateReservationDTO): Promise<Reservation>
   findMany(): Promise<Reservation[]>
   delete(id: string): Promise<void>
   findbyId(id: string): Promise<Reservation | null>

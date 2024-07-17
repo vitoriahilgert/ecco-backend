@@ -20,11 +20,3 @@ export class DeleteServiceUseCase {
         await this.servicesRepository.remove(id)
     }
 }
-
-/*
-TODO:
-analisar o que fazer em relação à data
-implementar update serviceDays, que consiste em atualizar os dias 
-    informando o dia inicial
-    ou atualizar o período de todos os dias
-*/
