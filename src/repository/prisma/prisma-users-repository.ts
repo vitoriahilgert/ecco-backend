@@ -66,6 +66,14 @@ export class PrismaUsersRepository implements UsersRepositories {
     })
   }
 
+  async findbyPhoneNumber(phoneNumber: string): Promise<User | null> {
+    return prisma.user.findUnique({
+      where: {
+        phoneNumber,
+      },
+    })
+  }
+
   // async getUnique(email: string): Promise<User> {
   //   return prisma.user.findUnique({
   //     where: {

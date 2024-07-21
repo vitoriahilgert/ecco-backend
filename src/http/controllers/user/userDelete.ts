@@ -13,10 +13,11 @@ export async function userDelete(
     const userRepository = new PrismaUsersRepository()
     const createUserUseCase = new DeleteUserUseCase(userRepository)
     await createUserUseCase.execute(email)
+    return response.status(204).send({ message: 'User deleted with success' })
   } catch (error) {
     if (error instanceof UserError) {
       return response.status(error.status).send({ message: error.message })
     }
   }
-  return response.status(204).send()
+  return response.status(400).send({ message: 'Bad Request' })
 }

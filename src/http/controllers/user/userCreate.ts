@@ -14,7 +14,7 @@ export async function userCreate(
     const userRepository = new PrismaUsersRepository()
     const createUserUseCase = new CreateUserUseCase(userRepository)
     const user = await createUserUseCase.execute(registerBodySchema)
-    return response.status(201).send({ user })
+    return response.status(201).send(user)
   } catch (error) {
     if (error instanceof UserError) {
       return response.status(error.status).send({ message: error.message })
