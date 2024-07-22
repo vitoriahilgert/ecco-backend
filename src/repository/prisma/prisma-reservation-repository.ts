@@ -4,6 +4,9 @@ import { ReservationRepository } from '../reservation-repository'
 import { CreateReservationDTO } from '../../dtos/reservation/reservation-dto'
 
 export class PrismaReservationRepository implements ReservationRepository {
+  findbyId(id: string): Promise<Reservation | null> {
+    throw new Error('Method not implemented.')
+  }
   async create(data: CreateReservationDTO) {
     const reservation = await prisma.reservation.create({
       data,
@@ -22,7 +25,7 @@ export class PrismaReservationRepository implements ReservationRepository {
     })
   }
 
-  findbyId(id: string): Promise<Reservation | null> {
+  findById(id: string): Promise<Reservation | null> {
     return prisma.reservation.findUnique({
       where: {
         id,
