@@ -81,11 +81,11 @@ model Reservation {
   addressState             String                      @db.VarChar(255)
   addressCEP               Int                         @db.Integer
   comment                  String?                     @db.VarChar(255)
-  solicitationDate         DateTime
-  commentReviewForProvider String                      @db.VarChar(255)
-  ratingReviewForProvider  Int                         @db.Integer
-  commentReviewForClient   String                      @db.VarChar(255)
-  ratingReviewForClient    Int                         @db.Integer
+  solicitationDate         DateTime                    @default(now())
+  commentReviewForProvider String?                     @db.VarChar(255)
+  ratingReviewForProvider  Int?                        @db.Integer
+  commentReviewForClient   String?                     @db.VarChar(255)
+  ratingReviewForClient    Int?                        @db.Integer
   status                   ReservationStatus           @default(REQUESTED)
 
   // User

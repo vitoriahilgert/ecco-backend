@@ -1,7 +1,7 @@
 export function createServiceDaysDocs() {
     const schema = {
         description: 'Create service days for a specific service',
-        tags: ['service-day'],
+        tags: ['Service-day'],
         body: {
             type: 'object',
             required: ['serviceId', 'period', 'date'],
@@ -17,7 +17,6 @@ export function createServiceDaysDocs() {
                 },
                 date: {
                     type: 'string',
-                    format: 'date',
                     pattern: '^\\d{2}/\\d{2}/\\d{4}$',
                     description: 'Date must be in DD/MM/YYYY format'
                 },
