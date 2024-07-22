@@ -3,7 +3,7 @@ import { MIN_PRICE } from '../../../../dtos/service/service-dto';
 export function createServiceDocs() {
     const schema = {
         description: 'Create a new service',
-        tags: ['service'],
+        tags: ['Service'],
         body: {
             type: 'object',
             required: ['userEmail', 'subCategoryId'],

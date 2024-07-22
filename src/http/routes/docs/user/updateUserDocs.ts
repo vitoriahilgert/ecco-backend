@@ -1,7 +1,7 @@
 export function updateUserDocs() {
   const schema = {
     description: 'Update a user by email',
-    tags: ['user'],
+    tags: ['User'],
     params: {
       type: 'object',
       properties: {

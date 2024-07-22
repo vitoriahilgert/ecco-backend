@@ -1,7 +1,7 @@
 export function validateUserDocs() {
   const schema = {
     description: 'Validate a user document',
-    tags: ['user'],
+    tags: ['User'],
     params: {
       type: 'object',
       properties: {

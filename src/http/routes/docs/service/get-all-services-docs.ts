@@ -1,7 +1,7 @@
 export function getAllServicesDocs() {
     const schema = {
         description: 'Get all services',
-        tags: ['service'],
+        tags: ['Service'],
         response: {
             200: {
                 description: 'A list of services',

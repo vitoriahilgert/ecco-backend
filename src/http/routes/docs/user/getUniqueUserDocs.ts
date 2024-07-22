@@ -1,7 +1,7 @@
 export function getUniqueUserDocs() {
   const schema = {
     description: 'Get a user by email',
-    tags: ['user'],
+    tags: ['User'],
     params: {
       type: 'object',
       properties: {
