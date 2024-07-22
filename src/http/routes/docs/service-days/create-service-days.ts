@@ -17,7 +17,6 @@ export function createServiceDaysDocs() {
                 },
                 date: {
                     type: 'string',
-                    format: 'date',
                     pattern: '^\\d{2}/\\d{2}/\\d{4}$',
                     description: 'Date must be in DD/MM/YYYY format'
                 },
