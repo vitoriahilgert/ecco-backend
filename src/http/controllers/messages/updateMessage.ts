@@ -12,8 +12,8 @@ export async function updateMessage(request: FastifyRequest, reply: FastifyReply
     try {
         const messagesRepository = new PrismaMessagesRepository()
         const updateMessageUseCase = new UpdateMessageUseCase(messagesRepository)
-        await updateMessageUseCase.execute(id, data)
-        return reply.status(200).send(data)
+        const message = await updateMessageUseCase.execute(id, data)
+        return reply.status(200).send(message)
     } catch (error) {
         if (error instanceof MessageError) {
             reply.status(error.status).send({

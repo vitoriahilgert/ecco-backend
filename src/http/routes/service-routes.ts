@@ -11,7 +11,7 @@ import { getAllServicesDocs } from './docs/service/get-all-services-docs'
 
 export async function servicesRoutes(app: FastifyInstance) {
   app.post('/service', { schema: createServiceDocs() }, createService)
-  app.patch('/service', updateService)
+  app.patch('/service/:id', updateService)
   app.delete('/service/:id', { schema: deleteServiceDocs() }, deleteService)
   app.get('/service/:id', { schema: getServiceByIdDocs() }, getServiceById)
   app.get('/service', { schema: getAllServicesDocs() }, getAllServices)

@@ -13,8 +13,8 @@ export async function createService(request: FastifyRequest, reply: FastifyReply
     const usersRepository = new PrismaUsersRepository()
     const subCategoriesRepository = new PrismaSubCategoryRepository()
     const createServiceUseCase = new CreateServiceUseCase(servicesRepository, subCategoriesRepository, usersRepository)
-    await createServiceUseCase.execute(data)
-    return reply.status(201).send(data)
+    const service = await createServiceUseCase.execute(data)
+    return reply.status(201).send(service)
 
   } catch (error) {
     if (error instanceof ServiceError) {

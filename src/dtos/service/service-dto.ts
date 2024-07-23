@@ -11,7 +11,7 @@ const createServiceDTOSchema = z.object({
 })
 
 const updateServiceDTOSchema = z.object({
-    id: z.string().uuid(),
+    //id: z.string().uuid(),
     maxPrice: z.number().min(MIN_PRICE).optional(),
     minPrice: z.number().min(MIN_PRICE).optional(),
     fixedPrice: z.number().min(MIN_PRICE).optional(),
