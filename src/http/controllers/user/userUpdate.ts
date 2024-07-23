@@ -4,10 +4,7 @@ import { UserError } from '../../../use-cases/errors/user-errors'
 import { UpdateUserUseCase } from '../../../use-cases/users/updateUserUseCase'
 import { UpdateDTOSchema } from '../../../dtos/user/update-dto'
 
-export async function userUpdate(
-  request: FastifyRequest,
-  response: FastifyReply,
-) {
+export async function userUpdate(request: FastifyRequest, response: FastifyReply,) {
   const { email } = request.params as { email: string }
   const registerBodySchema = UpdateDTOSchema.parse(request.body)
 

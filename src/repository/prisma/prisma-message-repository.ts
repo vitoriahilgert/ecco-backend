@@ -11,9 +11,6 @@ export class PrismaMessagesRepository implements MessagesRepository {
     })
     return message
   }
-  async findMany(): Promise<Message[] | null> {
-    return prisma.message.findMany()
-  }
 
   async delete(id: string): Promise<void> {
     await prisma.message.delete({
@@ -23,15 +20,7 @@ export class PrismaMessagesRepository implements MessagesRepository {
     })
   }
 
-  findbyId(id: string): Promise<Message | null> {
-    return prisma.message.findUnique({
-      where: {
-        id,
-      },
-    })
-  }
-
-  update(
+  async update(
     id: string,
     data: Prisma.MessageUpdateInput,
   ): Promise<Message> {
@@ -43,18 +32,17 @@ export class PrismaMessagesRepository implements MessagesRepository {
     })
   }
 
-  findUnique(id: string): Promise<Message | null> {
+  async findById(id: string): Promise<Message | null> {
     return prisma.message.findUnique({
       where: {
         id,
       },
     })
   }
-  findById(id: string): Promise<Message | null> {
-    return prisma.message.findUnique({
-      where: {
-        id,
-      },
+
+  async findByReservation(id: string): Promise<Message[] | null> {
+    return await prisma.message.findMany({
+      where: { reservationID: id }
     })
   }
 }

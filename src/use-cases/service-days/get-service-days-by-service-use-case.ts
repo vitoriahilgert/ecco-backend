@@ -10,8 +10,6 @@ export class GetServiceDaysByServiceUseCase {
     async execute(data: GetServiceDayDTO): Promise<ServiceDay[]> {
         const serviceDays = await this.serviceDaysRepository.findByService(data.id)
 
-        console.log(data.id)
-
         if (!serviceDays) {
             throw new ServiceDayError("Service does not exist.", 404)
         }

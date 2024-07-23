@@ -2,11 +2,24 @@ import { z } from "zod"
 
 const createMessageDTOSchema = z.object({
     message: z.string(),
-    //id: z.string().uuid(),
     userEmail: z.string().email(),
     reservationID: z.string().uuid()
 })
 
-type createMessageDTO = z.infer<typeof createMessageDTOSchema>
+const getMessageDTOSchema = z.object({
+    id: z.string().uuid()
+})
 
-export { createMessageDTOSchema, type createMessageDTO }
+const updateMessageDTOSchema = z.object({
+    message: z.string()
+})
+
+type createMessageDTO = z.infer<typeof createMessageDTOSchema>
+type getMessageDTO = z.infer<typeof getMessageDTOSchema>
+type updateMessageDTO = z.infer<typeof updateMessageDTOSchema>
+
+export {
+    createMessageDTOSchema, type createMessageDTO,
+    getMessageDTOSchema, type getMessageDTO,
+    updateMessageDTOSchema, type updateMessageDTO
+}
