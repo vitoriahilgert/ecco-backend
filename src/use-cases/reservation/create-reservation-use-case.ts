@@ -24,7 +24,7 @@ export class CreateReservationUseCase {
 
         const service = await this.servicesRepository.findById(serviceId) as ServiceWithRelations
         if (!service) {
-            throw new ServiceError("Service does not exist.", 404)
+            throw new ReservationError("Service does not exist.", 404)
         }
 
         await this.validateTimes(service, startingTime, endTime)
