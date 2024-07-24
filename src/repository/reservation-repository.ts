@@ -9,4 +9,5 @@ export interface ReservationRepository {
   findbyId(id: string): Promise<Reservation | null>
   update(id: string, data: Prisma.ReservationUpdateInput): Promise<Reservation>
   findUnique(id: string): Promise<Reservation | null>
+  removeByService(serviceId: string): Promise<void>
 }

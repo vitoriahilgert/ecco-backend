@@ -14,21 +14,22 @@ export class PrismaReservationRepository implements ReservationRepository {
     return prisma.reservation.findMany()
   }
 
+  // TODO: refactor criando um metodo separado em message para deleção por reserva
   async delete(id: string): Promise<void> {
-    try {
-      await prisma.message.deleteMany({
-        where: {
-          reservationID: id,
-        },
-      });
-      await prisma.reservation.delete({
-        where: { id },
-      });
-      console.log(`Reserva com id: ${id} deletada com sucesso`);
-    } catch (error) {
-      console.error(`Erro ao deletar reserva com id: ${id}`, error);
-      throw error;
-    }
+    await prisma.message.deleteMany({
+      where: {
+        reservationID: id,
+      },
+    });
+    await prisma.reservation.delete({
+      where: { id },
+    });
+  }
+
+  async removeByService(serviceId: string): Promise<void> {
+    await prisma.reservation.deleteMany({
+      where: { serviceId }
+    })
   }
 
   async findbyId(id: string): Promise<Reservation | null> {
