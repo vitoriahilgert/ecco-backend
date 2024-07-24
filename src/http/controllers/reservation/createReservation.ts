@@ -3,7 +3,7 @@ import { createReservationDTOSchema } from "../../../dtos/reservation/reservatio
 import { PrismaReservationRepository } from "../../../repository/prisma/prisma-reservation-repository";
 import { PrismaUsersRepository } from "../../../repository/prisma/prisma-users-repository";
 import { PrismaServicesRepository } from "../../../repository/prisma/prisma-services-repository";
-import { CreateReservationUseCase } from "../../../use-cases/reservations/create-reservation-use-case";
+import { CreateReservationUseCase } from "../../../use-cases/reservation/create-reservation-use-case";
 import { ReservationError } from "../../../use-cases/errors/api-error";
 
 export async function createReservation(request: FastifyRequest, reply: FastifyReply) {

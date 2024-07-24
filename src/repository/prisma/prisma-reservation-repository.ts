@@ -15,26 +15,35 @@ export class PrismaReservationRepository implements ReservationRepository {
   }
 
   async delete(id: string): Promise<void> {
-    await prisma.reservation.delete({
+    try {
+      await prisma.message.deleteMany({
+        where: {
+          reservationID: id,
+        },
+      });
+      await prisma.reservation.delete({
+        where: { id },
+      });
+      console.log(`Reserva com id: ${id} deletada com sucesso`);
+    } catch (error) {
+      console.error(`Erro ao deletar reserva com id: ${id}`, error);
+      throw error;
+    }
+  }
+
+  async findbyId(id: string): Promise<Reservation | null> {
+    return await prisma.reservation.findUnique({
       where: {
         id,
       },
     })
   }
 
-  findbyId(id: string): Promise<Reservation | null> {
-    return prisma.reservation.findUnique({
-      where: {
-        id,
-      },
-    })
-  }
-
-  update(
+  async update(
     id: string,
     data: Prisma.ReservationUpdateInput,
   ): Promise<Reservation> {
-    return prisma.reservation.update({
+    return await prisma.reservation.update({
       where: {
         id,
       },
@@ -42,8 +51,8 @@ export class PrismaReservationRepository implements ReservationRepository {
     })
   }
 
-  findUnique(id: string): Promise<Reservation | null> {
-    return prisma.reservation.findUnique({
+  async findUnique(id: string): Promise<Reservation | null> {
+    return await prisma.reservation.findUnique({
       where: {
         id,
       },
