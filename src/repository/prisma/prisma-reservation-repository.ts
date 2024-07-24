@@ -4,9 +4,6 @@ import { ReservationRepository } from '../reservation-repository'
 import { CreateReservationDTO } from '../../dtos/reservation/reservation-dto'
 
 export class PrismaReservationRepository implements ReservationRepository {
-  findbyId(id: string): Promise<Reservation | null> {
-    throw new Error('Method not implemented.')
-  }
   async create(data: CreateReservationDTO) {
     const reservation = await prisma.reservation.create({
       data,
@@ -17,27 +14,37 @@ export class PrismaReservationRepository implements ReservationRepository {
     return prisma.reservation.findMany()
   }
 
+  // TODO: refactor criando um metodo separado em message para deleção por reserva
   async delete(id: string): Promise<void> {
+    await prisma.message.deleteMany({
+      where: {
+        reservationID: id,
+      },
+    });
     await prisma.reservation.delete({
+      where: { id },
+    });
+  }
+
+  async findById(id: string): Promise<Reservation | null> {
+    return await prisma.reservation.findUnique({
       where: {
         id,
       },
     })
   }
 
-  findById(id: string): Promise<Reservation | null> {
-    return prisma.reservation.findUnique({
-      where: {
-        id,
-      },
+  async removeByService(serviceId: string): Promise<void> {
+    await prisma.reservation.deleteMany({
+      where: { serviceId }
     })
   }
 
-  update(
+  async update(
     id: string,
     data: Prisma.ReservationUpdateInput,
   ): Promise<Reservation> {
-    return prisma.reservation.update({
+    return await prisma.reservation.update({
       where: {
         id,
       },
@@ -45,8 +52,8 @@ export class PrismaReservationRepository implements ReservationRepository {
     })
   }
 
-  findUnique(id: string): Promise<Reservation | null> {
-    return prisma.reservation.findUnique({
+  async findUnique(id: string): Promise<Reservation | null> {
+    return await prisma.reservation.findUnique({
       where: {
         id,
       },
