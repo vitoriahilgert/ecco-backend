@@ -6,7 +6,18 @@
     ],
     "rules": {
         // suas regras personalizadas, se houver
+        "linebreak-style": [
+            "error",
+            "windows"
+        ],
         "camelcase": "off",
-        "no-useless-constructor":"off"
-    }
+        "no-useless-constructor": "off"
+    },
+    "prettier/prettier": [
+        "error",
+        {},
+        {
+            "usePrettierrc": false
+        }
+    ]
 }

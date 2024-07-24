@@ -1,0 +1,44 @@
+import { z } from 'zod'
+import { ReservationRejectionReason, ReservationStatus } from '@prisma/client'
+
+const dateRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[012])\/\d{4}$/
+
+const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/
+
+const createReservationDTOSchema = z.object({
+  //id: z.string().uuid(),
+  //rejectionReason: z.nativeEnum(ReservationRejectionReason).optional(),
+  startingTime: z.string().refine((val) => !isNaN(Date.parse(val)), {
+    message: "Expected date string",
+  }).transform((val) => new Date(val)),
+  endTime: z.string().refine((val) => !isNaN(Date.parse(val)), {
+    message: "Expected date string",
+  }).transform((val) => new Date(val)),
+  addressNumber: z.number(),
+  addressStreet: z.string(),
+  addressNeighborhood: z.string(),
+  addressCity: z.string(),
+  addressState: z.string(),
+  addressCEP: z.number(),
+  comment: z.string().optional(),
+  //commentReviewForProvider: z.string(),
+  //ratingReviewForProvider: z.number().max(10).min(0),
+  //commentReviewForClient: z.string(),
+  //ratingReviewForClient: z.number().max(10).min(0),
+  //status: z.nativeEnum(ReservationStatus).default("REQUESTED"),
+  // Relacionamentos
+  userEmail: z.string().email(),
+  serviceId: z.string().uuid()
+})
+
+const GetReservationDTOSchema = z.object({
+  id: z.string().uuid()
+})
+
+type CreateReservationDTO = z.infer<typeof createReservationDTOSchema>
+type GetReservationDTO = z.infer<typeof GetReservationDTOSchema>
+
+export {
+  createReservationDTOSchema, type CreateReservationDTO,
+  GetReservationDTOSchema, type GetReservationDTO
+}

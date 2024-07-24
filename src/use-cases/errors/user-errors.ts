@@ -47,3 +47,33 @@ export class MissingData extends UserError {
     super('Missing data', 400)
   }
 }
+
+export class MissingFieldsError extends UserError {
+  constructor(fields: string[]) {
+    super(`Missing fields: ${fields.join(', ')}`, 400)
+  }
+}
+
+export class PhoneAlreadyExists extends UserError {
+  constructor() {
+    super('User with same Phone number already exists', 409)
+  }
+}
+
+export class PhoneError extends UserError {
+  constructor() {
+    super('Phone number is invalid', 400)
+  }
+}
+
+export class PasswordError extends UserError {
+  constructor() {
+    super('Password is invalid. More than 6 chars', 400)
+  }
+}
+
+export class FullnameError extends UserError {
+  constructor() {
+    super('Fullname is invalid. More than 6 chars', 400)
+  }
+} 

@@ -1,4 +1,4 @@
-import { UsersRepositories } from '../../repostiories/users-repository'
+import { UsersRepositories } from '../../repository/users-repository'
 import { ResourceNotFound } from '../errors/user-errors'
 import { User } from '@prisma/client'
 

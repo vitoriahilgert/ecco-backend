@@ -1,5 +1,5 @@
 import { ServiceDay, Service } from "@prisma/client";
-import { CreateServiceDaysDTO } from "../../dtos/service-day-dto";
+import { CreateServiceDaysDTO } from "../../dtos/service/service-day-dto";
 import { ServiceDayRepository } from "../../repository/service-days-repository";
 import { ServiceDayError } from "../errors/api-error";
 import { ServiceRepository } from "../../repository/services-repository";

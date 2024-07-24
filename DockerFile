@@ -1,0 +1,22 @@
+# Especifique a imagem base
+FROM node:14
+
+# Defina o diretório de trabalho no container
+WORKDIR /usr/src/app
+
+# Copie os arquivos package.json e package-lock.json (ou yarn.lock)
+COPY package*.json ./
+
+# Instale as dependências do projeto
+RUN npm install
+
+# Copie os arquivos do projeto para o diretório de trabalho
+COPY . .
+
+RUN npx prisma generate
+
+# Exponha a porta que seu app usa
+EXPOSE 5432
+
+# Comando para rodar o aplicativo
+CMD ["npm", "run", "dev"]

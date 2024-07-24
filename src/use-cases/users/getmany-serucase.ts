@@ -1,4 +1,4 @@
-import { UsersRepositories } from '../../repostiories/users-repository'
+import { UsersRepositories } from '../../repository/users-repository'
 import { User } from '@prisma/client'
 
 export class GetManyUserUseCase {

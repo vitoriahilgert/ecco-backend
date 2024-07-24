@@ -3,10 +3,13 @@ import { createServiceDay } from "../controllers/service-day/create-service-days
 import { getServiceDayById } from "../controllers/service-day/get-service-day-by-id-controller";
 import { updateServiceDay } from "../controllers/service-day/update-service-days-controller";
 import { getServiceDaysByService } from "../controllers/service-day/get-service-days-by-service-controller";
+import { createServiceDaysDocs } from "./docs/service-days/create-service-days";
+import { getServiceDayByIdDocs } from "./docs/service-days/get-service-day-by-id";
+import { getServiceDaysByServiceDocs } from "./docs/service-days/get-service-days-by-service";
 
 export async function serviceDayRoutes(app: FastifyInstance) {
-    app.post('/serviceDay', createServiceDay)
-    app.get('/serviceDay/:id', getServiceDayById)
-    app.get('/serviceDays/:id', getServiceDaysByService)
-    app.patch('/serviceDay', updateServiceDay)
+    app.post('/serviceDay', { schema: createServiceDaysDocs() }, createServiceDay)
+    app.get('/serviceDay/:id', { schema: getServiceDayByIdDocs() }, getServiceDayById)
+    app.get('/serviceDays/:id', { schema: getServiceDaysByServiceDocs() }, getServiceDaysByService)
+    app.patch('/serviceDay/:serviceId', updateServiceDay)
 }

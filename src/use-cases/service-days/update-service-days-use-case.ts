@@ -1,17 +1,18 @@
 import { ServiceDay } from "@prisma/client";
-import { UpdateServiceDaysDTO } from "../../dtos/service-day-dto";
+import { UpdateServiceDaysDTO } from "../../dtos/service/service-day-dto";
 import { ServiceDayRepository } from "../../repository/service-days-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceDayError } from "../errors/api-error";
 import { ServiceRepository } from "../../repository/services-repository";
 import { ServiceWithRelations } from "../../repository/prisma/prisma-services-repository";
+import { UUID } from "crypto";
 
 export class UpdateServiceDaysUseCase {
     constructor(private serviceDaysRepository: ServiceDayRepository,
         private servicesRepository: ServiceRepository) { }
 
-    async execute(data: UpdateServiceDaysDTO): Promise<ServiceDay[]> {
-        const { serviceId, period, date } = data
+    async execute(serviceId: UUID, data: UpdateServiceDaysDTO): Promise<ServiceDay[]> {
+        const { period, date } = data
 
         const service = await this.servicesRepository.findById(serviceId) as ServiceWithRelations
 

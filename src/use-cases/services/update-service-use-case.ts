@@ -1,18 +1,19 @@
 import { type Service } from "@prisma/client";
-import { UpdateServiceDTO } from "../../dtos/service-dto";
+import { UpdateServiceDTO } from "../../dtos/service/service-dto";
 import { ServiceRepository } from "../../repository/services-repository";
 import { prisma } from "../../lib/prisma";
 import { ServiceError } from "../errors/api-error";
 import { Decimal } from "@prisma/client/runtime/library";
 import { SubCategoryRepository } from "../../repository/subcategories-repository";
+import { UUID } from "crypto";
 
 export class UpdateServiceUseCase {
     constructor(private serviceRepository: ServiceRepository,
         private subCategoryRepository: SubCategoryRepository
     ) { }
 
-    async execute(data: UpdateServiceDTO): Promise<Service> {
-        const { id, fixedPrice, minPrice, maxPrice, subCategoryId } = data
+    async execute(id: UUID, data: UpdateServiceDTO): Promise<Service> {
+        const { fixedPrice, minPrice, maxPrice, subCategoryId } = data
 
         const service = await this.serviceRepository.findById(id)
 

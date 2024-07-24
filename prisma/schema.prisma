@@ -75,17 +75,17 @@ model Reservation {
   startingTime             DateTime
   endTime                  DateTime
   addressNumber            Int                         @db.Integer
-  adressStreet             String                      @db.VarChar(255)
-  adressNeighborhood       String                      @db.VarChar(255)
-  adressCity               String                      @db.VarChar(255)
-  adressState              String                      @db.VarChar(255)
-  adressCEP                Int                         @db.Integer
+  addressStreet            String                      @db.VarChar(255)
+  addressNeighborhood      String                      @db.VarChar(255)
+  addressCity              String                      @db.VarChar(255)
+  addressState             String                      @db.VarChar(255)
+  addressCEP               Int                         @db.Integer
   comment                  String?                     @db.VarChar(255)
-  solicitationDate         DateTime
-  commentReviewForProvider String                      @db.VarChar(255)
-  ratingReviewForProvider  Int                         @db.Integer
-  commentReviewForClient   String                      @db.VarChar(255)
-  ratingReviewForClient    Int                         @db.Integer
+  solicitationDate         DateTime                    @default(now())
+  commentReviewForProvider String?                     @db.VarChar(255)
+  ratingReviewForProvider  Int?                        @db.Integer
+  commentReviewForClient   String?                     @db.VarChar(255)
+  ratingReviewForClient    Int?                        @db.Integer
   status                   ReservationStatus           @default(REQUESTED)
 
   // User

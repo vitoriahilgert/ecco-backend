@@ -1,6 +1,6 @@
 /* eslint-disable no-useless-constructor */
 import { compare } from 'bcryptjs'
-import { UsersRepositories } from '../../repostiories/users-repository'
+import { UsersRepositories } from '../../repository/users-repository'
 import { InvalidCredentialsError } from '../errors/user-errors'
 import * as jwt from 'jsonwebtoken'
 
