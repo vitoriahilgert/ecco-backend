@@ -5,8 +5,6 @@ import { ServiceRepository } from "../../repository/services-repository";
 import { UsersRepositories } from "../../repository/users-repository";
 import { ReservationError, ServiceError } from "../errors/api-error";
 import { ServiceWithRelations } from "../../repository/prisma/prisma-services-repository";
-import { log } from "console";
-import { DateTime } from "luxon"
 import { validateTimes } from "./utils/validateTimes";
 
 export class CreateReservationUseCase {

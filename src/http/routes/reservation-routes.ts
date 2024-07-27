@@ -3,12 +3,12 @@ import { getUniqueReservation } from '../controllers/reservation/getUniqueReserv
 import { deleteReservation } from '../controllers/reservation/deleteReservation'
 import { reservationUpdate } from '../controllers/reservation/updateReservation'
 import { createReservation } from '../controllers/reservation/createReservation'
-import { reservationGet } from '../controllers/reservation/reservationGet'
+import { getReservation } from '../controllers/reservation/getReservation'
 
 export async function reservationRoutes(app: FastifyInstance) {
   app.post('/reservation', createReservation)
   app.get('/reservation/:id', getUniqueReservation)
-  app.get('/reservation', reservationGet)
+  app.get('/reservation', getReservation)
   app.delete('/reservation/:id', deleteReservation)
   app.put('/reservation/:id', reservationUpdate)
 }

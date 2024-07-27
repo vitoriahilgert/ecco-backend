@@ -3,7 +3,7 @@ import { ReservationError } from '../../../use-cases/errors/reservation-error'
 import { PrismaReservationRepository } from '../../../repository/prisma/prisma-reservation-repository'
 import { GetManyReservationUseCase } from '../../../use-cases/reservation/reservationGetUseCase'
 
-export async function reservationGet(
+export async function getReservation(
   request: FastifyRequest,
   response: FastifyReply,
 ) {

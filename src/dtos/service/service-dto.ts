@@ -3,8 +3,8 @@ import { z } from 'zod'
 const MIN_PRICE = 0.01
 
 const createServiceDTOSchema = z.object({
-    maxPrice: z.number().min(MIN_PRICE).optional(),
-    minPrice: z.number().min(MIN_PRICE).optional(),
+    maxPrice: z.number().min(MIN_PRICE).nullable().optional(),
+    minPrice: z.number().min(MIN_PRICE).nullable().optional(),
     fixedPrice: z.number().min(MIN_PRICE).optional(),
     subCategoryId: z.string().uuid(),
     userEmail: z.string().email(),
