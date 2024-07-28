@@ -7,11 +7,12 @@ export async function validateTimes(service: ServiceWithRelations, startingTime:
         const startingTime_DT = DateTime.fromISO(startingTime.toISOString(), { setZone: true })
         const endTime_DT = DateTime.fromISO(endTime.toISOString(), { setZone: true })
 
+        
         const serviceDays = service.serviceDays.map(serviceDay => {
             return DateTime.fromISO(serviceDay.date.toISOString(), { setZone: true }).day
         })
         const period = service.serviceDays[0].period
-
+        
         if (startingTime_DT.day !== endTime_DT.day) {
             throw new ReservationError("The starting date and the end date must have the same day.", 400);
         }

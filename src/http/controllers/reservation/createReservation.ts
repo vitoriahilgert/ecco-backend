@@ -21,8 +21,6 @@ export async function createReservation(request: FastifyRequest, reply: FastifyR
         message: error.message
       })
     }
-    return reply.status(500).send({
-      message: "Internal server error"
-    })
+    return reply.status(500).send(error)
   }
 }
