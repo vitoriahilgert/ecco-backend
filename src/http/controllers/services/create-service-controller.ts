@@ -23,7 +23,7 @@ export async function createService(request: FastifyRequest, reply: FastifyReply
       })
     }
     return reply.status(500).send({
-      message: "Internal server error"
+      message: error
     })
   }
 }

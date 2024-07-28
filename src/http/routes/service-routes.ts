@@ -8,6 +8,7 @@ import { createServiceDocs } from './docs/service/create-service-docs'
 import { deleteServiceDocs } from './docs/service/delete-service-docs'
 import { getServiceByIdDocs } from './docs/service/get-service-by-id-docs'
 import { getAllServicesDocs } from './docs/service/get-all-services-docs'
+import { searchService } from '../controllers/services/search-service-controller'
 
 export async function servicesRoutes(app: FastifyInstance) {
   app.post('/service', { schema: createServiceDocs() }, createService)
@@ -15,4 +16,5 @@ export async function servicesRoutes(app: FastifyInstance) {
   app.delete('/service/:id', { schema: deleteServiceDocs() }, deleteService)
   app.get('/service/:id', { schema: getServiceByIdDocs() }, getServiceById)
   app.get('/service', { schema: getAllServicesDocs() }, getAllServices)
+  app.get('/service/search', searchService)
 }

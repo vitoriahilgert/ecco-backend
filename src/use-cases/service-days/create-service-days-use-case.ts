@@ -25,7 +25,7 @@ export class CreateServiceDaysUseCase {
         }
 
         const maximumDate = new Date(service.createdAt)
-        maximumDate.setDate(maximumDate.getDate() + 3)
+        maximumDate.setDate(maximumDate.getDate() + 4)
         const informedDate = new Date(date)
 
         if (informedDate.getTime() > maximumDate.getTime()) {

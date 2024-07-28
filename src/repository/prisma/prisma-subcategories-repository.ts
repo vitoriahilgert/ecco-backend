@@ -9,4 +9,9 @@ export class PrismaSubCategoryRepository implements SubCategoryRepository {
         })
         return subCategory
     }
+    async findAllByCategory(categoryId: string): Promise<SubCategory[]> {
+        return await prisma.subCategory.findMany({
+            where: { categoryId }
+        })
+    }
 }

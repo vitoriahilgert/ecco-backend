@@ -7,5 +7,4 @@ export interface ServiceDayRepository {
     findById(id: string): Promise<ServiceDay | null>
     findByService(id: string): Promise<ServiceDay[]>
     updateByService(data: UpdateServiceDaysDTO[]): Promise<ServiceDay[]>
-
 }
