@@ -45,5 +45,5 @@ type UpdateReservationStatusDTO = z.infer<typeof UpdateReservationStatusDTOSchem
 export {
   createReservationDTOSchema, type CreateReservationDTO,
   GetReservationDTOSchema, type GetReservationDTO,
-  UpdateReservationStatusDTO, type UpdateReservationStatusDTOSchema
+  UpdateReservationStatusDTOSchema, type UpdateReservationStatusDTO
 }

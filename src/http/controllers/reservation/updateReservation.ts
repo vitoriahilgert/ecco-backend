@@ -4,17 +4,12 @@ import { ReservationError } from '../../../use-cases/errors/reservation-error'
 import { UpdateReservationUseCase } from '../../../use-cases/reservation/reservationUpdateUserCase'
 import { createReservationDTOSchema } from '../../../dtos/reservation/reservation-dto'
 
-export async function reservationUpdate(
-  request: FastifyRequest,
-  response: FastifyReply,
-) {
+export async function reservationUpdate(request: FastifyRequest, response: FastifyReply) {
   try {
     const { id } = request.params as { id: string }
     const registerBodySchema = createReservationDTOSchema.parse(request.body)
     const reservationRepository = new PrismaReservationRepository()
-    const updateReservationUseCase = new UpdateReservationUseCase(
-      reservationRepository,
-    )
+    const updateReservationUseCase = new UpdateReservationUseCase(reservationRepository)
     await updateReservationUseCase.execute(id, registerBodySchema)
     return response.status(200).send({ message: 'Reservation updated' })
   } catch (error) {

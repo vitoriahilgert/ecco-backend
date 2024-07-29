@@ -4,6 +4,7 @@ import { UpdateReservationStatusDTO } from "../../dtos/reservation/reservation-d
 import { Reservation } from "@prisma/client";
 import { ReservationRepository } from "../../repository/reservation-repository";
 import { IdReservationNotFoundError, ReservationEmptyRejectionReasonError, ReservationNotEmptyRejectionReasonError, ReservationUpdateStatusNotAllowedError } from "../errors/reservation-error";
+import { DateTime } from "luxon";
 
 export class UpdateReservationStatusUseCase {
     constructor(private reservationsRepository: ReservationRepository) { }
@@ -16,6 +17,14 @@ export class UpdateReservationStatusUseCase {
         if (!reservation) {
             throw new IdReservationNotFoundError()
         }
+
+        const currentTime_DT = DateTime.now()
+        const reservationStartingTime_DT = DateTime.fromISO(reservation.startingTime.toISOString(), { setZone: true })
+        const reservationEndTime_DT = DateTime.fromISO(reservation.endTime.toISOString(), { setZone: true })
+        console.log(currentTime_DT)
+        console.log(reservationStartingTime_DT)
+        console.log(reservationEndTime_DT)
+
 
         // TODO: tratamento de hora pra ver se expirou para atualizar para COMPLETED
 
