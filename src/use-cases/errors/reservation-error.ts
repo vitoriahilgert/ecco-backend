@@ -23,3 +23,21 @@ export class ReservationNotUpdatedError extends ReservationError {
     super('Reservation not updated', 500)
   }
 }
+
+export class ReservationUpdateStatusNotAllowedError extends ReservationError {
+  constructor() {
+    super('Reservation status is not allowed to be updated', 400) //  REJECTED, CANCELLED, COMPLETED
+  }
+}
+
+export class ReservationEmptyRejectionReasonError extends ReservationError {
+  constructor() {
+    super('Reservation rejection reason cannot be empty when rejecting a reservation', 400)
+  }
+}
+
+export class ReservationNotEmptyRejectionReasonError extends ReservationError {
+  constructor() {
+    super('Reservation rejection reason must be empty when a reservation is not being rejected', 400)
+  }
+}

@@ -7,7 +7,6 @@ const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/
 
 const createReservationDTOSchema = z.object({
   //id: z.string().uuid(),
-  //rejectionReason: z.nativeEnum(ReservationRejectionReason).optional(),
   startingTime: z.string().refine((val) => !isNaN(Date.parse(val)), {
     message: "Expected date string",
   }).transform((val) => new Date(val)),
@@ -25,10 +24,14 @@ const createReservationDTOSchema = z.object({
   //ratingReviewForProvider: z.number().max(10).min(0),
   //commentReviewForClient: z.string(),
   //ratingReviewForClient: z.number().max(10).min(0),
-  //status: z.nativeEnum(ReservationStatus).default("REQUESTED"),
   // Relacionamentos
   userEmail: z.string().email(),
   serviceId: z.string().uuid()
+})
+
+const UpdateReservationStatusDTOSchema = z.object({
+  status: z.nativeEnum(ReservationStatus),
+  rejectionReason: z.nativeEnum(ReservationRejectionReason).optional()
 })
 
 const GetReservationDTOSchema = z.object({
@@ -37,8 +40,10 @@ const GetReservationDTOSchema = z.object({
 
 type CreateReservationDTO = z.infer<typeof createReservationDTOSchema>
 type GetReservationDTO = z.infer<typeof GetReservationDTOSchema>
+type UpdateReservationStatusDTO = z.infer<typeof UpdateReservationStatusDTOSchema>
 
 export {
   createReservationDTOSchema, type CreateReservationDTO,
-  GetReservationDTOSchema, type GetReservationDTO
+  GetReservationDTOSchema, type GetReservationDTO,
+  UpdateReservationStatusDTO, type UpdateReservationStatusDTOSchema
 }

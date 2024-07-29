@@ -1,7 +1,8 @@
 import { Prisma, Reservation } from '@prisma/client'
 import { prisma } from '../../lib/prisma'
 import { ReservationRepository } from '../reservation-repository'
-import { CreateReservationDTO } from '../../dtos/reservation/reservation-dto'
+import { CreateReservationDTO, UpdateReservationStatusDTO } from '../../dtos/reservation/reservation-dto'
+import { UUID } from 'crypto'
 
 export class PrismaReservationRepository implements ReservationRepository {
   async create(data: CreateReservationDTO) {
@@ -40,15 +41,20 @@ export class PrismaReservationRepository implements ReservationRepository {
     })
   }
 
-  async update(
-    id: string,
-    data: Prisma.ReservationUpdateInput,
-  ): Promise<Reservation> {
+  async update(id: string, data: Prisma.ReservationUpdateInput): Promise<Reservation> {
     return await prisma.reservation.update({
       where: {
         id,
       },
       data,
+    })
+  }
+
+
+  async updateStatus(id: string, data: UpdateReservationStatusDTO): Promise<Reservation> {
+    return await prisma.reservation.update({
+      where: { id },
+      data
     })
   }
 
