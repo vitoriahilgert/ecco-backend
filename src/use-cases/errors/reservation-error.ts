@@ -28,13 +28,13 @@ export class ReservationNotUpdatedError extends ReservationError {
 
 export class ReservationUpdateStatusNotAllowedError extends ReservationError {
   constructor() {
-    super('Reservation status is not allowed to be updated', 400);
+    super('Reservation status is not allowed to be updated', 401);
   }
 }
 
 export class ReservationCannotUpdateToThisStatusError extends ReservationError {
   constructor() {
-    super('Reservation cannot be updated to this status', 400);
+    super('Reservation cannot be updated to this status', 401);
   }
 }
 
@@ -52,13 +52,19 @@ export class ReservationNotEmptyRejectionReasonError extends ReservationError {
 
 export class ReservationExpiredError extends ReservationError {
   constructor() {
-    super('Cannot update the status of a reservation that has expired. Status = COMPLETED', 400);
+    super('Cannot update the status of a reservation that has expired. Status = COMPLETED', 401);
   }
 }
 
 export class ReservationUserRoleError extends ReservationError {
   constructor() {
     super('User is not a part of this reservation', 401);
+  }
+}
+
+export class ReservationReviewNotAllowedError extends ReservationError {
+  constructor() {
+    super('Review can only occur when a service is completed', 401)
   }
 }
 
@@ -71,5 +77,6 @@ export const reservationErrorClasses = [
   ReservationEmptyRejectionReasonError,
   ReservationNotEmptyRejectionReasonError,
   ReservationExpiredError,
-  ReservationUserRoleError
+  ReservationUserRoleError,
+  ReservationReviewNotAllowedError
 ];

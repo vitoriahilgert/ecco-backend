@@ -2,7 +2,7 @@ import { Reservation } from "@prisma/client";
 import { CreateReviewDTO, UserRole } from "../../dtos/reservation/reservation-dto";
 import { ReservationRepository } from "../../repository/reservation-repository";
 import { ServiceRepository } from "../../repository/services-repository";
-import { IdReservationNotFoundError, ReservationUserRoleError } from "../errors/reservation-error";
+import { IdReservationNotFoundError, ReservationReviewNotAllowedError, ReservationUserRoleError } from "../errors/reservation-error";
 import { ServiceNotFound } from "../errors/service-error";
 
 export class CreateReviewUseCase {
@@ -17,6 +17,10 @@ export class CreateReviewUseCase {
 
         if (!reservation) {
             throw new IdReservationNotFoundError()
+        }
+
+        if (reservation.status !== "COMPLETED") {
+            throw new ReservationReviewNotAllowedError()
         }
 
         const service = await this.servicesRepository.findById(reservation.serviceId)
