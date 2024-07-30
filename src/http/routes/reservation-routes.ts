@@ -5,6 +5,8 @@ import { reservationUpdate } from '../controllers/reservation/updateReservation'
 import { createReservation } from '../controllers/reservation/createReservation'
 import { reservationGet } from '../controllers/reservation/reservationGet'
 import { reservationUpdateStatus } from '../controllers/reservation/updateReservationStatus'
+import { createReview } from '../controllers/reservation/createReview'
+import { verifyJWT } from '../middlewares/verify-jwt'
 
 export async function reservationRoutes(app: FastifyInstance) {
   app.post('/reservation', createReservation)
@@ -13,4 +15,5 @@ export async function reservationRoutes(app: FastifyInstance) {
   app.delete('/reservation/:id', deleteReservation)
   app.put('/reservation/:id', reservationUpdate)
   app.patch('/reservation/status/:id', reservationUpdateStatus)
+  app.post('/reservation/review', { onRequest: [verifyJWT] }, createReview)
 }

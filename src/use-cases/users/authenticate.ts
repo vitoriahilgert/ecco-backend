@@ -14,7 +14,7 @@ interface AuthenticateResponse {
 }
 
 export class AuthenticateUserUseCase {
-  constructor(private usersRepository: UsersRepositories) {}
+  constructor(private usersRepository: UsersRepositories) { }
 
   async execute({
     email,
@@ -36,7 +36,7 @@ export class AuthenticateUserUseCase {
       subject: user.email,
       expiresIn: '1d', // Tempo de expiração do token
     })
-
+    console.log(token)
     return {
       token,
     }
