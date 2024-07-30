@@ -1,43 +1,68 @@
 export class ReservationError extends Error {
-  public readonly status: number
+  public readonly status: number;
+
   constructor(message: string, status: number) {
-    super('Reservation error: ' + message)
-    this.status = status
+    super(message);
+    this.status = status;
+    Object.setPrototypeOf(this, new.target.prototype); // Corrige a cadeia de protótipos
   }
 }
 
 export class IdReservationNotFoundError extends ReservationError {
   constructor() {
-    super('Reservation not found', 404)
+    super('Reservation not found', 404);
   }
 }
 
 export class ReservationNotCreatedError extends ReservationError {
   constructor() {
-    super('Reservation not created', 500)
+    super('Reservation not created', 500);
   }
 }
 
 export class ReservationNotUpdatedError extends ReservationError {
   constructor() {
-    super('Reservation not updated', 500)
+    super('Reservation not updated', 500);
   }
 }
 
 export class ReservationUpdateStatusNotAllowedError extends ReservationError {
   constructor() {
-    super('Reservation status is not allowed to be updated', 400) //  REJECTED, CANCELLED, COMPLETED
+    super('Reservation status is not allowed to be updated', 400);
+  }
+}
+
+export class ReservationCannotUpdateToThisStatusError extends ReservationError {
+  constructor() {
+    super('Reservation cannot be updated to this status', 400);
   }
 }
 
 export class ReservationEmptyRejectionReasonError extends ReservationError {
   constructor() {
-    super('Reservation rejection reason cannot be empty when rejecting a reservation', 400)
+    super('Reservation rejection reason cannot be empty when rejecting a reservation', 400);
   }
 }
 
 export class ReservationNotEmptyRejectionReasonError extends ReservationError {
   constructor() {
-    super('Reservation rejection reason must be empty when a reservation is not being rejected', 400)
+    super('Reservation rejection reason must be empty when a reservation is not being rejected', 400);
   }
 }
+
+export class ReservationExpiredError extends ReservationError {
+  constructor() {
+    super('Cannot update the status of a reservation that has expired. Status = COMPLETED', 400);
+  }
+}
+
+export const reservationErrorClasses = [
+  IdReservationNotFoundError,
+  ReservationNotCreatedError,
+  ReservationNotUpdatedError,
+  ReservationUpdateStatusNotAllowedError,
+  ReservationCannotUpdateToThisStatusError,
+  ReservationEmptyRejectionReasonError,
+  ReservationNotEmptyRejectionReasonError,
+  ReservationExpiredError
+];
