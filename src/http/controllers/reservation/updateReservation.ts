@@ -1,7 +1,7 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
 import { PrismaReservationRepository } from '../../../repository/prisma/prisma-reservation-repository'
 import { ReservationError } from '../../../use-cases/errors/reservation-error'
-import { UpdateReservationUseCase } from '../../../use-cases/reservation/reservationUpdateUserCase'
+import { UpdateReservationUseCase } from '../../../use-cases/reservation/reservationUpdateUseCase'
 import { createReservationDTOSchema } from '../../../dtos/reservation/reservation-dto'
 
 export async function reservationUpdate(request: FastifyRequest, response: FastifyReply) {

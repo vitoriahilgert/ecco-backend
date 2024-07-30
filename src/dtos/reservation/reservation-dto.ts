@@ -38,12 +38,21 @@ const GetReservationDTOSchema = z.object({
   id: z.string().uuid()
 })
 
+const CreateReviewDTOSchema = z.object({
+  id: z.string().uuid(),
+  comment: z.string(),
+  rating: z.number().max(5).min(0)
+})
+
 type CreateReservationDTO = z.infer<typeof createReservationDTOSchema>
 type GetReservationDTO = z.infer<typeof GetReservationDTOSchema>
 type UpdateReservationStatusDTO = z.infer<typeof UpdateReservationStatusDTOSchema>
+type CreateReviewDTO = z.infer<typeof CreateReviewDTOSchema>
 
 export {
   createReservationDTOSchema, type CreateReservationDTO,
   GetReservationDTOSchema, type GetReservationDTO,
-  UpdateReservationStatusDTOSchema, type UpdateReservationStatusDTO
+  UpdateReservationStatusDTOSchema, type UpdateReservationStatusDTO,
+  CreateReviewDTOSchema, type CreateReviewDTO
+
 }
