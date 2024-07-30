@@ -16,7 +16,7 @@ export async function createReview(request: FastifyRequest, reply: FastifyReply)
         const data = CreateReviewDTOSchema.parse(request.body)
         const serviceRepository = new PrismaServicesRepository()
         const reservationRepository = new PrismaReservationRepository()
-        const createReviewUseCase = new CreateReviewUseCase(reservationRepository, userRepository, serviceRepository)
+        const createReviewUseCase = new CreateReviewUseCase(reservationRepository, serviceRepository)
         const reservation = createReviewUseCase.execute(loggedUser.email, data)
         return reply.status(201).send(reservation)
     } catch (error) {

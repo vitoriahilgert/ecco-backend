@@ -56,6 +56,12 @@ export class ReservationExpiredError extends ReservationError {
   }
 }
 
+export class ReservationUserRoleError extends ReservationError {
+  constructor() {
+    super('User is not a part of this reservation', 401);
+  }
+}
+
 export const reservationErrorClasses = [
   IdReservationNotFoundError,
   ReservationNotCreatedError,
@@ -64,5 +70,6 @@ export const reservationErrorClasses = [
   ReservationCannotUpdateToThisStatusError,
   ReservationEmptyRejectionReasonError,
   ReservationNotEmptyRejectionReasonError,
-  ReservationExpiredError
+  ReservationExpiredError,
+  ReservationUserRoleError
 ];

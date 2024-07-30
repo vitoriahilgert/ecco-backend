@@ -1,5 +1,5 @@
 import { Prisma, Reservation } from '@prisma/client'
-import { CreateReservationDTO, UpdateReservationStatusDTO } from '../dtos/reservation/reservation-dto'
+import { CreateReservationDTO, CreateReviewDTO, UpdateReservationStatusDTO, UserRole } from '../dtos/reservation/reservation-dto'
 export interface ReservationRepository {
   create(data: CreateReservationDTO): Promise<Reservation>
 
@@ -11,4 +11,5 @@ export interface ReservationRepository {
   updateStatus(id: string, data: UpdateReservationStatusDTO): Promise<Reservation>
   findUnique(id: string): Promise<Reservation | null>
   removeByService(serviceId: string): Promise<void>
+  createReview(role: UserRole, data: CreateReviewDTO): Promise<Reservation>
 }

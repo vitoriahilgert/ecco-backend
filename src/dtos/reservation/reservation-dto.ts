@@ -5,6 +5,8 @@ const dateRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[012])\/\d{4}$/
 
 const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/
 
+enum UserRole { CLIENT = "CLIENT", PROVIDER = "PROVIDER" }
+
 const createReservationDTOSchema = z.object({
   //id: z.string().uuid(),
   startingTime: z.string().refine((val) => !isNaN(Date.parse(val)), {
@@ -53,6 +55,7 @@ export {
   createReservationDTOSchema, type CreateReservationDTO,
   GetReservationDTOSchema, type GetReservationDTO,
   UpdateReservationStatusDTOSchema, type UpdateReservationStatusDTO,
-  CreateReviewDTOSchema, type CreateReviewDTO
+  CreateReviewDTOSchema, type CreateReviewDTO,
+  UserRole
 
 }

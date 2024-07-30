@@ -1,13 +1,12 @@
 import { Reservation } from "@prisma/client";
-import { CreateReviewDTO } from "../../dtos/reservation/reservation-dto";
+import { CreateReviewDTO, UserRole } from "../../dtos/reservation/reservation-dto";
 import { ReservationRepository } from "../../repository/reservation-repository";
 import { ServiceRepository } from "../../repository/services-repository";
-import { UsersRepositories } from "../../repository/users-repository";
-import { IdReservationNotFoundError } from "../errors/reservation-error";
+import { IdReservationNotFoundError, ReservationUserRoleError } from "../errors/reservation-error";
+import { ServiceNotFound } from "../errors/service-error";
 
 export class CreateReviewUseCase {
     constructor(private reservationsRepository: ReservationRepository,
-        private usersRepository: UsersRepositories,
         private servicesRepository: ServiceRepository
     ) { }
 
@@ -23,19 +22,17 @@ export class CreateReviewUseCase {
         const service = await this.servicesRepository.findById(reservation.serviceId)
 
         if (!service) {
-            // criar erro de service not found
+            throw new ServiceNotFound()
         }
 
-        if (loggedUserEmail === reservation.userEmail) {
-            // é o cliente que está logado
-            // portanto deve ser feita a avaliação do prestador
-        } else if (loggedUserEmail === service?.userEmail) {
-            // é o prestador que está logado
-            // portando deve ser feita a avaliação do cliente
-        } else {
+        if (!(loggedUserEmail === reservation.userEmail) && !(loggedUserEmail === service?.userEmail)) {
             // o email logado não corresponde nem a prestador nem a cliente
-            // criar erro
+            throw new ReservationUserRoleError()
         }
-        return reservation
+
+        const role = (loggedUserEmail === reservation.userEmail) ? UserRole.CLIENT : UserRole.PROVIDER
+
+        const reservationWithReview = await this.reservationsRepository.createReview(role, data)
+        return reservationWithReview
     }
 }
