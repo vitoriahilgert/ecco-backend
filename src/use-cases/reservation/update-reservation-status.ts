@@ -5,11 +5,17 @@ import { Reservation } from "@prisma/client";
 import { ReservationRepository } from "../../repository/reservation-repository";
 import { IdReservationNotFoundError, ReservationCannotUpdateToThisStatusError, ReservationEmptyRejectionReasonError, ReservationExpiredError, ReservationNotEmptyRejectionReasonError, ReservationUpdateStatusNotAllowedError } from "../errors/reservation-error";
 import { DateTime } from "luxon";
+import { ServiceRepository } from "../../repository/services-repository";
 
 export class UpdateReservationStatusUseCase {
-    constructor(private reservationsRepository: ReservationRepository) { }
+    constructor(private reservationsRepository: ReservationRepository,
+        private servicesRepository: ServiceRepository
+    ) { }
 
-    async execute(id: UUID, data: UpdateReservationStatusDTO): Promise<void> {
+    async execute(loggedUserEmail: string, id: UUID, data: UpdateReservationStatusDTO): Promise<void> {
+
+        // TODO: verificar se é o prestador ou o cliente que está tentando atualizar
+        // e limitar ou possibilitar atualizações de acordo com isso
         let { status, rejectionReason } = data
 
         const reservation = await this.reservationsRepository.findById(id)
@@ -17,6 +23,8 @@ export class UpdateReservationStatusUseCase {
         if (!reservation) {
             throw new IdReservationNotFoundError()
         }
+
+        const service = await this.servicesRepository.findById(reservation.serviceId)
 
         if (status !== "REJECTED" && rejectionReason) {
             throw new ReservationNotEmptyRejectionReasonError()
@@ -41,16 +49,16 @@ export class UpdateReservationStatusUseCase {
             throw new ReservationUpdateStatusNotAllowedError()
         }
 
-        if (reservation?.status === "REQUESTED") {
+        if (reservation?.status === "REQUESTED" && loggedUserEmail === service?.userEmail) { // verificando se é o prestador do serviço
             if (status === "COMPLETED" || status === "CANCELLED") {
                 throw new ReservationCannotUpdateToThisStatusError()
             }
-            await this.atualizarStatus(id, data) // atualizar status
+            await this.atualizarStatus(id, data) // atualizar status para negado ou aceito
         } else if (reservation?.status === "ACCEPTED") {
             if (status === "COMPLETED" || status === "REQUESTED" || status === "REJECTED") {
                 throw new ReservationCannotUpdateToThisStatusError()
             }
-            await this.atualizarStatus(id, data) // atualizar status
+            await this.atualizarStatus(id, data) // atualizar status para cancelado
         } else if (reservation?.status === "CANCELLED" || reservation?.status === "REJECTED" || reservation?.status === "COMPLETED") {
             throw new ReservationUpdateStatusNotAllowedError()
         }

@@ -14,6 +14,6 @@ export async function reservationRoutes(app: FastifyInstance) {
   app.get('/reservation', reservationGet)
   app.delete('/reservation/:id', deleteReservation)
   app.put('/reservation/:id', reservationUpdate)
-  app.patch('/reservation/status/:id', reservationUpdateStatus)
+  app.patch('/reservation/status/:id', { onRequest: [verifyJWT] }, reservationUpdateStatus)
   app.post('/reservation/review', { onRequest: [verifyJWT] }, createReview)
 }
