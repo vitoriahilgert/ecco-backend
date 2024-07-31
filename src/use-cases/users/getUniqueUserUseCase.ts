@@ -1,6 +1,7 @@
-import { User } from '@prisma/client'
+import { Reservation, User } from '@prisma/client'
 import { UsersRepositories } from '../../repository/users-repository'
 import { UserNotFound } from '../errors/user-errors'
+import { ReservationRepository } from '../../repository/reservation-repository'
 
 export class GetUniqueUserUseCase {
   constructor(private usersRepositories: UsersRepositories) {}

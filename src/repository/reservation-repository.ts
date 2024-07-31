@@ -10,4 +10,6 @@ export interface ReservationRepository {
   update(id: string, data: Prisma.ReservationUpdateInput): Promise<Reservation>
   findUnique(id: string): Promise<Reservation | null>
   removeByService(serviceId: string): Promise<void>
+  findAvaliationAverage(email: string): Promise<number>
+  findAvaliationAverageProvider(email: string): Promise<number>
 }

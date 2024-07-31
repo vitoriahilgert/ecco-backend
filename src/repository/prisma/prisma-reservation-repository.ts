@@ -59,4 +59,32 @@ export class PrismaReservationRepository implements ReservationRepository {
       },
     })
   }
+
+  async findAvaliationAverage(email: string): Promise<number> {
+      const reservations = await prisma.reservation.findMany({
+        where: {
+          userEmail: email,
+        },
+        select: {
+          ratingReviewForClient: true,
+          ratingReviewForProvider: true,
+      }})
+
+      return reservations.reduce((acc, curr) => {
+        return acc + ((curr.ratingReviewForClient ?? 0) + (curr.ratingReviewForProvider ?? 0)) / 2
+      }, 0) / reservations.length
+    }
+    async findAvaliationAverageProvider(email: string): Promise<number> {
+      const reservations = await prisma.reservation.findMany({
+        where: {
+          userEmail: email,
+        },
+        select: {
+          ratingReviewForProvider: true,
+      }})
+
+      return reservations.reduce((acc, curr) => {
+        return acc + (curr.ratingReviewForProvider ?? 0)
+      }, 0) / reservations.length
+    }
 }

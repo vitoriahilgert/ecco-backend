@@ -2,6 +2,8 @@ import { FastifyReply, FastifyRequest } from 'fastify'
 import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
 import { UserError } from '../../../use-cases/errors/user-errors'
 import { GetUniqueUserUseCase } from '../../../use-cases/users/getUniqueUserUseCase'
+import { PrismaReservationRepository } from '../../../repository/prisma/prisma-reservation-repository'
+import { avaliationUser } from '../../../use-cases/users/middlewares/avaliationUser'
 
 export async function userGetUnique(
   request: FastifyRequest,
@@ -9,10 +11,14 @@ export async function userGetUnique(
 ) {
   const { email } = request.params as { email: string }
   try {
-    const userRepository = new PrismaUsersRepository()
-    const getUniqueUserUseCase = new GetUniqueUserUseCase(userRepository)
-    const users = await getUniqueUserUseCase.execute(email)
-    return response.status(200).send(users)
+    const userRepository = new PrismaUsersRepository();
+    const reservationRepository = new PrismaReservationRepository();
+    const getUniqueUserUseCase = new GetUniqueUserUseCase(userRepository);
+    const avaliation = await avaliationUser(reservationRepository, email);
+    const users = await getUniqueUserUseCase.execute(email);
+    const result = { ...users, avaliation };
+    console.log(result);
+    return response.status(200).send(result);
   } catch (error) {
     if (error instanceof UserError) {
       return response.status(error.status).send({ message: error.message })
