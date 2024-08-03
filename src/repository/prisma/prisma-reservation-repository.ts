@@ -1,4 +1,4 @@
-import { Prisma, Reservation } from '@prisma/client'
+import { Prisma, Reservation, ReservationStatus } from '@prisma/client'
 import { prisma } from '../../lib/prisma'
 import { ReservationRepository } from '../reservation-repository'
 import { CreateReservationDTO } from '../../dtos/reservation/reservation-dto'
@@ -86,5 +86,17 @@ export class PrismaReservationRepository implements ReservationRepository {
       return reservations.reduce((acc, curr) => {
         return acc + (curr.ratingReviewForProvider ?? 0)
       }, 0) / reservations.length
+    }
+
+    async checkIfReservationIsFinished(id:string){
+      const reservation = await prisma.reservation.findUnique({
+        where: {
+          id,
+        },
+      })
+      if(reservation?.status === 'COMPLETED' as ReservationStatus){
+        return true
+      }
+      return false
     }
 }

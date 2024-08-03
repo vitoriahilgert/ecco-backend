@@ -1,4 +1,3 @@
-import { Reservation } from "@prisma/client";
 import { ReservationRepository } from "../../../repository/reservation-repository";
 
 export async function avaliationUser(reservationRepository: ReservationRepository, email: string) {
@@ -6,6 +5,5 @@ export async function avaliationUser(reservationRepository: ReservationRepositor
     if(avaliation === null) {
         return 0;
     }
-    console.log(avaliation)
-    return 3;
+    return avaliation;
 }

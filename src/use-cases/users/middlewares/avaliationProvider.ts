@@ -6,6 +6,5 @@ export async function avaliationProvider(reservationRepository: ReservationRepos
     if(avaliation === null) {
         return 0;
     }
-    console.log(avaliation);
     return avaliation;
 }

@@ -17,11 +17,11 @@ export async function userGetUnique(
     const avaliation = await avaliationUser(reservationRepository, email);
     const users = await getUniqueUserUseCase.execute(email);
     const result = { ...users, avaliation };
-    console.log(result);
     return response.status(200).send(result);
   } catch (error) {
     if (error instanceof UserError) {
       return response.status(error.status).send({ message: error.message })
     }
+    return response.status(500).send({ message: 'Internal Server Error' });
   }
 }
