@@ -21,6 +21,7 @@ export function getUniqueUserDocs() {
           documentBack: { type: 'string' },
           documentType: { type: 'string' },
           verified: { type: 'boolean' },
+          avaliation: {type : 'number'},
         },
       },
     },
