@@ -11,5 +11,5 @@ export async function serviceDayRoutes(app: FastifyInstance) {
     app.post('/serviceDay', { schema: createServiceDaysDocs() }, createServiceDay)
     app.get('/serviceDay/:id', { schema: getServiceDayByIdDocs() }, getServiceDayById)
     app.get('/serviceDays/:id', { schema: getServiceDaysByServiceDocs() }, getServiceDaysByService)
-    app.patch('/serviceDay', updateServiceDay)
+    app.patch('/serviceDay/:serviceId', updateServiceDay)
 }

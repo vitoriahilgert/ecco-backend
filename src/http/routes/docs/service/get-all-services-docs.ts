@@ -1,3 +1,5 @@
+import { date } from "zod"
+
 export function getAllServicesDocs() {
     const schema = {
         description: 'Get all services',
@@ -9,6 +11,8 @@ export function getAllServicesDocs() {
                 items: {
                     type: 'object',
                     properties: {
+                        id: { type: 'string', format: 'uuid' },
+                        createdAt: { type: 'string', format: 'date' },
                         serviceId: { type: 'string' },
                         subCategoryId: { type: 'string' },
                         userEmail: { type: 'string' },

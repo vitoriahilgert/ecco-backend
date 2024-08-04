@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { UserDocumentType } from '@prisma/client'
 
 const validateDocumentDTOSchema = z.object({
   email: z.string().email(),
@@ -8,7 +9,7 @@ const validateDocumentDTOSchema = z.object({
   profilePicture: z.string().optional(),
   documentFront: z.string(),
   documentBack: z.string(),
-  documentType: z.string(),
+  documentType: z.nativeEnum(UserDocumentType),
   verified: z.boolean().default(false).optional(),
 })
 

@@ -13,14 +13,16 @@ export async function createReservation(request: FastifyRequest, reply: FastifyR
     const usersRepository = new PrismaUsersRepository()
     const servicesRepository = new PrismaServicesRepository()
     const createReservationUseCase = new CreateReservationUseCase(reservationsRepository, usersRepository, servicesRepository)
-    await createReservationUseCase.execute(data)
-    return reply.status(201).send(data)
+    const reservation = await createReservationUseCase.execute(data)
+    return reply.status(201).send(reservation)
   } catch (error) {
     if (error instanceof ReservationError) {
       reply.status(error.status).send({
         message: error.message
       })
     }
-    return reply.status(500).send(error)
+    return reply.status(500).send({
+      message: error
+    })
   }
 }

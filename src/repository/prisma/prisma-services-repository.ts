@@ -1,7 +1,9 @@
 import { prisma } from '../../lib/prisma'
 import { Service, ServiceDay } from '@prisma/client'
 import { ServiceRepository } from '../services-repository'
-import { CreateServiceDTO } from '../../dtos/service/service-dto'
+import { CreateServiceDTO, SearchServiceDTO } from '../../dtos/service/service-dto'
+import { PrismaCategoryRepository } from './prisma-category-repository'
+import { PrismaSubCategoryRepository } from './prisma-subcategories-repository'
 
 export interface ServiceWithRelations extends Service {
     serviceDays: ServiceDay[]
@@ -46,5 +48,26 @@ export class PrismaServicesRepository implements ServiceRepository {
                 subCategoryId: data.subCategoryId,
             },
         })
+    }
+
+    async search(data: SearchServiceDTO): Promise<Service[]> {
+        const subCategoriesRepository = new PrismaSubCategoryRepository()
+        const subCategories = await subCategoriesRepository.findAllByCategory(data.categoryId)
+
+
+        return await prisma.service.findMany({
+            where: {
+                subCategoryId: data.subCategoryId ?? { in: subCategories.map(subCategory => subCategory.id) },
+                serviceDays: {
+                    some: {
+                        date: {
+                            gte: data.startingDate,
+                            lte: data.endDate
+                        }
+
+                    }
+                }
+            }
+        }) as ServiceWithRelations[]
     }
 }

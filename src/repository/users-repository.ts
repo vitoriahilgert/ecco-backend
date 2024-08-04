@@ -22,4 +22,5 @@ export interface UsersRepositories {
   // async findUnique(where: Prisma.UserWhereUniqueInput): Promise<Prisma.User | null> {
   //     return prisma.user.findUnique({where})
   // }
+  findbyPhoneNumber(phoneNumber: string): Promise<User | null>
 }

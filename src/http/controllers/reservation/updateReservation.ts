@@ -1,15 +1,12 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
 import { PrismaReservationRepository } from '../../../repository/prisma/prisma-reservation-repository'
 import { ReservationError } from '../../../use-cases/errors/reservation-error'
-import { UpdateReservationUseCase } from '../../../use-cases/reservation/reservationUpdateUserCase'
+import { UpdateReservationUseCase } from '../../../use-cases/reservation/reservationUpdateUseCase'
 import { createReservationDTOSchema } from '../../../dtos/reservation/reservation-dto'
 import { PrismaServicesRepository } from '../../../repository/prisma/prisma-services-repository'
 import { PrismaUsersRepository } from '../../../repository/prisma/prisma-users-repository'
 
-export async function reservationUpdate(
-  request: FastifyRequest,
-  response: FastifyReply,
-) {
+export async function reservationUpdate(request: FastifyRequest, response: FastifyReply) {
   try {
     const { id } = request.params as { id: string }
     const registerBodySchema = createReservationDTOSchema.parse(request.body)

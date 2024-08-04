@@ -31,6 +31,10 @@ export function createServiceDocs() {
                     type: 'string',
                     format: 'email'
                 },
+                id: {
+                    type: 'string',
+                    format: 'uuid'
+                }
             },
         },
         response: {
@@ -38,6 +42,7 @@ export function createServiceDocs() {
                 description: 'Service created successfully',
                 type: 'object',
                 properties: {
+                    id: { type: 'string' },
                     serviceId: { type: 'string' },
                     subCategoryId: { type: 'string' },
                     userEmail: { type: 'string' },

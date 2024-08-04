@@ -3,12 +3,15 @@ import { getUniqueReservation } from '../controllers/reservation/getUniqueReserv
 import { deleteReservation } from '../controllers/reservation/deleteReservation'
 import { reservationUpdate } from '../controllers/reservation/updateReservation'
 import { createReservation } from '../controllers/reservation/createReservation'
+import { reservationUpdateStatus } from '../controllers/reservation/updateReservationStatus'
+import { createReview } from '../controllers/reservation/createReview'
 import { getReservation } from '../controllers/reservation/getReservation'
 import { reservationCreateDocs } from './docs/reservation/createReservationDocs'
 import { getUniqueDocs } from './docs/reservation/getUniqueReservationDocs'
 import { getAllDocs } from './docs/reservation/getReservationDocs'
 import { deleteDocs } from './docs/reservation/deleteReservationDocs'
 import { updateDocs } from './docs/reservation/updateReservationDocs'
+import { verifyJWT } from '../middlewares/verify-jwt'
 
 export async function reservationRoutes(app: FastifyInstance) {
   app.post('/reservation', {schema: reservationCreateDocs()}, createReservation)
@@ -16,4 +19,6 @@ export async function reservationRoutes(app: FastifyInstance) {
   app.get('/reservation',{schema: getAllDocs()} ,getReservation)
   app.delete('/reservation/:id', {schema: deleteDocs()},deleteReservation)
   app.put('/reservation/:id', {schema: updateDocs()},reservationUpdate)
+  app.patch('/reservation/status/:id', { onRequest: [verifyJWT] }, reservationUpdateStatus)
+  app.post('/reservation/review', { onRequest: [verifyJWT] }, createReview)
 }

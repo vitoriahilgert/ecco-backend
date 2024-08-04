@@ -15,7 +15,7 @@ export class UpdateReservationUseCase {
   ) {}
 
   async execute(id: string, data: CreateReservationDTO): Promise<Reservation> {
-    const _id = await this.reservationRepositories.findbyId(id)
+    const _id = await this.reservationRepositories.findById(id)
     const {userEmail, serviceId, startingTime, endTime} = data
     const user = await this.userRepository.findbyEmail(userEmail)
     const service = await this.serviceRepository.findById(serviceId) as ServiceWithRelations

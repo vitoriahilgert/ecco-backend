@@ -24,7 +24,7 @@ export async function userRoutes(app: FastifyInstance) {
   app.delete('/user/:email', { schema: deleteUserDocs() }, userDelete)
   app.put('/user/:email', { schema: updateUserDocs() }, userUpdate)
 
-  // autentificação
+  // autenticação
   app.get('/me', { onRequest: [verifyJWT] }, profile)
 
   app.put(

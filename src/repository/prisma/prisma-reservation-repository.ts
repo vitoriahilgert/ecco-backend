@@ -1,7 +1,8 @@
 import { Prisma, Reservation, ReservationStatus } from '@prisma/client'
 import { prisma } from '../../lib/prisma'
 import { ReservationRepository } from '../reservation-repository'
-import { CreateReservationDTO } from '../../dtos/reservation/reservation-dto'
+import { CreateReservationDTO, CreateReviewDTO, UpdateReservationStatusDTO, UserRole } from '../../dtos/reservation/reservation-dto'
+import { UUID } from 'crypto'
 
 export class PrismaReservationRepository implements ReservationRepository {
   async create(data: CreateReservationDTO) {
@@ -26,13 +27,7 @@ export class PrismaReservationRepository implements ReservationRepository {
     });
   }
 
-  async removeByService(serviceId: string): Promise<void> {
-    await prisma.reservation.deleteMany({
-      where: { serviceId }
-    })
-  }
-
-  async findbyId(id: string): Promise<Reservation | null> {
+  async findById(id: string): Promise<Reservation | null> {
     return await prisma.reservation.findUnique({
       where: {
         id,
@@ -40,15 +35,26 @@ export class PrismaReservationRepository implements ReservationRepository {
     })
   }
 
-  async update(
-    id: string,
-    data: Prisma.ReservationUpdateInput,
-  ): Promise<Reservation> {
+  async removeByService(serviceId: string): Promise<void> {
+    await prisma.reservation.deleteMany({
+      where: { serviceId }
+    })
+  }
+
+  async update(id: string, data: Prisma.ReservationUpdateInput): Promise<Reservation> {
     return await prisma.reservation.update({
       where: {
         id,
       },
       data,
+    })
+  }
+
+
+  async updateStatus(id: string, data: UpdateReservationStatusDTO): Promise<Reservation> {
+    return await prisma.reservation.update({
+      where: { id },
+      data
     })
   }
 
@@ -59,7 +65,6 @@ export class PrismaReservationRepository implements ReservationRepository {
       },
     })
   }
-
   async findAvaliationAverage(email: string): Promise<number> {
       const reservations = await prisma.reservation.findMany({
         where: {
@@ -74,6 +79,7 @@ export class PrismaReservationRepository implements ReservationRepository {
         return acc + ((curr.ratingReviewForClient ?? 0) + (curr.ratingReviewForProvider ?? 0)) / 2
       }, 0) / reservations.length
     }
+    
     async findAvaliationAverageProvider(email: string): Promise<number> {
       const reservations = await prisma.reservation.findMany({
         where: {
@@ -99,4 +105,23 @@ export class PrismaReservationRepository implements ReservationRepository {
       }
       return false
     }
+  async createReview(role: UserRole, data: CreateReviewDTO): Promise<Reservation> {
+    let review: any
+    if (role === UserRole.CLIENT) {
+      review = {
+        commentReviewForProvider: data.comment,
+        ratingReviewForProvider: data.rating
+      }
+    } else {
+      review = {
+        commentReviewForClient: data.comment,
+        ratingReviewForClient: data.rating
+      }
+    }
+
+    return await prisma.reservation.update({
+      where: { id: data.id },
+      data: review
+    })
+  }
 }

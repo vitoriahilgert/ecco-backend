@@ -9,7 +9,7 @@ export class DeleteReservationUseCase {
   async execute(data: GetReservationDTO): Promise<void> {
     const { id } = data
 
-    const reservation = await this.reservationRepositories.findbyId(id)
+    const reservation = await this.reservationRepositories.findById(id)
 
     if (!reservation) {
       throw new IdReservationNotFoundError()

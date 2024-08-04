@@ -7,7 +7,7 @@ import {
 import { ValidateDocumentDTO } from '../../dtos/user/validate-document-dto'
 
 export class ValidateDocumentUseCase {
-  constructor(private usersRepositories: UsersRepositories) {}
+  constructor(private usersRepositories: UsersRepositories) { }
 
   async update(email: string, data: ValidateDocumentDTO): Promise<void> {
     const user = await this.usersRepositories.findbyEmail(email)
@@ -36,7 +36,7 @@ export class ValidateDocumentUseCase {
     if (!validate) {
       throw new Error('Document not validated')
     } else {
-      await this.usersRepositories.update(email, { verified: true })
+      await this.usersRepositories.update(email, { verified: true, documentBack: data.documentBack, documentFront: data.documentFront, documentType: data.documentType })
     }
   }
 }
