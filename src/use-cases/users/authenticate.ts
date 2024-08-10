@@ -35,8 +35,7 @@ export class AuthenticateUserUseCase {
     const token = jwt.sign({}, 'secret-key', {
       subject: user.email,
       expiresIn: '1d', // Tempo de expiração do token
-    })
-    console.log(token)
+    }) 
     return {
       token,
     }

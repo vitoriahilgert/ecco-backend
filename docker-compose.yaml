@@ -1,14 +1,29 @@
-name: ecco
+
+
 services:
+  app:
+    build: .
+    container_name: ecco-app
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/usr/src/app
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/ecco
+    depends_on:
+      - db
+
   db:
-    image: postgres
+    image: postgres:13
     container_name: ecco-database
     ports:
-      - 5432:5432
+      - "5433:5432"
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=ecco
     volumes:
-      - .:/app
-    command: npm run dev
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

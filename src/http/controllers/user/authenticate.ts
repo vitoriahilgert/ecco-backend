@@ -18,7 +18,7 @@ export async function authenticate(
     const authenticate = await authenticateUserUseCase.execute(
       authenticateBodySchema,
     )
-    return response.status(200).send({ authenticate })
+    return response.status(200).send(authenticate)
   } catch (error) {
     if (error instanceof InvalidCredentialsError) {
       return response.status(400).send({ message: 'Invalid credentials' })

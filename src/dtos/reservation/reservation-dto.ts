@@ -20,7 +20,7 @@ const createReservationDTOSchema = z.object({
   addressNeighborhood: z.string(),
   addressCity: z.string(),
   addressState: z.string(),
-  addressCEP: z.number(),
+  addressCEP: z.string(),
   comment: z.string().optional(),
   //commentReviewForProvider: z.string(),
   //ratingReviewForProvider: z.number().max(10).min(0),
@@ -57,5 +57,4 @@ export {
   UpdateReservationStatusDTOSchema, type UpdateReservationStatusDTO,
   CreateReviewDTOSchema, type CreateReviewDTO,
   UserRole
-
 }

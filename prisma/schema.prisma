@@ -79,7 +79,7 @@ model Reservation {
   addressNeighborhood      String                      @db.VarChar(255)
   addressCity              String                      @db.VarChar(255)
   addressState             String                      @db.VarChar(255)
-  addressCEP               Int                         @db.Integer
+  addressCEP               String                      @db.VarChar(255)
   comment                  String?                     @db.VarChar(255)
   solicitationDate         DateTime                    @default(now())
   commentReviewForProvider String?                     @db.VarChar(255)
