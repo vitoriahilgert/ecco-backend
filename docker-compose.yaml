@@ -1,5 +1,3 @@
-
-
 services:
   app:
     build: .
@@ -9,13 +7,12 @@ services:
     volumes:
       - .:/usr/src/app
     environment:
-      - DATABASE_URL=postgres://postgres:postgres@db:5432/ecco
+      - DATABASE_URL=postgres://postgres:postgres@db:5433/ecco
     depends_on:
       - db
 
   db:
     image: postgres:13
-    container_name: ecco-database
     ports:
       - "5433:5432"
     environment:

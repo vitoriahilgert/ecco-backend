@@ -16,6 +16,7 @@ COPY . .
 # Gere os arquivos do Prisma
 RUN npx prisma generate
 
+
 # Exponha a porta que seu app usa
 EXPOSE 3000
 
