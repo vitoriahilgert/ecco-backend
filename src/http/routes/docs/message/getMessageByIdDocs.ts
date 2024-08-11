@@ -1,0 +1,39 @@
+export function getMessageByIdDocs() {
+    const schema = {
+        description: 'Get a message by its ID',
+        summary: 'Get a message by id',
+        tags: ['Message'],
+        params: {
+            type: 'object',
+            required: ['id'],
+            properties: {
+                id: {
+                    type: 'string',
+                    format: 'uuid'
+                },
+            },
+        },
+        response: {
+            200: {
+                description: 'Message details',
+                type: 'object',
+                properties: {
+                    id: { type: 'string', format: 'uuid' },
+                    message: { type: 'string' },
+                    date: { type: 'string', format: 'date-time' }
+                },
+            },
+            404: {
+                description: 'Message not found',
+                type: 'object',
+                properties: {
+                    message: { type: 'string' },
+                },
+                examples: [
+                    { message: 'Message does not exist.' },
+                ]
+            },
+        },
+    }
+    return schema
+}

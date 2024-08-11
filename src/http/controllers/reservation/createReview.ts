@@ -9,6 +9,7 @@ import { CreateReviewUseCase } from "../../../use-cases/reservation/create-revie
 import { reservationErrorClasses } from "../../../use-cases/errors/reservation-error";
 import { ServiceNotFound } from "../../../use-cases/errors/service-error";
 import { AuthenticatedUser } from "../../../use-cases/reservation/utils/authenticatedUser";
+import { ReservationError } from "../../../use-cases/errors/api-error";
 
 
 export async function createReview(request: FastifyRequest, reply: FastifyReply) {
@@ -21,7 +22,7 @@ export async function createReview(request: FastifyRequest, reply: FastifyReply)
         const reservation = await createReviewUseCase.execute(loggedUserEmail, data)
         return reply.status(201).send(reservation)
     } catch (error) {
-        if (reservationErrorClasses.some(reservationError => error instanceof reservationError)
+        if (reservationErrorClasses.some(reservationError => error instanceof ReservationError)
             || error instanceof ServiceNotFound) {
             return reply.status((error as any).status).send({
                 message: (error as any).message

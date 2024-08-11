@@ -3,12 +3,10 @@ import { FastifyReply, FastifyRequest } from "fastify";
 import { UpdateReservationStatusDTOSchema } from "../../../dtos/reservation/reservation-dto";
 import { PrismaReservationRepository } from "../../../repository/prisma/prisma-reservation-repository";
 import { UpdateReservationStatusUseCase } from "../../../use-cases/reservation/update-reservation-status";
-import { ReservationError } from "../../../use-cases/errors/api-error";
-import { reservationErrorClasses, ReservationNotEmptyRejectionReasonError } from "../../../use-cases/errors/reservation-error";
+import { reservationErrorClasses, } from "../../../use-cases/errors/reservation-error";
 import { PrismaServicesRepository } from "../../../repository/prisma/prisma-services-repository";
-import { PrismaUsersRepository } from "../../../repository/prisma/prisma-users-repository";
-import { GetUserProfileUseCase } from "../../../use-cases/users/get-user-profile";
 import { AuthenticatedUser } from "../../../use-cases/reservation/utils/authenticatedUser";
+import { ReservationError } from "../../../use-cases/errors/api-error";
 
 export async function reservationUpdateStatus(request: FastifyRequest, reply: FastifyReply) {
     try {
@@ -21,9 +19,9 @@ export async function reservationUpdateStatus(request: FastifyRequest, reply: Fa
         await updateReservationStatusUseCase.execute(loggedUserEmail, id, data)
         return reply.status(200).send({ message: 'Reservation updated' })
     } catch (error) {
-        if (reservationErrorClasses.some(reservationError => error instanceof reservationError)) {
-            return reply.status(error.status).send({
-                message: error.message
+        if (reservationErrorClasses.some(reservationError => error instanceof ReservationError)) {
+            return reply.status((error as any).status).send({
+                message: (error as any).message
             })
         }
         return reply.status(500).send({

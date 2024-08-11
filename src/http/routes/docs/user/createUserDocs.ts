@@ -1,6 +1,7 @@
 export function userCreateDocs() {
   const schema = {
     description: 'Create a new user',
+    summary: 'Create a new user',
     tags: ['User'],
     body: {
       type: 'object',

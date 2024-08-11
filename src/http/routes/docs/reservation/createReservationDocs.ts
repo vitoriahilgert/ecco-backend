@@ -1,7 +1,8 @@
 export function reservationCreateDocs() {
-    const schema = {
+    return {
         description: 'Create a Reservation',
         tags: ['Reservation'],
+        summary: 'Create a Reservation',
         body: {
             type: 'object',
             required: ['startingTime', 'endTime', 'addressNumber', 'addressStreet', 'addressNeighborhood', 'addressCity', 'addressState', 'addressCEP', 'serviceId'],
@@ -19,5 +20,4 @@ export function reservationCreateDocs() {
             }
         },
     }
-    return schema;
 }

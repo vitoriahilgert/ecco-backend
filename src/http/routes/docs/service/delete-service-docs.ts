@@ -1,6 +1,7 @@
 export function deleteServiceDocs() {
     const schema = {
         description: 'Delete an existing service',
+        summary: 'Delete an existing service by id',
         tags: ['Service'],
         params: {
             type: 'object',
@@ -24,7 +25,7 @@ export function deleteServiceDocs() {
                     message: { type: 'string' },
                 },
                 examples: [
-                    { summary: 'Service does not exist.', value: { message: 'Service does not exist.' } },
+                    { message: 'Service does not exist.' },
                 ]
             }
         },

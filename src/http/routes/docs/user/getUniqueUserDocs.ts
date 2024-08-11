@@ -1,6 +1,7 @@
 export function getUniqueUserDocs() {
   const schema = {
     description: 'Get a user by email',
+    summary: 'Get a user by email',
     tags: ['User'],
     params: {
       type: 'object',
@@ -21,7 +22,7 @@ export function getUniqueUserDocs() {
           documentBack: { type: 'string' },
           documentType: { type: 'string' },
           verified: { type: 'boolean' },
-          avaliation: {type : 'number'},
+          avaliation: { type: 'number' },
         },
       },
     },

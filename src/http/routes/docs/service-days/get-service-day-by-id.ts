@@ -1,6 +1,7 @@
 export function getServiceDayByIdDocs() {
     const schema = {
         description: 'Get a service day by its ID',
+        summary: 'Get a service day by id',
         tags: ['ServiceDay'],
         params: {
             type: 'object',
@@ -30,7 +31,7 @@ export function getServiceDayByIdDocs() {
                     message: { type: 'string' },
                 },
                 examples: [
-                    { summary: 'Service day does not exist.', value: { message: 'Service day does not exist.' } },
+                    { message: 'Service day does not exist.' },
                 ]
             },
         },

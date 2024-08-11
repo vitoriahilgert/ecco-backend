@@ -1,7 +1,5 @@
 import { UUID } from "crypto";
-import { PrismaReservationRepository } from "../../repository/prisma/prisma-reservation-repository";
 import { UpdateReservationStatusDTO } from "../../dtos/reservation/reservation-dto";
-import { Reservation } from "@prisma/client";
 import { ReservationRepository } from "../../repository/reservation-repository";
 import { IdReservationNotFoundError, ReservationCannotUpdateToThisStatusError, ReservationEmptyRejectionReasonError, ReservationExpiredError, ReservationNotEmptyRejectionReasonError, ReservationUpdateStatusNotAllowedError } from "../errors/reservation-error";
 import { DateTime } from "luxon";
@@ -14,8 +12,6 @@ export class UpdateReservationStatusUseCase {
 
     async execute(loggedUserEmail: string, id: UUID, data: UpdateReservationStatusDTO): Promise<void> {
 
-        // TODO: verificar se é o prestador ou o cliente que está tentando atualizar
-        // e limitar ou possibilitar atualizações de acordo com isso
         let { status, rejectionReason } = data
 
         const reservation = await this.reservationsRepository.findById(id)

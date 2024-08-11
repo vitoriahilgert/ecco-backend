@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { PrismaClient, ServiceDayPeriod } from '@prisma/client'
+import { ServiceDayPeriod } from '@prisma/client'
 
 const dateRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[012])\/\d{4}$/
 
@@ -19,7 +19,6 @@ const updateServiceDaysDTOSchema = z.object({
         return new Date(`${year}-${month}-${day}`)
     }).optional(),
     period: z.nativeEnum(ServiceDayPeriod).optional(),
-    //serviceId: z.string().uuid()
 })
 
 const getServiceDayDTOSchema = z.object({

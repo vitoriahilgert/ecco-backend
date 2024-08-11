@@ -1,7 +1,7 @@
 import fastifySwagger from '@fastify/swagger'
 import { FastifyInstance } from 'fastify'
 import fastifySwaggerUI from '@fastify/swagger-ui'
-;('@fastify/swagger-ui')
+  ; ('@fastify/swagger-ui')
 export async function swaggerDocumentation(app: FastifyInstance) {
   app.register(fastifySwagger, {
     openapi: {
@@ -19,6 +19,8 @@ export async function swaggerDocumentation(app: FastifyInstance) {
       ],
       tags: [
         { name: 'User', description: 'User related end-points' },
+        { name: 'Message', description: 'Message related end-points' },
+        { name: 'Reservation', description: 'Reservation related end-points' },
         { name: 'Service', description: 'Service related end-points' },
         { name: 'ServiceDay', description: 'Service days related end-points' },
       ],

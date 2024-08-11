@@ -1,6 +1,7 @@
 export function getServiceByIdDocs() {
     const schema = {
         description: 'Get a service by its ID',
+        summary: 'Get a service by id',
         tags: ['Service'],
         params: {
             type: 'object',
@@ -34,7 +35,7 @@ export function getServiceByIdDocs() {
                     message: { type: 'string' },
                 },
                 examples: [
-                    { summary: 'Service does not exist.', value: { message: 'Service does not exist.' } },
+                    { message: 'Service does not exist.' },
                 ]
             },
         },

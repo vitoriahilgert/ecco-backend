@@ -3,6 +3,7 @@ import { date } from "zod"
 export function getAllServicesDocs() {
     const schema = {
         description: 'Get all services',
+        summary: 'Get all services',
         tags: ['Service'],
         response: {
             200: {

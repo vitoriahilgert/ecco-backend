@@ -1,6 +1,7 @@
 export function getUserDocs() {
   const schema = {
     description: 'Get all users',
+    summary: 'Get all users',
     tags: ['User'],
     response: {
       200: {

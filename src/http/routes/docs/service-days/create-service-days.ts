@@ -1,6 +1,7 @@
 export function createServiceDaysDocs() {
     const schema = {
         description: 'Create service days for a specific service',
+        summary: 'Create service days for a specific service',
         tags: ['ServiceDay'],
         body: {
             type: 'object',
@@ -42,8 +43,8 @@ export function createServiceDaysDocs() {
                     message: { type: 'string' },
                 },
                 examples: [
-                    { summary: 'The informed date cannot be bigger than 4 days after the service was created.', value: { message: 'The informed date cannot be bigger than 4 days after the service was created.' } },
-                    { summary: 'The informed date must be bigger than the current date.', value: { message: 'The informed date must be bigger than the current date.' } },
+                    { message: 'The informed date cannot be bigger than 4 days after the service was created.' },
+                    { message: 'The informed date must be bigger than the current date.' },
                 ]
             },
             404: {
@@ -53,7 +54,7 @@ export function createServiceDaysDocs() {
                     message: { type: 'string' },
                 },
                 examples: [
-                    { summary: 'Service does not exist.', value: { message: 'Service does not exist.' } },
+                    { message: 'Service does not exist.' },
                 ]
             },
             409: {
@@ -63,7 +64,7 @@ export function createServiceDaysDocs() {
                     message: { type: 'string' },
                 },
                 examples: [
-                    { summary: 'The service days have already been informed.', value: { message: 'The service days have already been informed.' } },
+                    { message: 'The service days have already been informed.' },
                 ]
             },
         },
