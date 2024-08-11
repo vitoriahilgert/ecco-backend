@@ -1,10 +1,10 @@
-export function reservationCreateDocs(){
+export function reservationCreateDocs() {
     const schema = {
         description: 'Create a Reservation',
         tags: ['Reservation'],
         body: {
             type: 'object',
-            required: ['startingTime', 'endTime', 'addressNumber', 'addressStreet', 'addressNeighborhood', 'addressCity', 'addressState', 'addressCEP', 'userEmail', 'serviceId'],
+            required: ['startingTime', 'endTime', 'addressNumber', 'addressStreet', 'addressNeighborhood', 'addressCity', 'addressState', 'addressCEP', 'serviceId'],
             properties: {
                 startingTime: { type: 'string', format: 'date-time' },
                 endTime: { type: 'string', format: 'date-time' },
@@ -14,7 +14,7 @@ export function reservationCreateDocs(){
                 addressCity: { type: 'string' },
                 addressState: { type: 'string' },
                 addressCEP: { type: 'string' },
-                userEmail: { type: 'string', format: 'email' },
+                //userEmail: { type: 'string', format: 'email' },
                 serviceId: { type: 'string' },
             }
         },

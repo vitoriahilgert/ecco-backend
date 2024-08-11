@@ -8,23 +8,23 @@ import { PrismaReservationRepository } from "../../../repository/prisma/prisma-r
 import { CreateReviewUseCase } from "../../../use-cases/reservation/create-review-use-case";
 import { reservationErrorClasses } from "../../../use-cases/errors/reservation-error";
 import { ServiceNotFound } from "../../../use-cases/errors/service-error";
+import { AuthenticatedUser } from "../../../use-cases/reservation/utils/authenticatedUser";
+
 
 export async function createReview(request: FastifyRequest, reply: FastifyReply) {
     try {
-        const userRepository = new PrismaUsersRepository()
-        const getUserProfileUseCase = new GetUserProfileUseCase(userRepository)
-        const loggedUser = await getUserProfileUseCase.execute(request.user.sub)
         const data = CreateReviewDTOSchema.parse(request.body)
         const serviceRepository = new PrismaServicesRepository()
         const reservationRepository = new PrismaReservationRepository()
         const createReviewUseCase = new CreateReviewUseCase(reservationRepository, serviceRepository)
-        const reservation = await createReviewUseCase.execute(loggedUser.email, data)
+        const loggedUserEmail = (request.user as AuthenticatedUser).sub
+        const reservation = await createReviewUseCase.execute(loggedUserEmail, data)
         return reply.status(201).send(reservation)
     } catch (error) {
         if (reservationErrorClasses.some(reservationError => error instanceof reservationError)
             || error instanceof ServiceNotFound) {
-            return reply.status(error.status).send({
-                message: error.message
+            return reply.status((error as any).status).send({
+                message: (error as any).message
             })
         }
         return reply.status(500).send({

@@ -12,13 +12,9 @@ export async function authenticate(
 
   try {
     const authenticateRepository = new PrismaUsersRepository()
-    const authenticateUserUseCase = new AuthenticateUserUseCase(
-      authenticateRepository,
-    )
-    const authenticate = await authenticateUserUseCase.execute(
-      authenticateBodySchema,
-    )
-    return response.status(200).send({ authenticate })
+    const authenticateUserUseCase = new AuthenticateUserUseCase(authenticateRepository)
+    const token = await authenticateUserUseCase.execute(authenticateBodySchema)
+    return response.status(200).send(token)
   } catch (error) {
     if (error instanceof InvalidCredentialsError) {
       return response.status(400).send({ message: 'Invalid credentials' })

@@ -8,7 +8,6 @@ const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/
 enum UserRole { CLIENT = "CLIENT", PROVIDER = "PROVIDER" }
 
 const createReservationDTOSchema = z.object({
-  //id: z.string().uuid(),
   startingTime: z.string().refine((val) => !isNaN(Date.parse(val)), {
     message: "Expected date string",
   }).transform((val) => new Date(val)),
@@ -20,13 +19,8 @@ const createReservationDTOSchema = z.object({
   addressNeighborhood: z.string(),
   addressCity: z.string(),
   addressState: z.string(),
-  addressCEP: z.number(),
+  addressCEP: z.string(),
   comment: z.string().optional(),
-  //commentReviewForProvider: z.string(),
-  //ratingReviewForProvider: z.number().max(10).min(0),
-  //commentReviewForClient: z.string(),
-  //ratingReviewForClient: z.number().max(10).min(0),
-  // Relacionamentos
   userEmail: z.string().email(),
   serviceId: z.string().uuid()
 })

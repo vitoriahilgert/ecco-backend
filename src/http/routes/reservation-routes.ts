@@ -14,11 +14,11 @@ import { updateDocs } from './docs/reservation/updateReservationDocs'
 import { verifyJWT } from '../middlewares/verify-jwt'
 
 export async function reservationRoutes(app: FastifyInstance) {
-  app.post('/reservation', {schema: reservationCreateDocs()}, createReservation)
-  app.get('/reservation/:id', {schema : getUniqueDocs()}, getUniqueReservation)
-  app.get('/reservation',{schema: getAllDocs()} ,getReservation)
-  app.delete('/reservation/:id', {schema: deleteDocs()},deleteReservation)
-  app.put('/reservation/:id', {schema: updateDocs()},reservationUpdate)
+  app.post('/reservation', { schema: reservationCreateDocs(), onRequest: [verifyJWT] }, createReservation)
+  app.get('/reservation/:id', { schema: getUniqueDocs(), onRequest: [verifyJWT] }, getUniqueReservation)
+  app.get('/reservation', { schema: getAllDocs(), onRequest: [verifyJWT] }, getReservation)
+  app.delete('/reservation/:id', { schema: deleteDocs(), onRequest: [verifyJWT] }, deleteReservation)
+  app.put('/reservation/:id', { schema: updateDocs(), onRequest: [verifyJWT] }, reservationUpdate)
   app.patch('/reservation/status/:id', { onRequest: [verifyJWT] }, reservationUpdateStatus)
   app.post('/reservation/review', { onRequest: [verifyJWT] }, createReview)
 }

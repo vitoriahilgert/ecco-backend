@@ -8,18 +8,17 @@ import { reservationErrorClasses, ReservationNotEmptyRejectionReasonError } from
 import { PrismaServicesRepository } from "../../../repository/prisma/prisma-services-repository";
 import { PrismaUsersRepository } from "../../../repository/prisma/prisma-users-repository";
 import { GetUserProfileUseCase } from "../../../use-cases/users/get-user-profile";
+import { AuthenticatedUser } from "../../../use-cases/reservation/utils/authenticatedUser";
 
 export async function reservationUpdateStatus(request: FastifyRequest, reply: FastifyReply) {
     try {
         const { id } = request.params as { id: UUID }
         const data = UpdateReservationStatusDTOSchema.parse(request.body)
-        const userRepository = new PrismaUsersRepository()
-        const getUserProfileUseCase = new GetUserProfileUseCase(userRepository)
-        const loggedUser = await getUserProfileUseCase.execute(request.user.sub)
         const reservationRepository = new PrismaReservationRepository()
         const serviceRepository = new PrismaServicesRepository()
         const updateReservationStatusUseCase = new UpdateReservationStatusUseCase(reservationRepository, serviceRepository)
-        await updateReservationStatusUseCase.execute(loggedUser.email, id, data)
+        const loggedUserEmail = (request.user as AuthenticatedUser).sub
+        await updateReservationStatusUseCase.execute(loggedUserEmail, id, data)
         return reply.status(200).send({ message: 'Reservation updated' })
     } catch (error) {
         if (reservationErrorClasses.some(reservationError => error instanceof reservationError)) {

@@ -6,7 +6,7 @@ app
     port: env.PORT,
   })
   .then(() => {
-    console.log('Server is running in port 8000')
+    console.log('Server is running in port ' + env.PORT)
   })
   .catch((err) => {
     console.error(err)

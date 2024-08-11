@@ -13,11 +13,7 @@ export async function reservationUpdate(request: FastifyRequest, response: Fasti
     const reservationRepository = new PrismaReservationRepository()
     const serviceRepository = new PrismaServicesRepository()
     const userRepository = new PrismaUsersRepository()
-    const updateReservationUseCase = new UpdateReservationUseCase(
-      reservationRepository,
-      userRepository,
-      serviceRepository
-    )
+    const updateReservationUseCase = new UpdateReservationUseCase(reservationRepository, userRepository, serviceRepository)
     await updateReservationUseCase.execute(id, registerBodySchema)
     return response.status(200).send({ message: 'Reservation updated' })
   } catch (error) {

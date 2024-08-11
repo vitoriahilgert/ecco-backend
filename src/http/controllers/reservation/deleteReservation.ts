@@ -11,7 +11,6 @@ export async function deleteReservation(request: FastifyRequest, response: Fasti
     const reservationsRepository = new PrismaReservationRepository()
     const deleteReservationUseCase = new DeleteReservationUseCase(reservationsRepository)
     await deleteReservationUseCase.execute(data)
-    console.log("chegou")
     return response.status(204).send()
   } catch (error) {
     if (error instanceof ReservationError) {
