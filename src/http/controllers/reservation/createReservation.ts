@@ -10,7 +10,7 @@ import { AuthenticatedUser } from "../../../use-cases/reservation/utils/authenti
 export async function createReservation(request: FastifyRequest, reply: FastifyReply) {
   try {
     const requestBody = {
-      ...request.body as Record<string, unknown>,
+      ...request.body as Omit<CreateReservationDTO, 'userEmail'>,
       userEmail: (request.user as AuthenticatedUser).sub,
     }
     const data = createReservationDTOSchema.parse(requestBody)

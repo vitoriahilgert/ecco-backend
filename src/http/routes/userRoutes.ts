@@ -20,16 +20,16 @@ export async function userRoutes(app: FastifyInstance) {
   app.post('/user', { schema: userCreateDocs() }, userCreate)
   app.post('/sessions', { schema: autenticateDocs() }, authenticate)
   app.get('/user', { schema: getUserDocs() }, userGet)
-  app.get('/user/:email', {schema: getUniqueUserDocs()}, userGetUnique)
-  app.delete('/user/:email', { schema: deleteUserDocs() }, userDelete)
-  app.put('/user/:email', { schema: updateUserDocs() }, userUpdate)
+  app.get('/user/:email', { schema: getUniqueUserDocs() }, userGetUnique)
+  app.delete('/user', { schema: deleteUserDocs(), onRequest: [verifyJWT] }, userDelete)
+  app.put('/user/:email', { schema: updateUserDocs(), onRequest: [verifyJWT] }, userUpdate)
 
   // autenticação
   app.get('/me', { onRequest: [verifyJWT] }, profile)
 
   app.put(
     '/validateUser/:email',
-    { schema: validateUserDocs() },
+    { schema: validateUserDocs(), onRequest: [verifyJWT] },
     userValidateDocument,
   )
 }

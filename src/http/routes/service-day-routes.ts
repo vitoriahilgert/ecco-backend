@@ -6,10 +6,11 @@ import { getServiceDaysByService } from "../controllers/service-day/get-service-
 import { createServiceDaysDocs } from "./docs/service-days/create-service-days";
 import { getServiceDayByIdDocs } from "./docs/service-days/get-service-day-by-id";
 import { getServiceDaysByServiceDocs } from "./docs/service-days/get-service-days-by-service";
+import { verifyJWT } from "../middlewares/verify-jwt";
 
 export async function serviceDayRoutes(app: FastifyInstance) {
-    app.post('/serviceDay', { schema: createServiceDaysDocs() }, createServiceDay)
+    app.post('/serviceDay', { schema: createServiceDaysDocs(), onRequest: [verifyJWT] }, createServiceDay)
     app.get('/serviceDay/:id', { schema: getServiceDayByIdDocs() }, getServiceDayById)
     app.get('/serviceDays/:id', { schema: getServiceDaysByServiceDocs() }, getServiceDaysByService)
-    app.patch('/serviceDay/:serviceId', updateServiceDay)
+    app.patch('/serviceDay/:serviceId', { onRequest: [verifyJWT] }, updateServiceDay)
 }
