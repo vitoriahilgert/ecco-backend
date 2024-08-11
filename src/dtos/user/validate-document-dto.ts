@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { UserDocumentType } from '@prisma/client'
 
 const validateDocumentDTOSchema = z.object({
-  email: z.string().email(),
+  email: z.string().email().optional(),
   password: z.string().min(6).optional(),
   phoneNumber: z.string().min(12).optional(),
   fullName: z.string().min(8).optional(),

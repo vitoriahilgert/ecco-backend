@@ -51,5 +51,4 @@ export {
   UpdateReservationStatusDTOSchema, type UpdateReservationStatusDTO,
   CreateReviewDTOSchema, type CreateReviewDTO,
   UserRole
-
 }

@@ -1,12 +1,14 @@
 import { app } from './app'
 import { env } from './env'
 
+const port = env.PORT || 8000; // Use a porta definida no ambiente ou 8000 como padrão
+
 app
   .listen({
-    port: env.PORT,
+    port: port,
   })
   .then(() => {
-    console.log('Server is running in port ' + env.PORT)
+    console.log(`Server is running on port ${port}`)
   })
   .catch((err) => {
     console.error(err)
