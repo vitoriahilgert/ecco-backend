@@ -6,10 +6,9 @@ import { GetUserProfileUseCase } from "../../../use-cases/users/get-user-profile
 import { PrismaServicesRepository } from "../../../repository/prisma/prisma-services-repository";
 import { PrismaReservationRepository } from "../../../repository/prisma/prisma-reservation-repository";
 import { CreateReviewUseCase } from "../../../use-cases/reservation/create-review-use-case";
-import { reservationErrorClasses } from "../../../use-cases/errors/reservation-error";
+import { ReservationError, reservationErrorClasses } from "../../../use-cases/errors/reservation-error";
 import { ServiceNotFound } from "../../../use-cases/errors/service-error";
 import { AuthenticatedUser } from "../../../use-cases/reservation/utils/authenticatedUser";
-import { ReservationError } from "../../../use-cases/errors/api-error";
 
 
 export async function createReview(request: FastifyRequest, reply: FastifyReply) {
@@ -22,10 +21,9 @@ export async function createReview(request: FastifyRequest, reply: FastifyReply)
         const reservation = await createReviewUseCase.execute(loggedUserEmail, data)
         return reply.status(201).send(reservation)
     } catch (error) {
-        if (reservationErrorClasses.some(reservationError => error instanceof ReservationError)
-            || error instanceof ServiceNotFound) {
-            return reply.status((error as any).status).send({
-                message: (error as any).message
+        if (error instanceof ReservationError || error instanceof ServiceNotFound) {
+            return reply.status(error.status).send({
+                message: error.message
             })
         }
         return reply.status(500).send({

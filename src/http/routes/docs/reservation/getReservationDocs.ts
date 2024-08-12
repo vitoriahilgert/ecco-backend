@@ -1,3 +1,5 @@
+import { nullable } from "zod";
+
 export function getAllDocs() {
     return {
         description: 'Get all reservations',
@@ -12,6 +14,7 @@ export function getAllDocs() {
                     properties: {
                         id: { type: 'string', format: 'uuid' },
                         rejectionReason: { type: 'string', enum: ['DISTANCE_TOO_LARGE', 'NEGATIVE_HISTORY', 'UNAVAILABLE_TIME'], nullable: true },
+                        comment: { type: 'string', nullable: true },
                         startingTime: { type: 'string', format: 'date-time' },
                         endTime: { type: 'string', format: 'date-time' },
                         addressNumber: { type: 'integer' },
@@ -26,6 +29,7 @@ export function getAllDocs() {
                         commentReviewForClient: { type: 'string', nullable: true },
                         ratingReviewForClient: { type: 'number', nullable: true },
                         status: { type: 'string', enum: ['REQUESTED', 'CONFIRMED', 'CANCELLED'] },
+                        userEmail: { type: 'string', format: 'uuid' },
                     }
                 }
             },

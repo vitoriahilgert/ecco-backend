@@ -4,8 +4,8 @@ import { PrismaReservationRepository } from "../../../repository/prisma/prisma-r
 import { PrismaUsersRepository } from "../../../repository/prisma/prisma-users-repository";
 import { PrismaServicesRepository } from "../../../repository/prisma/prisma-services-repository";
 import { CreateReservationUseCase } from "../../../use-cases/reservation/create-reservation-use-case";
-import { ReservationError } from "../../../use-cases/errors/api-error";
 import { AuthenticatedUser } from "../../../use-cases/reservation/utils/authenticatedUser";
+import { ReservationError } from "../../../use-cases/errors/reservation-error";
 
 export async function createReservation(request: FastifyRequest, reply: FastifyReply) {
   try {

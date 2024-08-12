@@ -28,6 +28,7 @@ export function updateServiceDaysDocs() {
                 items: {
                     type: 'object',
                     properties: {
+                        id: { type: 'string', format: 'uuid' },
                         date: { type: 'string', format: 'date-time' },
                         period: { type: 'string' },
                         serviceId: { type: 'string', format: 'uuid' },

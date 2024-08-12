@@ -27,5 +27,5 @@ export async function userRoutes(app: FastifyInstance) {
 
   app.get('/me', { onRequest: [verifyJWT] }, profile) // recebimento do perfil do usuário logado
 
-  app.put('/validateUser/:email', { schema: validateUserDocs(), onRequest: [verifyJWT] }, userValidateDocument)
+  app.put('/validateUser', { schema: validateUserDocs(), onRequest: [verifyJWT] }, userValidateDocument)
 }

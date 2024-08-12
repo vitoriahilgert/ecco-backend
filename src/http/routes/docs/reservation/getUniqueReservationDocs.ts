@@ -1,3 +1,6 @@
+import { format } from "path";
+import { tuple } from "zod";
+
 export function getUniqueDocs() {
     return {
         description: 'Get a unique reservation by id',
@@ -20,6 +23,7 @@ export function getUniqueDocs() {
                 properties: {
                     id: { type: 'string', format: 'uuid' },
                     rejectionReason: { type: 'string', enum: ['DISTANCE_TOO_LARGE', 'NEGATIVE_HISTORY', 'UNAVAILABLE_TIME'], nullable: true },
+                    comment: { type: 'string', nullable: true },
                     startingTime: { type: 'string', format: 'date-time' },
                     endTime: { type: 'string', format: 'date-time' },
                     addressNumber: { type: 'integer' },
@@ -34,6 +38,7 @@ export function getUniqueDocs() {
                     commentReviewForClient: { type: 'string', nullable: true },
                     ratingReviewForClient: { type: 'number', nullable: true },
                     status: { type: 'string', enum: ['REQUESTED', 'CONFIRMED', 'CANCELLED'] },
+                    userEmail: { type: 'string', format: 'uuid' },
                 },
             },
             404: {

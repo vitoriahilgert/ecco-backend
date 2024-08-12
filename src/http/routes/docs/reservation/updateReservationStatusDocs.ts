@@ -58,6 +58,9 @@ export function updateReservationStatusDocs() {
             404: {
                 description: 'Reservation not found',
                 type: 'object',
+                properties: {
+                    message: { type: 'string' },
+                },
                 examples: [
                     { message: 'Reservation not found' },
                 ]
