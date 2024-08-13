@@ -1,7 +1,7 @@
 import { Message } from "@prisma/client";
-import { getMessageDTO } from "../../dtos/message/create-message-dto";
-import { MessagesRepository } from "../../repository/message-repository";
-import { MessageError } from "../errors/message-error";
+import { getMessageDTO } from "../../dtos/message/createMessageDTO";
+import { MessagesRepository } from "../../repository/messageRepository";
+import { MessageError, MessageNotFound } from "../errors/messageError";
 
 export class GetMessageByIdUseCase {
     constructor(private messagesRepository: MessagesRepository) { }
@@ -10,7 +10,7 @@ export class GetMessageByIdUseCase {
         const message = await this.messagesRepository.findById(data.id)
 
         if (!message) {
-            throw new MessageError("Message does not exist.", 404)
+            throw new MessageNotFound()
         }
 
         return message

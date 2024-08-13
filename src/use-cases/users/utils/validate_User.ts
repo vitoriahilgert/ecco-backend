@@ -1,15 +1,15 @@
 import { hash } from 'bcryptjs'
-import { CreateUserDTO } from '../../../dtos/user/user-dto'
-import { 
+import { CreateUserDTO } from '../../../dtos/user/userDTO'
+import {
   MissingFieldsError,
   PhoneError,
   PasswordError,
   FullnameError,
   UserAlreadyExists,
   FullnameIsRequired,
-  PhoneAlreadyExists 
-} from '../../errors/user-errors'
-import { UsersRepositories } from '../../../repository/users-repository'
+  PhoneAlreadyExists
+} from '../../errors/userErrors'
+import { UsersRepositories } from '../../../repository/usersRepository'
 
 export async function validateCreateUser(data: CreateUserDTO, usersRepositories: UsersRepositories) {
   const {

@@ -1,10 +1,10 @@
 import { User } from '@prisma/client'
-import { UsersRepositories } from '../../repository/users-repository'
-import { UserNotFound } from '../errors/user-errors'
-import { UpdateUserDTO } from '../../dtos/user/user-dto'
+import { UsersRepositories } from '../../repository/usersRepository'
+import { UserNotFound } from '../errors/userErrors'
+import { UpdateUserDTO } from '../../dtos/user/userDTO'
 
 export class UpdateUserUseCase {
-  constructor(private usersRepositories: UsersRepositories) {}
+  constructor(private usersRepositories: UsersRepositories) { }
 
   async execute(email: string, data: UpdateUserDTO): Promise<User> {
     const user = await this.usersRepositories.findbyEmail(email)

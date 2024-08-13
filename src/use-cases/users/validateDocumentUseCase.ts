@@ -1,10 +1,10 @@
-import { UsersRepositories } from '../../repository/users-repository'
+import { UsersRepositories } from '../../repository/usersRepository'
 import {
   DocumentAlreadyVerified,
   MissingData,
   UserNotFound,
-} from '../errors/user-errors'
-import { ValidateDocumentDTO } from '../../dtos/user/validate-document-dto'
+} from '../errors/userErrors'
+import { ValidateDocumentDTO } from '../../dtos/user/validateDocumentDTO'
 
 export class ValidateDocumentUseCase {
   constructor(private usersRepositories: UsersRepositories) { }

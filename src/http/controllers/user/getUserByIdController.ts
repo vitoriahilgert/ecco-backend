@@ -1,0 +1,27 @@
+import { FastifyReply, FastifyRequest } from 'fastify'
+import { PrismaUsersRepository } from '../../../repository/prisma/prismaUsersRepository'
+import { UserError } from '../../../use-cases/errors/userErrors'
+import { GetUniqueUserUseCase } from '../../../use-cases/users/getUserByIdUseCase'
+import { PrismaReservationRepository } from '../../../repository/prisma/prismaReservationRepository'
+import { avaliationUser } from '../../../use-cases/users/middlewares/avaliationUser'
+
+export async function userGetUnique(
+  request: FastifyRequest,
+  response: FastifyReply,
+) {
+  const { email } = request.params as { email: string }
+  try {
+    const userRepository = new PrismaUsersRepository();
+    const reservationRepository = new PrismaReservationRepository();
+    const getUniqueUserUseCase = new GetUniqueUserUseCase(userRepository);
+    const avaliation = await avaliationUser(reservationRepository, email);
+    const users = await getUniqueUserUseCase.execute(email);
+    const result = { ...users, avaliation };
+    return response.status(200).send(result);
+  } catch (error) {
+    if (error instanceof UserError) {
+      return response.status(error.status).send({ message: error.message })
+    }
+    return response.status(500).send({ message: 'Internal Server Error' });
+  }
+}

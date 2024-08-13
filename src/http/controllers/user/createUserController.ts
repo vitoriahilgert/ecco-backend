@@ -1,0 +1,35 @@
+import { FastifyRequest, FastifyReply } from 'fastify'
+import { PrismaUsersRepository } from '../../../repository/prisma/prismaUsersRepository'
+import { UserError } from '../../../use-cases/errors/userErrors'
+import { CreateUserUseCase } from '../../../use-cases/users/createUserUseCase'
+import { createUserDTOSchema } from '../../../dtos/user/userDTO'
+
+export async function userCreate(
+  request: FastifyRequest,
+  response: FastifyReply,
+) {
+  const registerBodySchema = createUserDTOSchema.parse(request.body)
+
+  try {
+    const userRepository = new PrismaUsersRepository()
+    const createUserUseCase = new CreateUserUseCase(userRepository)
+    const user = await createUserUseCase.execute(registerBodySchema)
+    return response.status(201).send(user)
+  } catch (error) {
+    if (error instanceof UserError) {
+      return response.status(error.status).send({ message: error.message })
+    }
+  }
+}
+
+/*
+  email          String            @id @unique @db.VarChar(255)
+  profilePicture String?
+  phoneNumber    String            @unique
+  password       String            @db.VarChar(255)
+  fullName       String            @db.VarChar(255)
+  documentFront  String?
+  documentBack   String?
+  documentType   UserDocumentType?
+  verified       Boolean           @default(false)
+*/

@@ -1,10 +1,10 @@
 import { Message } from "@prisma/client"
-import { createMessageDTO } from "../../dtos/message/create-message-dto"
-import { UsersRepositories } from "../../repository/users-repository"
-import { MessagesRepository } from "../../repository/message-repository"
-import { UserNotFound } from "../errors/user-errors"
-import { ReservationRepository } from "../../repository/reservation-repository"
-import { ReservationError } from "../errors/api-error"
+import { createMessageDTO } from "../../dtos/message/createMessageDTO"
+import { UsersRepositories } from "../../repository/usersRepository"
+import { MessagesRepository } from "../../repository/messageRepository"
+import { UserNotFound } from "../errors/userErrors"
+import { ReservationRepository } from "../../repository/reservationRepository"
+import { IdReservationNotFoundError } from "../errors/reservationError"
 
 export class CreateMessageUseCase {
     constructor(private messagesRepository: MessagesRepository, private usersRepository: UsersRepositories, private reservationRepository: ReservationRepository) { }
@@ -19,7 +19,7 @@ export class CreateMessageUseCase {
         }
 
         if (!reservation) {
-            throw new ReservationError("Reservation not found.", 404)
+            throw new IdReservationNotFoundError()
         }
 
         const createMessage = await this.messagesRepository.create({

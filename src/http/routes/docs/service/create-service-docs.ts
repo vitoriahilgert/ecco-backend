@@ -1,4 +1,4 @@
-import { MIN_PRICE } from '../../../../dtos/service/service-dto';
+import { MIN_PRICE } from '../../../../dtos/service/serviceDTO';
 
 export function createServiceDocs() {
     const schema = {

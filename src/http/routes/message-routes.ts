@@ -1,9 +1,9 @@
 import { FastifyInstance } from "fastify";
-import { createMessage } from "../controllers/messages/createMessage";
-import { getMessage } from "../controllers/messages/getMessageById";
-import { getMessageByReservation } from "../controllers/messages/getMessageByReservation";
-import { deleteMessage } from "../controllers/messages/deleteMessage";
-import { updateMessage } from "../controllers/messages/updateMessage";
+import { createMessage } from "../controllers/messages/createMessageController";
+import { getMessage } from "../controllers/messages/getMessageByIdController";
+import { getMessageByReservation } from "../controllers/messages/getMessageByReservationController";
+import { deleteMessage } from "../controllers/messages/deleteMessageController";
+import { updateMessage } from "../controllers/messages/updateMessageController";
 import { verifyJWT } from "../middlewares/verify-jwt";
 import { messageCreateDocs } from "./docs/message/createMessageDocs";
 import { deleteMessageDocs } from "./docs/message/deleteMessageDocs";

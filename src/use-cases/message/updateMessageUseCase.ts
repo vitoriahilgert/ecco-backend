@@ -1,8 +1,8 @@
 import { UUID } from "crypto";
-import { MessagesRepository } from "../../repository/message-repository";
-import { updateMessageDTO } from "../../dtos/message/create-message-dto";
+import { MessagesRepository } from "../../repository/messageRepository";
+import { updateMessageDTO } from "../../dtos/message/createMessageDTO";
 import { Message } from "@prisma/client";
-import { MessageNotFound } from "../errors/message-error";
+import { MessageNotFound } from "../errors/messageError";
 
 export class UpdateMessageUseCase {
     constructor(private messagesRepository: MessagesRepository) { }
